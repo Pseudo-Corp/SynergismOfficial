@@ -504,10 +504,7 @@ export const visualUpdateBuildings = () => {
         2,
         false,
         false
-      ),
-      thisAscension: format(player.coinsThisAscension, 0, false, false),
-      thisSingularity: format(player.coinsThisSingularity, 0, false, false),
-      totalGenerated: format(player.coinsTotal, 0, false, false)
+      )
     })
     const coinConstruction = updateConstructionTexts('coin')
     DOMCacheGetOrSet('accelMultConstruction').innerHTML = i18next.t('buildings.accelMultConstruction', {

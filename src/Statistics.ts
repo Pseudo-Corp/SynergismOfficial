@@ -5872,8 +5872,8 @@ export const allPurpleHoneyProgressRequirementStatsProduct = () =>
       * getSingularityChallengeEffect('taxmanLastStand', 'purpleBarSize')
   )
 
-const allMiscStats: NumberStatLineCategory = {
-  kind: 'number',
+const allMiscStats: DecimalStatLineCategory = {
+  kind: 'decimal',
   type: StatLineTypes.Misc,
   lines: [
     {
@@ -5884,6 +5884,36 @@ const allMiscStats: NumberStatLineCategory = {
           i18next.language.replace('_', '-'),
           { dateStyle: 'long' }
         )
+    },
+    {
+      i18n: 'CoinsPrestige',
+      stat: () => player.coinsThisPrestige,
+      color: 'var(--gold-color)'
+    },
+    {
+      i18n: 'CoinsTranscension',
+      stat: () => player.coinsThisTranscension,
+      color: 'var(--gold-color)'
+    },
+    {
+      i18n: 'CoinsReincarnation',
+      stat: () => player.coinsThisReincarnation,
+      color: 'var(--gold-color)'
+    },
+    {
+      i18n: 'CoinsAscension',
+      stat: () => player.coinsThisAscension,
+      color: 'var(--gold-color)'
+    },
+    {
+      i18n: 'CoinsSingularity',
+      stat: () => player.coinsThisSingularity,
+      color: 'var(--gold-color)'
+    },
+    {
+      i18n: 'TotalCoins',
+      stat: () => player.coinsTotal,
+      color: 'var(--gold-color)'
     },
     {
       i18n: 'PrestigeCount',

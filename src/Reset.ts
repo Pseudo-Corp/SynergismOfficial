@@ -1086,6 +1086,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
 
   hold.history.singularity = player.history.singularity
   hold.totalQuarksEver = player.totalQuarksEver
+  hold.coinsTotal = player.coinsTotal
   hold.singularityCount = player.singularityCount
   hold.highestSingularityCount = player.highestSingularityCount
   hold.singularityElevatorTarget = player.singularityElevatorTarget
