@@ -8814,7 +8814,18 @@
       "discord": "连接到Discord",
       "patreon": "连接到Patreon",
       "steam": "连接到Steam"
-    }
+    },
+    "unlink": {
+      "discord": "Unlink Discord",
+      "patreon": "Unlink Patreon"
+    },
+    "unlinkConfirm": {
+      "discord": "Are you sure you want to unlink your Discord account? You will lose your Discord role bonuses and any active Discord subscription benefits.",
+      "patreon": "Are you sure you want to unlink your Patreon account? You will lose any active Patreon subscription benefits.",
+      "default": "Are you sure you want to unlink your {{platform}} account?"
+    },
+    "unlinkSuccess": "Your {{platform}} account has been unlinked.",
+    "unlinkFailed": "Failed to unlink your {{platform}} account. Please try again."
   },
   "mobile": {
     "updates": {
