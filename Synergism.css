@@ -3460,6 +3460,11 @@ p#transcendhotkeys {
     overflow: hidden;
 }
 
+#challenge15level {
+    max-width: none;
+    white-space: nowrap;
+}
+
 #challengeDetails {
     display: grid;
     grid-template-columns: repeat(2, auto);
