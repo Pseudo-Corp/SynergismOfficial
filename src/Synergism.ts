@@ -3804,6 +3804,7 @@ const tick = () => {
       if (!G.timeWarp && !isOfflineDialogOpen()) {
         lastTickWallClock = wallNow
         lastUpdate = now
+        dailyResetCheck()
         calculateOffline(wallGap / 1000).catch(console.error)
         return
       }
@@ -4273,6 +4274,7 @@ export const reloadShit = async (ignoreOfflineProgress = false, saveOverride?: s
   refundOvercapResearches()
   updateShopLevels()
   convertLegacyBuildings()
+  dailyResetCheck()
 
   if (!ignoreOfflineProgress) {
     try {
@@ -4312,7 +4314,6 @@ export const reloadShit = async (ignoreOfflineProgress = false, saveOverride?: s
   changeTab(Tabs.Buildings)
   changeSubTab(Tabs.Buildings, { page: 0 })
 
-  dailyResetCheck()
   scheduleDailyResetCheck()
 
   constantIntervals()
