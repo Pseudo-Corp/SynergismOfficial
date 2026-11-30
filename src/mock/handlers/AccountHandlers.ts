@@ -5,11 +5,12 @@ interface MockAccount {
   password: string
   verified: boolean
   discord: boolean
+  patreon: boolean
 }
 
 const accounts = new Map<string, MockAccount>([
-  ['discord@synergism.cc', { password: 'password', verified: true, discord: true }],
-  ['unverified@synergism.cc', { password: 'password', verified: false, discord: false }]
+  ['discord@synergism.cc', { password: 'password', verified: true, discord: true, patreon: false }],
+  ['unverified@synergism.cc', { password: 'password', verified: false, discord: false, patreon: false }]
 ])
 
 const captchaPlatforms = new Set(['turnstile', 'apple', 'google', 'steam'])
@@ -44,7 +45,10 @@ export const accountHandlers: HttpHandler[] = [
     }
 
     const account = accounts.get(session)!
-    const linkedAccounts = steamLinkedTo === session ? ['email', 'steam'] : ['email']
+    const linkedAccounts = ['email']
+    if (account.discord) linkedAccounts.push('discord')
+    if (account.patreon) linkedAccounts.push('patreon')
+    if (steamLinkedTo === session) linkedAccounts.push('steam')
 
     if (account.discord) {
       return HttpResponse.json({
@@ -154,7 +158,7 @@ export const accountHandlers: HttpHandler[] = [
       return error('An account with that email already exists.', 400)
     }
 
-    accounts.set(email, { password, verified: false, discord: false })
+    accounts.set(email, { password, verified: false, discord: false, patreon: false })
     session = email
 
     return HttpResponse.json({
@@ -237,5 +241,29 @@ export const accountHandlers: HttpHandler[] = [
 
     steamLinkedTo = session
     return new HttpResponse(null, { status: 200 })
+  }),
+  http.delete('https://synergism.cc/login/unlink/:platform', ({ params }) => {
+    if (session === null) {
+      return error('You are not logged in', 401)
+    }
+
+    const platform = `${params.platform}`.toLowerCase()
+
+    if (platform === 'steam') {
+      return error('Unlinking steam accounts is not allowed.', 400)
+    }
+
+    if (platform !== 'discord' && platform !== 'patreon') {
+      return error(`Invalid platform "${platform}"`, 400)
+    }
+
+    const account = accounts.get(session)!
+
+    if (!account[platform]) {
+      return error(`No ${platform} account is linked to your account.`, 400)
+    }
+
+    account[platform] = false
+    return new HttpResponse(null, { status: 204 })
   })
 ]

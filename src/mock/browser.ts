@@ -12,6 +12,7 @@ import { messages } from './util/messages'
 import { createConsumeHandlers } from './websocket'
 
 const fetchWithoutDate = window.fetch.bind(window)
+const nullBodyStatuses = new Set([101, 204, 205, 304])
 
 window.fetch = async (input, init) => {
   const response = await fetchWithoutDate(input, init)
@@ -23,7 +24,11 @@ window.fetch = async (input, init) => {
   const headers = new Headers(response.headers)
   headers.set('date', new Date().toUTCString())
 
-  return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+  return new Response(nullBodyStatuses.has(response.status) ? null : response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  })
 }
 
 interface PseudoCoinUpgrade {

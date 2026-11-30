@@ -101,6 +101,45 @@ let lotusTimeExpiresAt: number | undefined = undefined
 const boundLogoutButtons = new WeakSet<HTMLElement>()
 const signedOutAccountActions: AccountActionId[] = ['login', 'register', 'forgotPassword']
 
+interface AccountPlatform {
+  name: 'discord' | 'patreon' | 'steam'
+  direct: boolean
+  unlinkable: boolean
+  steamOnly: boolean
+  color: string
+  logo: string
+}
+
+const accountPlatforms: readonly AccountPlatform[] = [
+  {
+    name: 'discord',
+    direct: false,
+    unlinkable: true,
+    steamOnly: false,
+    color: '#5865F2',
+    logo:
+      '<svg width="20" height="20" viewBox="0 0 71 55" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 8px;"><path d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z" fill="currentColor"/></svg>'
+  },
+  {
+    name: 'patreon',
+    direct: false,
+    unlinkable: true,
+    steamOnly: false,
+    color: 'var(--hex-ff424d-color)',
+    logo:
+      '<svg width="20" height="20" viewBox="0 0 436 476" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 8px;"><path d="M436 143.371C436 64.203 373.797 2 294.629 2C215.461 2 153.258 64.203 153.258 143.371C153.258 222.539 215.461 284.742 294.629 284.742C373.797 284.742 436 222.539 436 143.371ZM0 474H74.8139V2H0V474Z" fill="currentColor"/></svg>'
+  },
+  {
+    name: 'steam',
+    direct: true,
+    unlinkable: false,
+    steamOnly: true,
+    color: '#1b2838',
+    logo:
+      '<svg width="20" height="20" viewBox="0 0 256 259" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 8px;"><path d="M127.779 0C60.42 0 5.24 52.412 0 119.014l68.724 28.674c5.937-4.073 13.095-6.467 20.803-6.467.682 0 1.356.021 2.023.054l31.18-45.58v-.639c0-25.366 20.47-46.011 45.634-46.011 25.164 0 45.634 20.645 45.634 46.05 0 25.405-20.47 46.05-45.634 46.05h-1.062l-44.633 32.143c0 .554.033 1.108.033 1.678 0 19.017-15.33 34.49-34.162 34.49-16.594 0-30.475-12.022-33.486-27.94L4.168 159.19C22.806 214.768 74.686 254.469 127.779 254.469c70.682 0 128.004-57.546 128.004-128.467C255.783 55.082 198.461 0 127.779 0" fill="currentColor"/><path d="M81.281 197.267l-15.614-6.512c2.77 5.812 7.348 10.772 13.299 13.687 12.867 6.302 28.248.948 34.396-11.962 2.972-6.246 3.131-13.143.448-19.425-2.684-6.283-7.69-11.2-14.104-13.862-6.373-2.639-13.14-2.487-18.997-.206l16.136 6.723c9.484 3.976 13.987 14.971 10.058 24.564-3.93 9.593-14.809 14.123-24.293 10.147l-.329-.154zM213.083 95.686c0-16.908-13.639-30.644-30.408-30.644-16.77 0-30.408 13.736-30.408 30.644 0 16.907 13.638 30.643 30.408 30.643 16.77 0 30.408-13.736 30.408-30.643zm-53.457.04c0-12.803 10.263-23.173 22.93-23.173 12.666 0 22.93 10.37 22.93 23.173s-10.264 23.173-22.93 23.173c-12.667 0-22.93-10.37-22.93-23.173z" fill="currentColor"/></svg>'
+  }
+]
+
 const cloudSaves: Save[] = []
 
 export const isLoggedIn = () => loggedIn
@@ -363,6 +402,132 @@ export async function claimLink (code: string) {
   await handleLogin()
 }
 
+async function unlinkPlatform (platform: AccountPlatform, button: HTMLButtonElement) {
+  if (button.dataset.loading) return
+
+  const platformName = i18next.t(`account.platforms.${platform.name}`, { defaultValue: platform.name })
+  const confirmMessage = i18next.t(`account.unlinkConfirm.${platform.name}`, {
+    defaultValue: i18next.t('account.unlinkConfirm.default', { platform: platformName })
+  })
+
+  if (!await Confirm(confirmMessage)) return
+
+  button.dataset.loading = 'true'
+  button.disabled = true
+
+  let response: Response
+
+  try {
+    response = await fetch(`https://synergism.cc/login/unlink/${platform.name}`, {
+      method: 'DELETE',
+      credentials: 'include'
+    })
+  } catch {
+    delete button.dataset.loading
+    button.disabled = false
+    await Alert(i18next.t('account.unlinkFailed', { platform: platformName }))
+    return
+  }
+
+  try {
+    if (response.ok) {
+      await handleLogin()
+      Notification(i18next.t('account.unlinkSuccess', { platform: platformName }))
+    } else {
+      await displayHTMLError(response)
+    }
+  } finally {
+    delete button.dataset.loading
+    button.disabled = false
+  }
+}
+
+function renderAccountPlatformButtons (
+  container: HTMLElement,
+  linkedAccounts: readonly string[],
+  includeLinkButtons = true
+) {
+  const unlinkedPlatforms = includeLinkButtons && PLATFORM !== 'mobile'
+    ? accountPlatforms.filter((p) => (!p.steamOnly || PLATFORM === 'steam') && !linkedAccounts.includes(p.name))
+    : []
+
+  const unlinkablePlatforms = linkedAccounts.length > 1
+    ? accountPlatforms.filter((p) => p.unlinkable && linkedAccounts.includes(p.name))
+    : []
+
+  if (unlinkedPlatforms.length === 0 && unlinkablePlatforms.length === 0) {
+    return
+  }
+
+  const buttonContainer = document.createElement('div')
+  buttonContainer.className = 'accountPlatformButtons'
+
+  for (const unlinked of unlinkedPlatforms) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'accountLinkButton'
+    button.style.backgroundColor = unlinked.color
+    button.innerHTML = `${unlinked.logo}${i18next.t(`account.link.${unlinked.name}`)}`
+    button.addEventListener('click', async () => {
+      if (unlinked.direct) {
+        if (button.dataset.loading) return
+        button.dataset.loading = 'true'
+        button.disabled = true
+
+        if (PLATFORM === 'steam') {
+          const { getSessionTicket } = await import('./steam/steam')
+          const sessionTicket = await getSessionTicket()
+
+          if (!sessionTicket) {
+            button.dataset.loading = ''
+            button.disabled = false
+            await Alert(i18next.t('account.steam.failedToVerify'))
+            return
+          }
+
+          const directLoginResponse = await fetch(`https://synergism.cc/login/link-direct/${unlinked.name}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            credentials: 'include',
+            body: JSON.stringify({ sessionTicket })
+          }).finally(() => {
+            button.dataset.loading = ''
+            button.disabled = false
+          })
+
+          if (directLoginResponse.redirected || directLoginResponse.ok) {
+            await handleLogin()
+          } else {
+            await displayHTMLError(directLoginResponse)
+          }
+        }
+      } else {
+        if (PLATFORM === 'steam') {
+          window.open(`https://synergism.cc/login?with=${unlinked.name}&link=true&platform=steam`, '_blank')
+        } else {
+          window.open(`https://synergism.cc/login?with=${unlinked.name}&link=true`, '_blank')
+        }
+      }
+    })
+    buttonContainer.appendChild(button)
+  }
+
+  for (const linked of unlinkablePlatforms) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'accountUnlinkButton'
+    button.innerHTML = `${linked.logo}${i18next.t(`account.unlink.${linked.name}`)}`
+    button.addEventListener('click', () => {
+      unlinkPlatform(linked, button).catch(console.error)
+    })
+    buttonContainer.appendChild(button)
+  }
+
+  container.appendChild(buttonContainer)
+}
+
 export async function handleLogin () {
   const wasLoggedIn = loggedIn
   const upgradesFetch = CartTab.upgradesFetch
@@ -401,6 +566,7 @@ export async function handleLogin () {
 
       if (account.error) {
         subtabElement.innerHTML = i18next.t('account.loggedInButError', { error: account.error })
+        renderAccountPlatformButtons(subtabElement, linkedAccounts, false)
         break generateSubtabBrowser
       }
 
@@ -537,119 +703,7 @@ export async function handleLogin () {
         )
       }
 
-      const allPlatforms = [
-        { name: 'discord', direct: false },
-        { name: 'patreon', direct: false }
-      ]
-
-      if (PLATFORM === 'steam') {
-        allPlatforms.push({ name: 'steam', direct: true })
-      }
-
-      const unlinkedPlatforms = allPlatforms.filter((p) => !linkedAccounts.includes(p.name))
-
-      if (PLATFORM !== 'mobile' && unlinkedPlatforms.length > 0) {
-        const linkAccountsSection = document.createElement('div')
-
-        const buttonContainer = document.createElement('div')
-        buttonContainer.style.display = 'flex'
-        buttonContainer.style.flexWrap = 'wrap'
-        buttonContainer.style.gap = '10px'
-        buttonContainer.style.marginTop = '10px'
-        buttonContainer.style.justifyContent = 'center'
-
-        const platformConfig = {
-          discord: {
-            color: '#5865F2',
-            logo:
-              `<svg width="20" height="20" viewBox="0 0 71 55" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 8px;">
-                <path d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z" fill="white"/>
-              </svg>`
-          },
-          patreon: {
-            color: 'var(--hex-ff424d-color)',
-            logo:
-              `<svg width="20" height="20" viewBox="0 0 436 476" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 8px;">
-                <path d="M436 143.371C436 64.203 373.797 2 294.629 2C215.461 2 153.258 64.203 153.258 143.371C153.258 222.539 215.461 284.742 294.629 284.742C373.797 284.742 436 222.539 436 143.371ZM0 474H74.8139V2H0V474Z" fill="white"/>
-              </svg>`
-          },
-          steam: {
-            color: '#1b2838',
-            logo:
-              `<svg width="20" height="20" viewBox="0 0 256 259" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 8px;">
-                <path d="M127.779 0C60.42 0 5.24 52.412 0 119.014l68.724 28.674c5.937-4.073 13.095-6.467 20.803-6.467.682 0 1.356.021 2.023.054l31.18-45.58v-.639c0-25.366 20.47-46.011 45.634-46.011 25.164 0 45.634 20.645 45.634 46.05 0 25.405-20.47 46.05-45.634 46.05h-1.062l-44.633 32.143c0 .554.033 1.108.033 1.678 0 19.017-15.33 34.49-34.162 34.49-16.594 0-30.475-12.022-33.486-27.94L4.168 159.19C22.806 214.768 74.686 254.469 127.779 254.469c70.682 0 128.004-57.546 128.004-128.467C255.783 55.082 198.461 0 127.779 0" fill="white"/>
-                <path d="M81.281 197.267l-15.614-6.512c2.77 5.812 7.348 10.772 13.299 13.687 12.867 6.302 28.248.948 34.396-11.962 2.972-6.246 3.131-13.143.448-19.425-2.684-6.283-7.69-11.2-14.104-13.862-6.373-2.639-13.14-2.487-18.997-.206l16.136 6.723c9.484 3.976 13.987 14.971 10.058 24.564-3.93 9.593-14.809 14.123-24.293 10.147l-.329-.154zM213.083 95.686c0-16.908-13.639-30.644-30.408-30.644-16.77 0-30.408 13.736-30.408 30.644 0 16.907 13.638 30.643 30.408 30.643 16.77 0 30.408-13.736 30.408-30.643zm-53.457.04c0-12.803 10.263-23.173 22.93-23.173 12.666 0 22.93 10.37 22.93 23.173s-10.264 23.173-22.93 23.173c-12.667 0-22.93-10.37-22.93-23.173z" fill="white"/>
-              </svg>`
-          }
-        }
-
-        for (const unlinked of unlinkedPlatforms) {
-          const config = platformConfig[unlinked.name as keyof typeof platformConfig]
-          const button = document.createElement('button')
-          button.innerHTML = `${config.logo}${i18next.t(`account.link.${unlinked.name}`)}`
-          button.style.padding = '10px 20px'
-          button.style.cursor = 'pointer'
-          button.style.backgroundColor = config.color
-          button.style.color = 'white'
-          button.style.border = 'none'
-          button.style.borderRadius = '5px'
-          button.style.fontSize = '14px'
-          button.style.fontWeight = 'bold'
-          button.style.display = 'flex'
-          button.style.alignItems = 'center'
-          button.style.transition = 'opacity 0.2s'
-          button.addEventListener('mouseenter', () => {
-            button.style.opacity = '0.85'
-          })
-          button.addEventListener('mouseleave', () => {
-            button.style.opacity = '1'
-          })
-          button.addEventListener('click', async () => {
-            if (unlinked.direct) {
-              if (button.dataset.loading) return
-              button.dataset.loading = 'true'
-
-              if (PLATFORM === 'steam') {
-                const { getSessionTicket } = await import('./steam/steam')
-                const sessionTicket = await getSessionTicket()
-
-                if (!sessionTicket) {
-                  button.dataset.loading = ''
-                  await Alert(i18next.t('account.steam.failedToVerify'))
-                  return
-                }
-
-                const directLoginResponse = await fetch(`https://synergism.cc/login/link-direct/${unlinked.name}`, {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json'
-                  },
-                  credentials: 'include',
-                  body: JSON.stringify({ sessionTicket })
-                }).finally(() => {
-                  button.dataset.loading = ''
-                })
-
-                if (directLoginResponse.redirected || directLoginResponse.ok) {
-                  await handleLogin()
-                } else {
-                  await displayHTMLError(directLoginResponse)
-                }
-              }
-            } else {
-              if (PLATFORM === 'steam') {
-                window.open(`https://synergism.cc/login?with=${unlinked.name}&link=true&platform=steam`, '_blank')
-              } else {
-                window.open(`https://synergism.cc/login?with=${unlinked.name}&link=true`, '_blank')
-              }
-            }
-          })
-          buttonContainer.appendChild(button)
-        }
-
-        linkAccountsSection.appendChild(buttonContainer)
-        subtabElement.appendChild(linkAccountsSection)
-      }
+      renderAccountPlatformButtons(subtabElement, linkedAccounts)
 
       renderAccountActions(accountActions, email)
     } else if (!hasAccount(account)) {

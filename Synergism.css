@@ -10562,6 +10562,47 @@ html:not([data-mobile="true"]) #mainHeader:not(.headerEditMode) .ascensionStats:
     padding: 0 8px;
 }
 
+.accountPlatformButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    justify-content: center;
+}
+
+.accountLinkButton,
+.accountUnlinkButton {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+.accountLinkButton {
+    color: white;
+    border: none;
+}
+
+.accountUnlinkButton {
+    background-color: var(--button-color);
+    border: 2px solid var(--crimson-color);
+}
+
+.accountLinkButton:hover,
+.accountUnlinkButton:hover {
+    opacity: 0.85;
+}
+
+.accountLinkButton:disabled,
+.accountUnlinkButton:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
 #accountOAuthLogin {
     display: flex;
     flex-direction: column;
