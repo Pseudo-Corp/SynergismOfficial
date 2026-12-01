@@ -961,6 +961,7 @@ export const generateEventHandlers = () => {
   registerHeaderLayoutEditing()
   registerSubTabSwitches()
   registerMobileSubTabLayout()
+  window.addEventListener('resize', () => createFitties())
 
   if (TESTING) {
     const warp = document.createElement('button')
