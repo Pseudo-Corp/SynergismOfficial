@@ -2321,6 +2321,10 @@ p#promocodeStatus {
     cursor: default;
 }
 
+.buildingPurchaseBtn > .fitText {
+    padding: 0 0.4em;
+}
+
 .buildingPurchaseBtn:hover {
     background-color: var(--buttonbuy-color);
 }
@@ -12729,6 +12733,30 @@ html[data-research190="true"] .research190 {
 
 html[data-research190="false"] .research190 {
     display: none !important;
+}
+
+html[data-mind-palace="true"] #buildings .buttonRow .autobuyerToggleButton,
+html[data-mind-palace="true"] #buyamountcoin,
+html[data-mind-palace="true"] #buyamountcrystal,
+html[data-mind-palace="true"] #buyamountmythos,
+html[data-mind-palace="true"] #buyamountparticle,
+html[data-mind-palace="true"] #buyAmountTesseract,
+html[data-mind-palace="true"] #ascendautomation,
+html[data-mind-palace="true"] #buildinghotkeys,
+html[data-mind-palace="true"] #buildinghotkeys2,
+html[data-mind-palace="true"] #prestigehotkeys,
+html[data-mind-palace="true"] #transcendhotkeys,
+html[data-mind-palace="true"] #reincarnatehotkeys,
+html[data-mind-palace="true"] #ascendHotKeys {
+    display: none !important;
+}
+
+.mindPalaceDominion {
+    display: none;
+}
+
+html[data-mind-palace="true"] .mindPalaceDominion {
+    display: block;
 }
 
 html[data-offering-auto="true"] .offeringAuto {

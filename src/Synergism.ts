@@ -144,13 +144,16 @@ import {
   autoCubeUpgradesToggle,
   autoPlatonicUpgradesToggle,
   AutoResetModes,
+  buildingBuyAmountTypes,
   initializeMonospaceFont,
   setAutoAscendResetActiveText,
   setAutoResetModeTexts,
   settingMonospaceFont,
   toggleAscStatPerSecond,
   toggleauto,
+  toggleBuildingBuyAmount,
   toggleChallenges,
+  toggleOfferingBuyAmount,
   toggleShops,
   updateAutoChallenge,
   updateRuneBlessingBuyAmount
@@ -257,15 +260,6 @@ import { changeSubTab, changeTab, getActiveSubTab, resetAllSubTabs, Tabs } from 
 import { populateBuildingButtonRows } from './tabs/buildings'
 import { settingAnnotation, settingSymbols, toggleIconSet, toggleTheme } from './Themes'
 import { clearTimeout, clearTimers, setInterval, setTimeout } from './Timers'
-
-const buyAmountTypes = [
-  'coin',
-  'crystal',
-  'mythos',
-  'particle',
-  'offering',
-  'tesseract'
-] as const
 
 const researchAutoChallengeIndices = [71, 72, 73, 74, 75]
 // 2020 Platonic... Why the FUCK did you settle on this?
@@ -1328,54 +1322,10 @@ const loadSynergy = (saveString: string): boolean => {
       updatePlatonicUpgradeBG(j)
     }
 
-    for (let j = 0; j <= 5; j++) {
-      for (let k = 0; k < 6; k++) {
-        let d = ''
-        if (k === 0) {
-          d = 'one'
-        }
-        if (k === 1) {
-          d = 'ten'
-        }
-        if (k === 2) {
-          d = 'hundred'
-        }
-        if (k === 3) {
-          d = 'thousand'
-        }
-        if (k === 4) {
-          d = '10k'
-        }
-        if (k === 5) {
-          d = '100k'
-        }
-        const e = `${buyAmountTypes[j]}${d}`
-        DOMCacheGetOrSet(e).style.backgroundColor = ''
-      }
-      let c = ''
-      const curBuyAmount = player[`${buyAmountTypes[j]}buyamount` as const]
-      if (curBuyAmount === 1) {
-        c = 'one'
-      }
-      if (curBuyAmount === 10) {
-        c = 'ten'
-      }
-      if (curBuyAmount === 100) {
-        c = 'hundred'
-      }
-      if (curBuyAmount === 1000) {
-        c = 'thousand'
-      }
-      if (curBuyAmount === 10000) {
-        c = '10k'
-      }
-      if (curBuyAmount === 100000) {
-        c = '100k'
-      }
-
-      const b = `${buyAmountTypes[j]}${c}`
-      DOMCacheGetOrSet(b).style.backgroundColor = 'var(--green-background-color)'
+    for (const type of buildingBuyAmountTypes) {
+      toggleBuildingBuyAmount(player[`${type}buyamount` as const], type)
     }
+    toggleOfferingBuyAmount(player.offeringbuyamount)
 
     player.roombaResearchIndex = 0
 
@@ -3461,27 +3411,32 @@ export const updateAll = (): void => {
   // Autobuy "Upgrades" Tab
   autoUpgrades()
 
+  const mindPalace = getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+
   // Autobuy "Building" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[i] && player.upgrades[80 + i]) {
+    if (mindPalace || (player.toggles[i] && player.upgrades[80 + i])) {
       buyBuilding('coin', 'max', zeroIndex)
     }
   }
-  if (player.toggles[6] && player.upgrades[86] === 1) {
+  if (mindPalace || (player.toggles[6] && player.upgrades[86] === 1)) {
     buyBuilding('accelerator', 'max')
   }
-  if (player.toggles[7] && player.upgrades[87] === 1) {
+  if (mindPalace || (player.toggles[7] && player.upgrades[87] === 1)) {
     buyBuilding('multiplier', 'max')
   }
-  if (player.toggles[8] && player.upgrades[88] === 1) {
+  if (mindPalace || (player.toggles[8] && player.upgrades[88] === 1)) {
     boostAccelerator('max')
   }
 
   // Autobuy "Prestige" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[9 + i] && getLevelMilestone(`tier${i as OneToFive}CrystalAutobuy` as const) === 1) {
+    if (
+      mindPalace
+      || (player.toggles[9 + i] && getLevelMilestone(`tier${i as OneToFive}CrystalAutobuy` as const) === 1)
+    ) {
       buyBuilding('diamond', 'max', zeroIndex)
     }
   }
@@ -3514,7 +3469,7 @@ export const updateAll = (): void => {
   // Autobuy "Transcension" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[15 + i] && player.upgrades[93 + i] === 1) {
+    if (mindPalace || (player.toggles[15 + i] && player.upgrades[93 + i] === 1)) {
       buyBuilding('mythos', 'max', zeroIndex)
     }
   }
@@ -3522,7 +3477,7 @@ export const updateAll = (): void => {
   // Autobuy "Reincarnation" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[21 + i] && player.cubeUpgrades[7] === 1) {
+    if (mindPalace || (player.toggles[21 + i] && player.cubeUpgrades[7] === 1)) {
       buyBuilding('particle', 'max', zeroIndex)
     }
   }

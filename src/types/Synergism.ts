@@ -30,6 +30,7 @@ import type { AutoAscensionModes, AutoResetModes } from '../Toggles'
 type ArrayStartingWithNull<T> = [null, ...T[]]
 
 export type BuyAmount = 1 | 10 | 100 | 1000 | 10_000 | 100_000
+export type BuildingBuyAmount = 1 | 'max'
 
 export interface HeaderLayout {
   columns: number
@@ -217,12 +218,12 @@ export interface Player {
   tesseractAutoBuyerToggle: boolean
   tesseractAutoBuyerAmount: number
 
-  coinbuyamount: BuyAmount
-  crystalbuyamount: BuyAmount
-  mythosbuyamount: BuyAmount
-  particlebuyamount: BuyAmount
+  coinbuyamount: BuildingBuyAmount
+  crystalbuyamount: BuildingBuyAmount
+  mythosbuyamount: BuildingBuyAmount
+  particlebuyamount: BuildingBuyAmount
   offeringbuyamount: BuyAmount
-  tesseractbuyamount: BuyAmount
+  tesseractbuyamount: BuildingBuyAmount
 
   shoptoggles: {
     coin: boolean

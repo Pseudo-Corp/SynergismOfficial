@@ -81,6 +81,16 @@ const buyAmount = z.number().refine((arg) =>
   arg === 1 || arg === 10 || arg === 100 || arg === 1000 || arg === 10_000 || arg === 100_000
 ).default(1).catch(1)
 
+const buildingBuyAmount = z.union([
+  z.literal('max'),
+  z.literal(1),
+  z.literal(10),
+  z.literal(100),
+  z.literal(1000),
+  z.literal(10_000),
+  z.literal(100_000)
+]).transform((arg) => arg === 1 ? 1 as const : 'max' as const).default(1).catch(1)
+
 const leaderboardEntrySchema = z.object({
   elo: z.number(),
   sacrificeId: z.number()
@@ -713,12 +723,12 @@ export const playerSchema = z.object({
   }).default(() => blankSave.tesseractAutoBuyerToggle),
   tesseractAutoBuyerAmount: z.number().default(() => blankSave.tesseractAutoBuyerAmount),
 
-  coinbuyamount: buyAmount,
-  crystalbuyamount: buyAmount,
-  mythosbuyamount: buyAmount,
-  particlebuyamount: buyAmount,
+  coinbuyamount: buildingBuyAmount,
+  crystalbuyamount: buildingBuyAmount,
+  mythosbuyamount: buildingBuyAmount,
+  particlebuyamount: buildingBuyAmount,
   offeringbuyamount: buyAmount,
-  tesseractbuyamount: buyAmount,
+  tesseractbuyamount: buildingBuyAmount,
 
   shoptoggles: z.record(z.string(), z.boolean()),
   tabnumber: z.any().optional(),

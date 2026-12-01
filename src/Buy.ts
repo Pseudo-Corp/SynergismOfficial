@@ -10,7 +10,7 @@ import { getRuneBlessingEffect } from './RuneBlessings'
 import { getRuneEffects, RuneType } from './Runes'
 import { getShopUpgradeEffects } from './Shop'
 import { player } from './Synergism'
-import type { BuyAmount, OneToFive, Player, ZeroToFour } from './types/Synergism'
+import type { BuildingBuyAmount, OneToFive, Player, ZeroToFour } from './types/Synergism'
 import { crystalupgradedescriptions, upgradeRequirements, upgradeupdate } from './Upgrades'
 import { smallestInc } from './Utility'
 import { Globals as G, Upgrade } from './Variables'
@@ -509,7 +509,7 @@ const getCurveBuildingKeys = (type: BuildingType) => {
   }
 }
 
-const buyCurveBuilding = (type: BuildingType, amount: BuyAmount | 'max' | undefined, index: ZeroToFour) => {
+const buyCurveBuilding = (type: BuildingType, amount: BuildingBuyAmount | undefined, index: ZeroToFour) => {
   const keys = getCurveBuildingKeys(type)
   const curve = getCostCurve(type, index)
   const owned = getBuildingOwned(type, index)
@@ -532,7 +532,7 @@ const buyCurveBuilding = (type: BuildingType, amount: BuyAmount | 'max' | undefi
 
 export const buyBuilding = (
   type: BuildingType,
-  amount?: BuyAmount | 'max',
+  amount?: BuildingBuyAmount,
   index: ZeroToFour = 0
 ) => {
   if (!buyCurveBuilding(type, amount, index)) {
@@ -635,7 +635,7 @@ export const buyCrystalUpgrades = (i: number, auto = false) => {
   }
 }
 
-export const boostAccelerator = (amount: BuyAmount | 'max' = player.coinbuyamount) => {
+export const boostAccelerator = (amount: BuildingBuyAmount = player.coinbuyamount) => {
   buyBuilding('acceleratorBoost', amount)
 }
 
@@ -664,7 +664,9 @@ export const convertLegacyTesseractBuildingsPaid = (index: OneToFive, paid: numb
 }
 
 export const getTesseractBuildingCost = (index: OneToFive) =>
-  tesseractBuildingCosts[index - 1] * Math.pow(player[`ascendBuilding${index}` as const].owned + 1, 3)
+  getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+    ? getTesseractBuildingsCumulativeCost(index, player[`ascendBuilding${index}` as const].owned + 1)
+    : tesseractBuildingCosts[index - 1] * Math.pow(player[`ascendBuilding${index}` as const].owned + 1, 3)
 
 export type TesseractBuildings = [number | null, number | null, number | null, number | null, number | null]
 
@@ -849,10 +851,9 @@ export const calculateTessBuildingsInBudget = (
  */
 const getTesseractCost = (
   index: OneToFive,
-  amount?: number,
+  amount: number,
   checkCanAfford = true
 ): [number, number] => {
-  amount ??= player.tesseractbuyamount
   const buyFrom = player[`ascendBuilding${index}` as const].owned
   const intCost = tesseractBuildingCosts[index - 1]
   const subCost = getTesseractBuildingsCumulativeCost(index, buyFrom)
@@ -870,7 +871,10 @@ const getTesseractCost = (
   return [actualBuy, actualCost]
 }
 
-export const buyTesseractBuilding = (index: OneToFive, amount: number = player.tesseractbuyamount) => {
+export const buyTesseractBuilding = (
+  index: OneToFive,
+  amount = player.tesseractbuyamount === 'max' ? Number.POSITIVE_INFINITY : 1
+) => {
   if (getShopUpgradeEffects('shopMindPalace', 'freeBuildings')) {
     player[`ascendBuilding${index}` as const].owned = Math.max(
       player[`ascendBuilding${index}` as const].owned,
@@ -885,13 +889,16 @@ export const buyTesseractBuilding = (index: OneToFive, amount: number = player.t
   cubes.wowTesseracts.sub(actualCost)
 }
 
-export const autoBuyTesseractBuildings = (budget: number) => {
+export const maximizeMindPalaceTesseractBuildings = () => {
   if (getShopUpgradeEffects('shopMindPalace', 'freeBuildings')) {
     for (let i = 1; i <= 5; i++) {
-      if (player.autoTesseracts[i]) {
-        buyTesseractBuilding(i as OneToFive)
-      }
+      buyTesseractBuilding(i as OneToFive)
     }
+  }
+}
+
+export const autoBuyTesseractBuildings = (budget: number) => {
+  if (getShopUpgradeEffects('shopMindPalace', 'freeBuildings')) {
     return
   }
 

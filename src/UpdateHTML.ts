@@ -403,6 +403,10 @@ export const revealStuff = () => {
   document.documentElement.dataset.research190 = // 8x15 Research [Auto Tesseracts]
     player.researches[190] > 0 ? 'true' : 'false'
 
+  document.documentElement.dataset.mindPalace = getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+    ? 'true'
+    : 'false'
+
   document.documentElement.dataset.offeringAuto = // Auto Offering Shop Purchase
     getShopUpgradeEffects('offeringAuto', 'autoRune') ? 'true' : 'false'
 

@@ -2,6 +2,7 @@ import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
 import { achievementLevel } from './Achievements'
 import { getAmbrosiaUpgradeEffects } from './BlueberryUpgrades'
+import { maximizeMindPalaceTesseractBuildings } from './Buy'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import {
   calculateBaseObtainium,
@@ -2620,6 +2621,9 @@ export const buyShopUpgrades = async (input: ShopUpgradeNames) => {
     player.shopUpgrades[input] += buyAmount
     if (input === 'shopPrimaryQuarkClock') {
       player.singularityCounter = Math.min(player.singularityCounter, 86400)
+    }
+    if (input === 'shopMindPalace') {
+      maximizeMindPalaceTesseractBuildings()
     }
     shopDescriptions(input)
     revealStuff()

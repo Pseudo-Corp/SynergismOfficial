@@ -190,6 +190,7 @@ import { IconSets, imgErrorHandler, themeValues, toggleAnnotation, toggleIconSet
 import {
   autoCubeUpgradesToggle,
   autoPlatonicUpgradesToggle,
+  buildingBuyAmountTypes,
   toggleAscStatPerSecond,
   toggleauto,
   toggleAutoAscendResetActive,
@@ -206,7 +207,7 @@ import {
   toggleAutoTesseracts,
   toggleAutoTranscendMode,
   toggleBlueberryLoadoutmode,
-  toggleBuyAmount,
+  toggleBuildingBuyAmount,
   toggleBuyMaxShop,
   toggleChallenges,
   toggleHepteractAutoPercentage,
@@ -214,6 +215,7 @@ import {
   toggleMaxBuyCube,
   toggleMaxPlat,
   toggleMonospaceFont,
+  toggleOfferingBuyAmount,
   toggleResearchBuy,
   toggleSettings,
   toggleShopConfirmation,
@@ -1105,26 +1107,17 @@ export const generateEventHandlers = () => {
 
   // BUILDINGS TAB
   // Part 2: Building Amount Toggles
-  const buildingTypesAlternate = [
-    'coin',
-    'crystal',
-    'mythos',
-    'particle',
-    'tesseract',
-    'offering'
-  ] as const
-  const buildingOrds = ['one', 'ten', 'hundred', 'thousand', '10k', '100k']
-  const buildingOrdsToNum = [1, 10, 100, 1000, 10000, 100000] as const
-  for (let index = 0; index < buildingOrds.length; index++) {
-    for (let index2 = 0; index2 < buildingTypesAlternate.length; index2++) {
-      DOMCacheGetOrSet(
-        buildingTypesAlternate[index2] + buildingOrds[index]
-      ).addEventListener('click', () =>
-        toggleBuyAmount(
-          buildingOrdsToNum[index],
-          buildingTypesAlternate[index2]
-        ))
-    }
+  for (const type of buildingBuyAmountTypes) {
+    DOMCacheGetOrSet(`${type}one`).addEventListener('click', () => toggleBuildingBuyAmount(1, type))
+    DOMCacheGetOrSet(`${type}max`).addEventListener('click', () => toggleBuildingBuyAmount('max', type))
+  }
+  const offeringOrds = ['one', 'ten', 'hundred', 'thousand', '10k', '100k']
+  const offeringOrdsToNum = [1, 10, 100, 1000, 10000, 100000] as const
+  for (let index = 0; index < offeringOrds.length; index++) {
+    DOMCacheGetOrSet(`offering${offeringOrds[index]}`).addEventListener(
+      'click',
+      () => toggleOfferingBuyAmount(offeringOrdsToNum[index])
+    )
   }
   // Part 3: Building Purchasers + Upgrades
   // Accelerator, Multiplier, Accelerator Boost

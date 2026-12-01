@@ -11,7 +11,7 @@ import {
 import { applyPendingAutoAscendProtocol, resetCubeRateTracking } from './AutoAscension'
 import { renderAutoAscendRules } from './AutoAscensionUI'
 import { lastBlueberryLoadout, setLastBlueberryLoadout } from './BlueberryUpgrades'
-import { autoBuyTesseractBuildings, CoinBuilding, grantBuildings } from './Buy'
+import { autoBuyTesseractBuildings, CoinBuilding, grantBuildings, maximizeMindPalaceTesseractBuildings } from './Buy'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import {
   CalcCorruptionStuff,
@@ -666,6 +666,7 @@ export const reset = (
       player.ascensionCount += ascensionCountToBeGained
       cubes.wowCubes.add(ascensionRewards.wowCubes)
       cubes.wowTesseracts.add(ascensionRewards.wowTesseracts)
+      maximizeMindPalaceTesseractBuildings()
       cubes.wowHypercubes.add(ascensionRewards.wowHypercubes)
       cubes.wowPlatonicCubes.add(ascensionRewards.wowPlatonicCubes)
       player.wowAbyssals = Math.min(1e300, player.wowAbyssals + ascensionRewards.wowHepteracts)
@@ -814,7 +815,11 @@ export const reset = (
         cubes.wowCubes.open(Math.floor(player.wowCubes * player.openCubes / 100), false)
       }
       if (player.autoOpenTesseracts && player.openTesseracts !== 0 && player.challengecompletions[11] > 0) {
-        if (!player.tesseractAutoBuyerToggle || player.resetToggleModes.ascension === AutoAscensionModes.percentage) {
+        if (
+          !player.tesseractAutoBuyerToggle
+          || player.resetToggleModes.ascension === AutoAscensionModes.percentage
+          || getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+        ) {
           cubes.wowTesseracts.open(Math.floor(player.wowTesseracts * player.openTesseracts / 100), false)
         }
       }
