@@ -3996,7 +3996,7 @@
       "header": "The highest Singularity you've reached is the <span style=\"color: var(--gold-color)\">{{ord}} Singularity.</span><br/>",
       "treeLabel": "Singularity Perk progression tree",
       "treePerkLabel": "$t({{name}}), unlocked at Singularity {{singularity}}",
-      "usesCurrentSing": "This perk uses your current Singularity count. The level of this perk may <<crimson|decrease>> if you are in a lower Singularity.",
+      "usesCurrentSing": "This Perk uses your <<crimson|current>> Singularity, not your all-time highest Singularity.",
       "welcometoSingularity": {
         "name": "Welcome to Singularity!",
         "default": "Welcome to the Singularity! As a perk for reaching this milestone: you can now autocraft Hepteracts (when you unlock them again) and you can BuyMax Platonic Upgrades if they are affordable!"
@@ -4201,11 +4201,11 @@
         "name": "Immaculate Alchemy",
         "hasLevel2": "After Singularity 200, Fast Forwards no longer work! Instead, multiply your GQ gain and divide your GQ buy cost by 8.",
         "hasLevel1": "After Singularity 200, Fast Forwards no longer work! Instead, multiply your GQ gain and divide your GQ buy cost by 5.",
-        "default": "Multiply Golden Quark gain by {{ multiplier }}! <br><b>This perk takes into account your current, not highest Singularity!</b><br>Thresholds: s50, s90, s130, s170, s200, s217, s235, s253, s271, s289</br>"
+        "default": "Multiply Golden Quark gain by {{ multiplier }}!<br>Thresholds: s50, s90, s130, s170, s200, s217, s235, s253, s271, s289"
       },
       "skrauQ": {
         "name": "skrauQ",
-        "default": "Multiply all Quark Gain by (1 + (Singularity - 199)/20)^2. Currently: <<cyan | x{{amt}}>>... Yes, it's <<gray | that good>>.<br><b><<gold | ⚠>> This Perk takes into account your current Singularity count, and not your highest!</b>"
+        "default": "Multiply all Quark Gain by (1 + (Singularity - 199)/20)^2. Currently: <<cyan | x{{amt}}>>... Yes, it's <<gray | that good>>."
       },
       "primalPower": {
         "name": "Primal Power!",
