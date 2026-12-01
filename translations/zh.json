@@ -8731,7 +8731,7 @@
     "loggedInBut": "您已登录，但无法获取您的个人资料。",
     "loggedInButError": "您已登录，但获取您的个人资料时出错：{{error}}",
     "loginNotAvailable": "这里无法登录，请前往<a href=\"https://synergism.cc\">https://synergism.cc</a>！",
-    "linkedAccounts": "已连接的账号：{{accounts}}",
+    "linkedAccounts": "已连接的账户：{{accounts}}",
     "platforms": {
       "email": "电子邮箱",
       "discord": "Discord",
@@ -8816,16 +8816,16 @@
       "steam": "连接到Steam"
     },
     "unlink": {
-      "discord": "Unlink Discord",
-      "patreon": "Unlink Patreon"
+      "discord": "解除与Discord的连接",
+      "patreon": "解除与Patreon的连接"
     },
     "unlinkConfirm": {
-      "discord": "Are you sure you want to unlink your Discord account? You will lose your Discord role bonuses and any active Discord subscription benefits.",
-      "patreon": "Are you sure you want to unlink your Patreon account? You will lose any active Patreon subscription benefits.",
-      "default": "Are you sure you want to unlink your {{platform}} account?"
+      "discord": "您确定要解除与Discord账户的连接吗？您将失去Discord身份组加成和Discord订阅加成。",
+      "patreon": "您确定要解除与Patreon账户的连接吗？您将失去Patreon订阅加成。",
+      "default": "您确定要解除与{{platform}}账户的连接吗？"
     },
-    "unlinkSuccess": "Your {{platform}} account has been unlinked.",
-    "unlinkFailed": "Failed to unlink your {{platform}} account. Please try again."
+    "unlinkSuccess": "已解除与{{platform}}账户的连接。",
+    "unlinkFailed": "无法解除与{{platform}}账户的连接。请重试。"
   },
   "mobile": {
     "updates": {
