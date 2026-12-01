@@ -730,6 +730,9 @@ function handleStateTransition (oldState: SweepStates, newState: SweepStates): v
       break
 
     case 'active':
+      if (newState.index <= 5 && player.currentChallenge.reincarnation !== 0) {
+        void resetCheck('reincarnationChallenge', undefined, true)
+      }
       toggleChallenges(newState.index, true)
       toggleAutoChallengeModeText('CHALLENGE')
       break
