@@ -510,7 +510,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
     priceIncrease: 0,
     maxLevel: 1,
     type: shopUpgradeTypes.UPGRADE,
-    upgradeTypes: []
+    upgradeTypes: [ShopUpgradeGroups.Utility]
   },
   seasonPass: {
     name: () => i18next.t('shop.names.seasonPass'),
