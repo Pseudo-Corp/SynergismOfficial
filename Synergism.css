@@ -6435,7 +6435,15 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
     white-space: normal;
 }
 
-.corruptionBreakdown tr:last-child td {
+.corruptionBreakdown tbody tr:nth-child(odd) {
+    background-color: var(--hex-1f1f1f-background-color);
+}
+
+.corruptionBreakdown tbody tr:last-child {
+    background-color: var(--hex-2f2f2f-background-color);
+}
+
+.corruptionBreakdown tbody tr:last-child td {
     border-top: 1px solid var(--gray-color);
     color: var(--gold-color);
 }

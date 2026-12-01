@@ -448,7 +448,7 @@ const corruptionModalShell = (icon: string, title: string, body: string) => {
 const corruptionBreakdownTable = (headers: string[], rows: string[][]) => {
   const head = headers.map((header) => `<th>${header}</th>`).join('')
   const body = rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')
-  return `<table class="corruptionBreakdown"><tr>${head}</tr>${body}</table>`
+  return `<table class="corruptionBreakdown"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`
 }
 
 const corruptionFreeLevelsText = (free: number) => {
@@ -559,7 +559,7 @@ const corruptionCubeBankModalHTML = () => {
     corruptionPanelIcons.cubeBank,
     i18next.t('corruptions.tiers.cubeBank'),
     corruptionBreakdownTable([
-      i18next.t('corruptions.breakdown.source'),
+      '',
       i18next.t('corruptions.breakdown.completions'),
       i18next.t('corruptions.breakdown.perCompletion'),
       i18next.t('corruptions.breakdown.amount')
