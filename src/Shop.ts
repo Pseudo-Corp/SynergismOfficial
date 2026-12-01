@@ -1699,7 +1699,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
     priceIncrease: 0,
     maxLevel: 1000,
     type: shopUpgradeTypes.UPGRADE,
-    upgradeTypes: [ShopUpgradeGroups.InfinityUpgrades]
+    upgradeTypes: [ShopUpgradeGroups.AmbrosiaLuck, ShopUpgradeGroups.InfinityUpgrades]
   },
   shopRedLuck1: {
     name: () => i18next.t('shop.names.shopRedLuck1'),
