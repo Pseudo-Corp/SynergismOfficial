@@ -174,7 +174,7 @@ export const primaryQuarkResetText = () => {
   if (mode === 'singularity') {
     return i18next.t('shop.quarkLedger.primaryReset.singularity', {
       time: formatTimeShort(player.singularityCounter),
-      x: format(calculateSingularityTimePrimaryMultiplier(player.singularityCounter), 2, true)
+      x: format(calculateSingularityTimePrimaryMultiplier(player.singularityCounter), 2, true, false)
     })
   }
   return i18next.t(`shop.quarkLedger.primaryReset.${mode}`, {

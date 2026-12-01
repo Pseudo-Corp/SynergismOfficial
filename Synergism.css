@@ -5409,6 +5409,8 @@ p#reincarnatehotkeys {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    contain: inline-size;
     margin-bottom: 10px;
 }
 
