@@ -71,9 +71,9 @@ type QuarkShopUpgradeRewards = {
   seasonPassInfinity: { globalCubeMult: number; wowOcteractMult: number }
   calculator: { addQuarkMult: number; autoAnswer: boolean; autoFill: boolean }
   calculator2: { addCodeCapacity: number; addQuarkMult: number }
-  calculator3: { addRewardVarianceMultiplier: number; ascensionTimerAdd: number }
+  calculator3: { addQuarkMult: number; addRewardVarianceMultiplier: number; ascensionTimerAdd: number }
   calculator4: { addCodeIntervalMult: number; addCodeCapacity: number }
-  calculator5: { exportQuarkMultPerUse: number; addCodeCapacity: number }
+  calculator5: { miscellaneousQuarkMultPerUse: number; addCodeCapacity: number }
   calculator6: { octeractTimerAdd: number; addCodeCapacity: number }
   calculator7: { blueberryTimerAdd: number; addCodeCapacity: number }
   chronometer: { ascensionSpeedMult: number }
@@ -716,7 +716,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
       if (key === 'autoAnswer') {
         return n > 0
       } else if (key === 'addQuarkMult') {
-        return 1 + 0.14 * n
+        return 1 + 0.2 * n
       } else {
         return n === 5 // autoFill
       }
@@ -746,7 +746,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
         return 1_800 * n
       }
 
-      return n === 12 ? 1.25 : 1 // addQuarkMult
+      return 1 + 0.25 * Math.floor(n / 3) // addQuarkMult
     },
     effectDescription () {
       const addCodeCapacity = getShopUpgradeEffects('calculator2', 'addCodeCapacity')
@@ -767,7 +767,9 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
     name: () => i18next.t('shop.names.calculator3'),
     description: () => i18next.t('shop.upgradeDescriptions.calculator3'),
     effects: (n, key) => {
-      if (key === 'addRewardVarianceMultiplier') {
+      if (key === 'addQuarkMult') {
+        return 1 + 0.1 * n
+      } else if (key === 'addRewardVarianceMultiplier') {
         return 1 - n / 10
       }
 
@@ -778,7 +780,8 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
       const ascensionTimerAdd = getShopUpgradeEffects('calculator3', 'ascensionTimerAdd')
       return i18next.t('shop.upgradeEffects.calculator3', {
         amount1: formatAsPercentIncrease(2 - addRewardVarianceMultiplier, 0),
-        amount2: format(ascensionTimerAdd)
+        amount2: format(ascensionTimerAdd),
+        amount3: formatAsPercentIncrease(getShopUpgradeEffects('calculator3', 'addQuarkMult'), 0)
       })
     },
     isUnlocked: () => player.highestchallengecompletions[13] > 0 || player.highestSingularityCount > 0,
@@ -817,17 +820,17 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
     name: () => i18next.t('shop.names.calculator5'),
     description: () => i18next.t('shop.upgradeDescriptions.calculator5'),
     effects: (n, key) => {
-      if (key === 'exportQuarkMultPerUse') {
+      if (key === 'miscellaneousQuarkMultPerUse') {
         return n / 10000
       }
 
       return 60 * n + (n === 100 ? 4_800 : 0) // addCodeCapacity
     },
     effectDescription () {
-      const exportQuarkMultPerUse = getShopUpgradeEffects('calculator5', 'exportQuarkMultPerUse')
+      const miscellaneousQuarkMultPerUse = getShopUpgradeEffects('calculator5', 'miscellaneousQuarkMultPerUse')
       const addCodeCapacity = getShopUpgradeEffects('calculator5', 'addCodeCapacity')
       return i18next.t('shop.upgradeEffects.calculator5', {
-        amount1: format(100 * exportQuarkMultPerUse, 2, true),
+        amount1: format(100 * miscellaneousQuarkMultPerUse, 2, true),
         amount2: format(addCodeCapacity)
       })
     },

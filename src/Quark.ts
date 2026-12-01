@@ -20,14 +20,14 @@ import { getSynthesisUpgradeEffect } from './Synthesis'
 
 const quarkResearches = [99, 100, 125, 180, 195]
 
-export const dailyExportBaseQuarks = 60
+export const dailyExportBaseQuarks = 360
 
-const calculateExportResearchMultiplier = () => {
+export const calculateQuarkResearchMultiplier = () => {
   let levels = 0
   for (const research of quarkResearches) {
     levels += player.researches[research]
   }
-  return 1 + 0.2 * levels
+  return 1 + 0.04 * levels
 }
 
 let bonus = 0
@@ -188,7 +188,10 @@ export const quarkCategories: Record<QuarkCategoryKey, QuarkCategory> = {
       calculateSingularityTimePrimaryMultiplier(player.singularityCounter) * calculateDailyWarpQuarkMultiplier()
   },
   miscellaneous: {
-    multiplier: () => getShopUpgradeEffects('shopSingularitySpeedup', 'miscellaneousQuarkMult')
+    multiplier: () =>
+      getShopUpgradeEffects('shopSingularitySpeedup', 'miscellaneousQuarkMult')
+      * calculateQuarkResearchMultiplier()
+      * (1 + player.dailyExportAddCodeMult)
   }
 }
 
@@ -246,11 +249,6 @@ const calculateReincarnationChallengeQuarkMultiplier = () =>
 const calculateAscensionChallengeQuarkMultiplier = () =>
   1 + ascensionChallengeQuarkPercentPerCompletion / 100 * sumLedgerChallengeCompletions(11, 14)
 
-const exportResearchLine: QuarkMultiplierLine = {
-  i18n: 'exportResearches',
-  stat: () => calculateExportResearchMultiplier()
-}
-
 export const calculateTimeCodeCookieMultiplier = () => 1 + 0.03 * player.cubeUpgrades[61]
 
 const octeractExportLine: QuarkMultiplierLine = {
@@ -303,14 +301,9 @@ export const quarkSources: Record<QuarkSourceKey, QuarkSource> = {
   export: {
     category: 'miscellaneous',
     lines: [
-      exportResearchLine,
-      octeractExportLine,
-      { i18n: 'calculator5', stat: () => 1 + player.dailyExportAddCodeMult }
+      octeractExportLine
     ],
-    multiplier: () =>
-      calculateExportResearchMultiplier()
-      * getOcteractUpgradeEffect('octeractExportQuarks', 'exportQuarkMult')
-      * (1 + player.dailyExportAddCodeMult),
+    multiplier: () => getOcteractUpgradeEffect('octeractExportQuarks', 'exportQuarkMult'),
     unlocked: () => true
   },
   dailyCode: {
@@ -354,13 +347,13 @@ export const quarkSources: Record<QuarkSourceKey, QuarkSource> = {
     lines: [
       { i18n: 'calculator', stat: () => getShopUpgradeEffects('calculator', 'addQuarkMult') },
       { i18n: 'calculator2', stat: () => getShopUpgradeEffects('calculator2', 'addQuarkMult') },
-      exportResearchLine,
+      { i18n: 'calculator3', stat: () => getShopUpgradeEffects('calculator3', 'addQuarkMult') },
       octeractExportLine
     ],
     multiplier: () =>
       getShopUpgradeEffects('calculator', 'addQuarkMult')
       * getShopUpgradeEffects('calculator2', 'addQuarkMult')
-      * calculateExportResearchMultiplier()
+      * getShopUpgradeEffects('calculator3', 'addQuarkMult')
       * getOcteractUpgradeEffect('octeractExportQuarks', 'exportQuarkMult'),
     unlocked: () => true
   },

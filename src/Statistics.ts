@@ -3575,10 +3575,10 @@ const allAddCodeEffectStats: NumberStatLineCategory = {
       color: 'var(--orange-color)'
     },
     {
-      i18n: 'ExportQuarkMult',
+      i18n: 'MiscellaneousQuarkMult',
       stat: () => {
         const addCodeStuff = addCodeBonuses()
-        return 100 * addCodeStuff.exportQuarkMult
+        return 100 * addCodeStuff.miscellaneousQuarkMult
       },
       color: 'var(--lightgoldenrodyellow-color)'
     },
