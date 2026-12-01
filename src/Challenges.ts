@@ -794,11 +794,6 @@ export function tickChallengeSweep (dt: number): void {
   }
 }
 
-export const autoAscensionChallengeSweepUnlock = () => {
-  return player.highestSingularityCount >= 101 // I believe this is a perk...
-    && getShopUpgradeEffects('instantChallenge2', 'unlocked')
-}
-
 export const challenge15ScoreMultiplier = () => {
   return (
     campaignTokenBonuses.c15() // Campaign Bonus to c15

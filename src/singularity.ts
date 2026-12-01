@@ -3171,13 +3171,9 @@ export const singularityPerks: SingularityPerk[] = [
   },
   {
     name: 'singularity.perks.sweepomatic.name',
-    levels: [2, 101],
-    description: (n: number, levels: number[]) => {
-      if (n >= levels[1]) {
-        return i18next.t('singularity.perks.sweepomatic.hasLevel1')
-      } else {
-        return i18next.t('singularity.perks.sweepomatic.default')
-      }
+    levels: [2],
+    description: () => {
+      return i18next.t('singularity.perks.sweepomatic.default')
     },
     ID: 'sweepomatic'
   },

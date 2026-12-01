@@ -3522,7 +3522,7 @@
       "seasonPassY": "This is even more insane than the last one, but you'll buy it anyway. +num:((0.75))% ALL Cubes per level.",
       "seasonPassZ": "This one is arguably very good. Gain +1% ALL Cubes per level, per Singularity!",
       "challengeTome2": "You find the final pages of the lost tome. It functionally acts the same as the rest of the pages, but you can have up to five more!",
-      "instantChallenge2": "Completing an Ascension Challenge other than Challenge 15 doesn't cause a reset.",
+      "instantChallenge2": "Completing an Ascension Challenge other than Challenge 15 doesn't cause a reset, unless Auto Ascend is on and it reaches max completions.",
       "instantChallenge2Reincarnation": "Gain every T and R Challenge completion you can afford each tick.",
       "instantChallenge2Research": "Researches 3x21 to 3x25 gain every completion you can afford each tick.",
       "cubeToQuarkAll": "First up on the menu, why not boost your Overflux Orb Effect by +num:((0.2))% per level?",
@@ -4067,7 +4067,6 @@
       },
       "sweepomatic": {
         "name": "Automatic Sweep-o-matic Mk.2",
-        "hasLevel1": "The Auto Challenge Sweeper will now start Ascension Challenges at c10 and can now sweep through Ascension Challenges if you have Instant Challenges 2, saving you clicks!",
         "default": "The Auto Challenge Sweeper will now start Ascension Challenges at c10, saving you clicks!"
       },
       "superStart": {

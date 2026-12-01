@@ -159,7 +159,7 @@ export const toggleChallenges = (
       return
     } else {
       if (player.currentChallenge.ascension === 15) {
-        void resetCheck('ascensionChallenge', false, true)
+        void resetCheck('ascensionChallenge', false, true, false)
       }
       reset('ascensionChallenge', false, 'enterChallenge', leftAscensionChallenge)
       applyChallengeInitialModifiers('ascensionChallenge', i)

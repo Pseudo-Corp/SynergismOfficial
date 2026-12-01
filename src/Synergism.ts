@@ -5,7 +5,6 @@ import DOMPurify from 'dompurify'
 import LZString from 'lz-string'
 
 import {
-  autoAscensionChallengeSweepUnlock,
   awardChallengeQuarks,
   calculateChallenge15Score,
   challenge15ScoreMultiplier,
@@ -3233,19 +3232,17 @@ export const resetCheck = async (
 
     if (!player.retrychallenges || manual || leaving) {
       // With Auto Ascend on, stay in the Ascension Challenge so Auto Ascension Rules decide whether to leave it.
-      if (
-        !(
-          !manual
-          && (autoAscensionChallengeSweepUnlock()
-            || !player.autoChallengeRunning) // If not autochallenge, don't reset
-          && isAutoAscendRunning()
-        )
-      ) {
+      if (manual || leaving || !isAutoAscendRunning()) {
         challengeExit('ascension')
       }
     }
 
-    if (resetAfter && (manual || (a !== 15 && !getShopUpgradeEffects('instantChallenge2', 'unlocked')))) {
+    if (
+      resetAfter
+      && (manual
+        || (leaving && isAutoAscendRunning())
+        || (a !== 15 && !getShopUpgradeEffects('instantChallenge2', 'unlocked')))
+    ) {
       reset('ascensionChallenge', false, undefined, a)
     }
   }
