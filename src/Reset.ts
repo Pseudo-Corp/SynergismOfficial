@@ -1134,6 +1134,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.ambrosiaUpgrades = { ...player.ambrosiaUpgrades }
 
   hold.spentBlueberries = player.spentBlueberries
+  hold.autoChallengeRunning = player.autoChallengeRunning
   hold.autoChallengeToggles = player.autoChallengeToggles
   hold.autoChallengeTimer = player.autoChallengeTimer
   hold.saveString = player.saveString
@@ -1154,6 +1155,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.tesseractbuyamount = player.tesseractbuyamount
   hold.shoptoggles = player.shoptoggles
   hold.autoSacrificeToggle = player.autoSacrificeToggle
+  hold.autoSacrificeRune = player.autoSacrificeRune
   hold.autoBuyFragment = player.autoBuyFragment
   hold.autoFortifyToggle = player.autoFortifyToggle
   hold.autoResearchToggle = player.autoResearchToggle
