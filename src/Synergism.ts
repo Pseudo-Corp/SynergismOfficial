@@ -3116,15 +3116,22 @@ export const resetCheck = async (
         clearCorruptionLevel(player.corruptions.used)
       }
     }
-    if (player.highestchallengecompletions[8] > 0) {
+    let shouldReveal = false
+    if (!player.unlocks.anthill && player.highestchallengecompletions[8] > 0) {
       player.unlocks.anthill = true
+      shouldReveal = true
     }
-    if (player.highestchallengecompletions[9] > 0) {
+    if (!player.unlocks.talismans && player.highestchallengecompletions[9] > 0) {
       player.unlocks.talismans = true
       player.unlocks.blessings = true
+      shouldReveal = true
     }
-    if (player.highestchallengecompletions[10] > 0) {
+    if (!player.unlocks.ascensions && player.highestchallengecompletions[10] > 0) {
       player.unlocks.ascensions = true
+      shouldReveal = true
+    }
+    if (shouldReveal) {
+      revealStuff()
     }
     if (
       !player.retrychallenges
