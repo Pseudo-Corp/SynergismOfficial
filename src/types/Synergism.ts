@@ -361,6 +361,7 @@ export interface Player {
     highestCleared: number
     autoIncrease: boolean
     cleanseToHighest: boolean
+    cleanseKeepsNext: boolean
     showRealTime: boolean
     loadouts: number[]
   }

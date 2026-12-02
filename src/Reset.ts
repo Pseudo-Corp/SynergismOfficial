@@ -1142,6 +1142,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.corruptions.autoIncrease = player.corruptions.autoIncrease
   hold.corruptions.highestCleared = player.corruptions.highestCleared
   hold.corruptions.cleanseToHighest = player.corruptions.cleanseToHighest
+  hold.corruptions.cleanseKeepsNext = player.corruptions.cleanseKeepsNext
   hold.corruptions.showRealTime = player.corruptions.showRealTime
   hold.corruptions.loadouts = [...player.corruptions.loadouts]
   hold.toggles = player.toggles

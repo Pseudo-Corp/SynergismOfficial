@@ -5524,6 +5524,8 @@
       "description": "Free this world of sin.",
       "current": "Set Corruption to level 0 for this Ascension and the next. Does not reset your current Ascension.",
       "currentHighest": "Set the next Ascension to level {{level}}, your highest cleared level. This Ascension also drops to that level if it is higher. Does not reset your current Ascension.",
+      "currentKeepNext": "Set this Ascension to Corruption level 0. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
+      "currentHighestKeepNext": "Drop this Ascension to level {{level}}, your highest cleared level, if it is higher. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
       "planned": "Press Cleanse, then Confirm, to go through with it.",
       "multiplier": "Note: if you need to do this, you may have bitten off more than you can chew."
     },
@@ -5823,6 +5825,7 @@
     "toggles": {
       "autoIncrease": "Set Corruption Level to highest unlocked",
       "cleanseToHighest": "Cleanse to highest Corruption Level cleared",
+      "cleanseKeepsNext": "Cleansing keeps the next Ascension's Corruption Level",
       "manualOnly": "<<gold|⚠>> Settings only apply when you manually Ascend!"
     },
     "controls": {

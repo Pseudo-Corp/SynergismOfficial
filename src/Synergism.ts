@@ -909,6 +909,7 @@ export const player: Player = {
     highestCleared: 0,
     autoIncrease: false,
     cleanseToHighest: false,
+    cleanseKeepsNext: false,
     showRealTime: false,
     loadouts: Array.from({ length: corruptionLoadoutCount }, () => 0)
   },

@@ -324,6 +324,11 @@ export const toggleCorruptionCleanseToHighest = () => {
   corruptionStatsUpdate()
 }
 
+export const toggleCorruptionCleanseKeepsNext = () => {
+  player.corruptions.cleanseKeepsNext = !player.corruptions.cleanseKeepsNext
+  corruptionStatsUpdate()
+}
+
 export const toggleCorruptionShowRealTime = () => {
   player.corruptions.showRealTime = !player.corruptions.showRealTime
   corruptionStatsUpdate()
@@ -333,7 +338,11 @@ export const toggleCorruptionShowRealTime = () => {
 export const cleanseCorruptions = () => {
   const level = player.corruptions.cleanseToHighest ? corruptionCleanseLevel() : 0
   player.corruptions.used = Math.min(player.corruptions.used, level)
-  setNextCorruptionLevel(level)
+  if (player.corruptions.cleanseKeepsNext) {
+    corruptionStatsUpdate()
+  } else {
+    setNextCorruptionLevel(level)
+  }
   DOMCacheGetOrSet('corruptionCleanseConfirm').style.visibility = 'hidden'
 }
 
@@ -596,9 +605,12 @@ const corruptionDetailsModalHTML = (target: CorruptionModalTarget) => {
     </div>
     <div class="corruptionDetailsModalDescription">${i18next.t('corruptions.exitCorruption.description')}</div>
     <div class="corruptionDetailsModalCurrent">${
-      player.corruptions.cleanseToHighest
-        ? i18next.t('corruptions.exitCorruption.currentHighest', { level: format(corruptionCleanseLevel()) })
-        : i18next.t('corruptions.exitCorruption.current')
+      i18next.t(
+        `corruptions.exitCorruption.${player.corruptions.cleanseToHighest ? 'currentHighest' : 'current'}${
+          player.corruptions.cleanseKeepsNext ? 'KeepNext' : ''
+        }`,
+        { level: format(corruptionCleanseLevel()) }
+      )
     }</div>
     <div class="corruptionDetailsModalPlanned">${i18next.t('corruptions.exitCorruption.planned')}</div>
     <div class="corruptionDetailsModalFormula">${i18next.t('corruptions.exitCorruption.multiplier')}</div>
@@ -837,6 +849,7 @@ const corruptionLevelCapUpdate = () => {
   DOMCacheGetOrSet('corruptionLevelControls').style.display = maxCorruptionLevel() === 0 ? 'none' : ''
   getElementById<HTMLInputElement>('corruptionAutoIncreaseToggle').checked = player.corruptions.autoIncrease
   getElementById<HTMLInputElement>('corruptionCleanseToHighestToggle').checked = player.corruptions.cleanseToHighest
+  getElementById<HTMLInputElement>('corruptionCleanseKeepsNextToggle').checked = player.corruptions.cleanseKeepsNext
   getElementById<HTMLInputElement>('corruptionShowRealTimeToggle').checked = player.corruptions.showRealTime
 }
 

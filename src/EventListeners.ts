@@ -40,6 +40,7 @@ import {
   resetCorruptionProgress,
   setNextCorruptionLevel,
   toggleCorruptionAutoIncrease,
+  toggleCorruptionCleanseKeepsNext,
   toggleCorruptionCleanseToHighest,
   toggleCorruptionShowRealTime
 } from './Corruptions'
@@ -1686,6 +1687,10 @@ export const generateEventHandlers = () => {
   DOMCacheGetOrSet('corruptionCleanseToHighestToggle').addEventListener(
     'change',
     () => toggleCorruptionCleanseToHighest()
+  )
+  DOMCacheGetOrSet('corruptionCleanseKeepsNextToggle').addEventListener(
+    'change',
+    () => toggleCorruptionCleanseKeepsNext()
   )
   DOMCacheGetOrSet('corruptionShowRealTimeToggle').addEventListener('change', () => toggleCorruptionShowRealTime())
   for (const [id, delta] of corruptionLevelSteps) {
