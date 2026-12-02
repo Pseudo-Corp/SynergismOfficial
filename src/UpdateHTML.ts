@@ -1379,6 +1379,7 @@ type PurchasePromptText = {
   summaryKey: string
   affordableKey: string
   unavailable: string
+  getValue?: (levels: number) => number
 }
 
 /** Buy levels of Singularity-tier upgrades by level count or resource budget. */
@@ -1413,7 +1414,8 @@ export const StockPurchasePrompt = (options: SingularityUpgradePurchaseOptions &
     costLabel: i18next.t('shop.goldenQuarkStockMarket.prompt.quarks'),
     summaryKey: 'shop.goldenQuarkStockMarket.prompt.summary',
     affordableKey: 'shop.goldenQuarkStockMarket.prompt.affordable',
-    unavailable: i18next.t('shop.goldenQuarkStockMarket.prompt.unavailable')
+    unavailable: i18next.t('shop.goldenQuarkStockMarket.prompt.unavailable'),
+    getValue: (stocks) => stocks * options.getStockValue()
   }))
 
 const openPurchasePrompt = (
@@ -1467,7 +1469,8 @@ const openPurchasePrompt = (
           ? ''
           : i18next.t(text.affordableKey, {
             levels: format(affordable.levels, 0, true),
-            cost: format(affordable.cost, 2, true)
+            cost: format(affordable.cost, 2, true),
+            value: format(text.getValue?.(affordable.levels) ?? 0, 2, true)
           })
       } else if (quote === null) {
         summary.textContent = i18next.t('general.purchasePrompt.invalid')
@@ -1476,7 +1479,8 @@ const openPurchasePrompt = (
       } else {
         summary.textContent = i18next.t(text.summaryKey, {
           levels: format(quote.levels, 0, true),
-          cost: format(quote.cost, 2, true)
+          cost: format(quote.cost, 2, true),
+          value: format(text.getValue?.(quote.levels) ?? 0, 2, true)
         })
       }
     }

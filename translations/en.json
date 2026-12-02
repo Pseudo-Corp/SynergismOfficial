@@ -3619,8 +3619,8 @@
         "hint": "Enter Stocks or a Quark budget.",
         "stocks": "Stocks to buy",
         "quarks": "Quarks to spend",
-        "summary": "Buy {{levels}} Stocks for {{cost}} Quarks.",
-        "affordable": "You can afford {{levels}} Stocks for {{cost}} Quarks.",
+        "summary": "Buy {{levels}} Stocks worth {{value}} Golden Quarks for {{cost}} Quarks.",
+        "affordable": "You can afford {{levels}} Stocks worth {{value}} Golden Quarks for {{cost}} Quarks.",
         "unavailable": "You can't purchase any Stocks with selected Stocks or budget."
       }
     },
