@@ -4026,10 +4026,7 @@
       },
       "firstClearTokens": {
         "name": "First to the Slaughter",
-        "default": "Every Corruption level's First completion bonus is increased by 1 Token!"
-      },
-      "lastClearTokens": {
-        "name": "The Blessing of Finality, Corruptions",
+        "hasLevel1": "Every Corruption level's First completion bonus is increased by 2 Tokens!",
         "default": "Every Corruption level's First completion bonus is increased by 1 Token!"
       },
       "bonusTokens": {

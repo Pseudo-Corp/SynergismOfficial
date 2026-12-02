@@ -3375,9 +3375,13 @@ export const singularityPerks: SingularityPerk[] = [
   },
   {
     name: 'singularity.perks.firstClearTokens.name',
-    levels: [16],
-    description: () => {
-      return i18next.t('singularity.perks.firstClearTokens.default')
+    levels: [16, 69],
+    description: (n: number, levels: number[]) => {
+      if (n >= levels[1]) {
+        return i18next.t('singularity.perks.firstClearTokens.hasLevel1')
+      } else {
+        return i18next.t('singularity.perks.firstClearTokens.default')
+      }
     },
     ID: 'firstClearTokens'
   },
@@ -3545,14 +3549,6 @@ export const singularityPerks: SingularityPerk[] = [
       return i18next.t('singularity.perks.evenMoreQuarks.bug')
     },
     ID: 'congealedblueberries'
-  },
-  {
-    name: 'singularity.perks.lastClearTokens.name',
-    levels: [69],
-    description: () => {
-      return i18next.t('singularity.perks.lastClearTokens.default')
-    },
-    ID: 'lastClearTokens'
   },
   {
     name: 'singularity.perks.recyclistsDesktop.name',
@@ -3801,7 +3797,6 @@ const SINGULARITY_PERK_TREE_PLACEMENTS: Record<string, SingularityPerkTreePlacem
   tokenInheritance: { parentID: 'welcometoSingularity', x: -3, y: -2, independentChildConnections: true },
   bonusTokens: { parentID: 'tokenInheritance', x: -4, y: -3 },
   firstClearTokens: { parentID: 'tokenInheritance', x: -4, y: -2 },
-  lastClearTokens: { parentID: 'firstClearTokens', x: -5, y: -2 },
   sweepomatic: { parentID: 'welcometoSingularity', x: -3, y: 0 },
   automationUpgrades: { parentID: 'sweepomatic', x: -4, y: 0, independentChildConnections: true },
   potionAutogenerator: { parentID: 'automationUpgrades', x: -4, y: 1 },
