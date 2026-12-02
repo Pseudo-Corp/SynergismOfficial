@@ -2452,7 +2452,6 @@ const createBlueberryTree = (modules: BlueberryOpt, giveAlert = true) => {
   // Check to see if tree being created is valid.
   const isPossible = validateBlueberryTree(modules)
   if (!isPossible) {
-    void Alert(i18next.t('ambrosia.importTree.failure'))
     return false
   }
 
@@ -2493,7 +2492,9 @@ export const importBlueberryTree = (input: string | null) => {
   } else {
     try {
       const modules = JSON.parse(input) as BlueberryOpt
-      createBlueberryTree(modules)
+      if (!createBlueberryTree(modules)) {
+        void Alert(i18next.t('ambrosia.importTree.failure'))
+      }
     } catch {
       Alert(i18next.t('ambrosia.importTree.error'))
       return
@@ -2534,16 +2535,24 @@ export const loadoutHandler = (n: number, modules: BlueberryOpt) => {
     saveBlueberryTree(n, modules)
   }
   if (player.blueberryLoadoutMode === 'loadTree') {
-    if (createBlueberryTree(modules)) {
-      setLastBlueberryLoadout(n)
-    }
+    loadBlueberryLoadout(n, true)
   }
 }
 
-export const loadBlueberryLoadout = (n: number) => {
-  if (createBlueberryTree(player.blueberryLoadouts[n] ?? { ambrosiaTutorial: 0 }, false)) {
+export const loadBlueberryLoadout = (n: number, giveAlert = false) => {
+  const modules = player.blueberryLoadouts[n] ?? { ambrosiaTutorial: 0 }
+  if (createBlueberryTree(modules, giveAlert)) {
     setLastBlueberryLoadout(n)
+    return
   }
+
+  if (Object.keys(modules).length === 0) {
+    void Alert(i18next.t('ambrosia.importTree.failure'))
+    return
+  }
+
+  player.blueberryLoadouts[n] = {}
+  void Alert(i18next.t('ambrosia.loadouts.invalidCleared', { n }))
 }
 
 const isBlueberryTreeLoaded = (modules: BlueberryOpt) =>
@@ -2556,7 +2565,7 @@ export const autoLoadBlueberryLoadout = (n: number) => {
     return
   }
   const modules = player.blueberryLoadouts[n] ?? {}
-  if (isBlueberryTreeLoaded(modules) || (validateBlueberryTree(modules) && createBlueberryTree(modules, false))) {
+  if (isBlueberryTreeLoaded(modules) || createBlueberryTree(modules, false)) {
     setLastBlueberryLoadout(n)
   }
 }

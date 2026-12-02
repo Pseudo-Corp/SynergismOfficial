@@ -322,7 +322,8 @@
       "imported": "Imported loadout",
       "quickSave": "SAVE TO LOADOUT {{n}}",
       "quickSaveEmpty": "SAVE TO LOADOUT: -",
-      "quickSaveNone": "Load or save a loadout slot first, then this button will overwrite that same slot!"
+      "quickSaveNone": "Load or save a loadout slot first, then this button will overwrite that same slot!",
+      "invalidCleared": "Loadout {{n}} is invalid and has been cleared."
     },
     "edit": {
       "enter": "EDIT LEVELS",
