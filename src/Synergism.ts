@@ -2088,7 +2088,7 @@ export const format = (
     return `${mantissaLook}e${powerLook}` // Returns format (1.23e456,789)
   } else if (power >= 1e6) {
     // The only difference between Default and Pure Scientific is how it handles numbers larger than 1e1M / E1e6 || rus9384
-    if (player.notation === 'Pure Scientific') {
+    if (player.notation !== 'Default') {
       return `E${format(power, 3, false, truncate)}`
     }
 
