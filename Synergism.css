@@ -9881,6 +9881,10 @@ html:not([data-mobile="true"]) #mainHeader:not(.headerEditMode) .ascensionStats:
     cursor: pointer;
 }
 
+.singularityUpgrade > img {
+    transition: filter var(--transition-extra);
+}
+
 #singularityInfo {
     display: grid;
     grid-template-columns: repeat(2, auto);
