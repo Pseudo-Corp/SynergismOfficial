@@ -3005,7 +3005,7 @@
       "restrictions": {
         "intro": "Ветеранам Синергизма приходилось жить в более суровых Порчах, чем вы. Докажите свою ценность, накопив как можно больше Монет под влиянием коварных модификаторов!",
         "modifiers": {
-          "viscosity": "☆ <<orange|Viscosity>>: Free Accelerators and Multipliers are raised to <<gold|^{{value}}>>",
+          "viscosity": "☆ <<orange|Вязкость>>: Бесплатные Ускорители и Множители возводятся в <<gold|^{{value}}>>",
           "dilation": "☆ <<orange|Time Dilation>>: Global Speed <<gold|×{{value}}>>",
           "hyperchallenge": "☆ <<orange|The Hyperchallenge Cube>>: Challenge 1-10 requirement exponents <<gold|×{{value}}>>",
           "illiteracy": "☆ <<orange|Defunded Education>>: Obtainium multipliers are raised to <<gold|^{{value}}>>",
@@ -3492,7 +3492,7 @@
       "instantChallengeExit": "Instantly gain T Challenge completions up to highest completed when exiting R Challenges.",
       "instantChallengeExitAscension": "Instantly gain T Challenge completions up to highest completed when exiting R Challenges or Ascending.",
       "instantChallengeCompletions": "Gain up to 11 T and R Challenge completions per tick, including those from Researches 3x21 to 3x25.",
-      "antSpeed": "Each level grants +4 Ant ELO per level. Don't ask where it comes from.",
+      "antSpeed": "Каждый уровень даёт +8 ELO Муравьёв за уровень. Не спрашивайте откуда.",
       "cashGrab": "Это обдираловка, но она даёт пару интересных статов. +1% производства Подношений и Обтаниума за уровень.",
       "shopTalisman": "Навсегда открывает талисман Магазина!",
       "shopMindPalace": "There are buildings everywhere for those with the MIND to see! When you purchase any type of building, it no longer deducts resources from you.",
@@ -3646,7 +3646,7 @@
       "obtainiumEX": "Вы получаете на <<pink|{{amount}}>> больше обтаиниума!",
       "obtainiumAuto": "Try to upgrade Research each tick, with <<pink|{{amount}}>> Research Costs.",
       "instantChallenge": "Даже для премиум магазина это довольно очевидно, не так ли?",
-      "antSpeed": "Муравьиный ELO увеличен на <<0>>.",
+      "antSpeed": "Муравьиный ELO увеличен на <<orchid|{{amount}}>>.",
       "cashGrab": "You will gain <<gold|{{amount}}>> more Obtainium and Offerings!",
       "shopTalisman": "Даже для премиум магазина это довольно очевидно, не так ли?",
       "shopMindPalace": {
@@ -4056,7 +4056,7 @@
       },
       "eloBonus": {
         "name": "Advanced... Cheating Tactics?",
-        "default": "You use some highly unconventional methods to increase your Ant ELO! ELO is increased by <<orchid|{{amount}}%>>."
+        "default": "Вы используете ещё более незамысловатые методы, чтобы увеличить ELO муравьёв! ELO увеличивается на <<orchid|{{amount}}%>>."
       },
       "invigoratedSpirits": {
         "name": "Invigorated Spirits!",
@@ -5377,7 +5377,7 @@
   "corruptions": {
     "names": {
       "construction": "Конструирование (Грубый Фундамент)",
-      "viscosity": "Viscous Multiplier and Accelerators (Viscosity)",
+      "viscosity": "Множители и Ускорители (Вязкость)",
       "salvage": "Снижение Утилизации (Неудовлетворительные Подношения)",
       "drought": "Less Fruitful Harvests (Drought)",
       "hyperchallenge": "The Hyperchallenge Cube (Hyperchallenge)",
@@ -5585,7 +5585,7 @@
       "done": "Corruption progress has been reset."
     },
     "intro": "Самая прибыльная затея - это та, на которую немногие отважились бы пуститься.",
-    "traitInfo": "Choose how hard you want your next Ascension to be. <<var(--red-text-color)|Don't bite off more than you can chew...>>",
+    "traitInfo": "Выберите, насколько сложным вы хотите ваше следующее вознесение. <<var(--red-text-color)|Не откусывайте больше, чем вы сможете прожевать...>>",
     "autoAscend": {
       "on": "Авто Вознесение [ON]",
       "off": "Авто Вознесение [OFF]",
