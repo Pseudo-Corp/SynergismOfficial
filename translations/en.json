@@ -5568,8 +5568,8 @@
       "heading": "This Ascension",
       "c10": "Challenge 10 Completions",
       "tokensGained": "Tokens Gained",
-      "sinceSuccessful": "Since Last Successful Ascension",
-      "sinceAttempted": "Since Last Attempted Ascension",
+      "sinceSuccessful": "Since Last Ascension with a Challenge 10 Completion",
+      "sinceAttempted": "Since Last Ascension",
       "realTime": "Show Real Time",
       "tokensValue": "{{earned}}",
       "tokensValueBonus": "{{earned}} ({{base}} +{{percent}}%)"
@@ -5683,10 +5683,8 @@
             "cc": "Challenge Completions (Score for Challenge 15)",
             "mc": "Maxed Challenge",
             "stall": "Seconds since a Cube type per second last went up",
-            "t": "Since Last Successful Ascension, In-game (seconds)",
-            "srt": "Since Last Successful Ascension, Real (seconds)",
-            "at": "Since Last Attempted Ascension, In-game (seconds)",
-            "rt": "Since Last Attempted Ascension, Real (seconds)",
+            "at": "Since Last Ascension, In-game (seconds)",
+            "rt": "Since Last Ascension, Real (seconds)",
             "sg": "Current Singularity",
             "aag": "Antiquities of Ant God level",
             "gs": "Game Section",
@@ -5744,6 +5742,8 @@
           "ambrosiaLoadout": "Ambrosia Loadout",
           "ambrosiaLoadoutSlot": "Ambrosia Loadout {{slot}}",
           "ambrosiaLoadoutWrite": "Ambrosia Loadout {{slot}} loaded",
+          "cooldownLabel": "Cooldown (optional): real seconds before this rule can run again",
+          "cooldownDescription": "Cooldown: {{seconds}} real seconds",
           "modifierStates": {
             "enable": "Enable",
             "disable": "Disable"
@@ -5759,6 +5759,7 @@
             "behind": "Rule {{number}} first",
             "waiting": "Waiting",
             "excepted": "Exception",
+            "cooldown": "Cooldown {{time}}",
             "locked": "Locked",
             "explain": {
               "ready": "Its condition is met, so it runs next.",
@@ -5766,6 +5767,7 @@
               "behind": "Its condition is met, but Rule {{number}} is higher in the list and runs first.",
               "waiting": "Its condition is not met yet.",
               "excepted": "Its condition is met, but so is its exception, so it is skipped.",
+              "cooldown": "Its condition is met, but it ran less than {{seconds}} real seconds ago, so it is skipped for {{time}}.",
               "locked": "It changes Corruptions, which you can't do until you complete Challenge 11, so it is skipped."
             },
             "when": "WHEN:",
@@ -5802,12 +5804,13 @@
           "invalidName": "Line {{line}}, column {{column}}: The rule name is not a valid quoted name.",
           "nameTooLong": "Line {{line}}, column {{column}}: Rule names can be at most 20 characters long.",
           "nameNotAscii": "Line {{line}}, column {{column}}: Rule names can only use English letters, numbers, spaces and standard keyboard symbols.",
-          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout) or s1 to s8 (Loadout).",
+          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown) or s1 to s8 (Loadout).",
           "invalidModifierValue": "Line {{line}}, column {{column}}: Modifiers must be set to 1 (enable) or 0 (disable).",
           "duplicateModifier": "Line {{line}}, column {{column}}: This modifier is already set for this rule.",
           "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s8. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
           "duplicateLoadout": "Line {{line}}, column {{column}}: This Loadout is already changed by this rule.",
           "invalidAmbrosiaLoadout": "Line {{line}}, column {{column}}: Ambrosia Loadouts are al=1 to al=16.",
+          "invalidCooldown": "Line {{line}}, column {{column}}: Cooldowns are cd= followed by a number of real seconds of 0 or more, like cd=60.",
           "tooManyComparisons": "Line {{line}}, column {{column}}: A condition or exception can have at most 16 comparisons.",
           "ruleTooLong": "Line {{line}}: Rule is too long."
         }

@@ -6,6 +6,7 @@ import {
   type AutoAscendExpr,
   type AutoAscendProtocol,
   type AutoAscendRule,
+  autoAscendRuleCooldownRemaining,
   autoAscendRules,
   type AutoAscendRuleStatus,
   autoAscendRuleStatus,
@@ -56,7 +57,7 @@ import { isCorruptionUnlocked } from './Corruptions'
 import { readFileAsText } from './ImportExport'
 import type { SingularityChallengeDataKeys } from './SingularityChallenges'
 import { gameStages } from './Statistics'
-import { format, player } from './Synergism'
+import { format, formatTimeShort, player } from './Synergism'
 import { Alert, CloseModal, Confirm, MEDIUM_MODAL_UPDATE_TICK, Modal, Notification } from './UpdateHTML'
 import { checkMark, isMobile } from './Utility'
 
@@ -81,6 +82,7 @@ type RuleDraft = {
   modifiers: ProtocolModifiers
   loadouts: LoadoutWrite[]
   ambrosiaLoadout: number | null
+  cooldown: number
   disabled: boolean
   exceptionOpen: boolean
   start: RuleStart | null
@@ -485,7 +487,10 @@ const describeAction = (rule: AutoAscendRule) => {
   const ambrosiaLoadout = rule.ambrosiaLoadout !== null && isAmbrosiaLoadoutUnlocked()
     ? [i18next.t(`${uiKey}.ambrosiaLoadoutWrite`, { slot: rule.ambrosiaLoadout })]
     : []
-  const extras = [...loadouts, ...modifiers, ...ambrosiaLoadout].join(', ')
+  const cooldown = rule.cooldown === 0
+    ? []
+    : [i18next.t(`${uiKey}.cooldownDescription`, { seconds: format(rule.cooldown, 2, true) })]
+  const extras = [...loadouts, ...modifiers, ...ambrosiaLoadout, ...cooldown].join(', ')
   return extras === '' ? describeProtocol(rule.protocol) : `${describeProtocol(rule.protocol)} (${extras})`
 }
 
@@ -903,6 +908,7 @@ const buildDraftRule = (): AutoAscendRule | null => {
     modifiers: { ...draft.modifiers },
     loadouts: draft.loadouts.map((write) => ({ ...write })),
     ambrosiaLoadout: draft.ambrosiaLoadout,
+    cooldown: draft.cooldown,
     disabled: draft.disabled
   }
 }
@@ -955,7 +961,7 @@ const applyTemplate = (template: RuleTemplate) => {
   const rule = parseRule(template.text)
   rule.name = templateName(template).slice(0, maxRuleNameLength)
   draft = draftFromRule(draft.index, rule)
-  ;(DOMCacheGetOrSet('autoAscendRuleName') as HTMLInputElement).value = draft.name
+  syncDraftInputs(draft)
   renderEditor()
   DOMCacheGetOrSet('autoAscendRuleEditor').focus()
 }
@@ -997,10 +1003,18 @@ const draftFromRule = (index: number | null, rule: AutoAscendRule | undefined): 
   modifiers: rule === undefined ? {} : { ...rule.modifiers },
   loadouts: rule === undefined ? [] : rule.loadouts.map((write) => ({ ...write })),
   ambrosiaLoadout: rule?.ambrosiaLoadout ?? null,
+  cooldown: rule?.cooldown ?? 0,
   disabled: rule?.disabled ?? false,
   exceptionOpen: index !== null || Boolean(rule?.exception),
   start: null
 })
+
+const syncDraftInputs = ({ name, cooldown }: RuleDraft) => {
+  ;(DOMCacheGetOrSet('autoAscendRuleName') as HTMLInputElement).value = name
+  const cooldownInput = DOMCacheGetOrSet('autoAscendRuleCooldown') as HTMLInputElement
+  cooldownInput.value = cooldown === 0 ? '' : String(cooldown)
+  cooldownInput.classList.remove('autoAscendInvalid')
+}
 
 const parseErrorMessage = (error: RuleParseError, line: number) =>
   i18next.t(`${errorKey}.${error.code}`, { line, column: error.column + 1 })
@@ -1024,15 +1038,14 @@ const applyRuleText = (text: string) => {
     return
   }
   errorElement.textContent = ''
-  ;(DOMCacheGetOrSet('autoAscendRuleName') as HTMLInputElement).value = draft.name
+  syncDraftInputs(draft)
   renderEditor()
 }
 
 const openEditor = (index: number | null) => {
   draft = draftFromRule(index, index === null ? undefined : autoAscendRules.list[index])
-  const nameInput = DOMCacheGetOrSet('autoAscendRuleName') as HTMLInputElement
-  nameInput.value = draft.name
-  nameInput.placeholder = i18next.t(`${uiKey}.namePlaceholder`, {
+  syncDraftInputs(draft)
+  ;(DOMCacheGetOrSet('autoAscendRuleName') as HTMLInputElement).placeholder = i18next.t(`${uiKey}.namePlaceholder`, {
     number: (index ?? autoAscendRules.list.length) + 1
   })
   renderEditor()
@@ -1123,12 +1136,18 @@ const ruleListStatuses = () => {
   }
 }
 
-const ruleStatusLabel = (status: RuleListStatus, first: number) =>
-  status === 'off' ? '' : i18next.t(`${uiKey}.ruleStatus.${status}`, { number: first + 1 })
+const cooldownTime = (rule: AutoAscendRule) => formatTimeShort(Math.ceil(autoAscendRuleCooldownRemaining(rule)))
 
-const ruleStatusExplanation = (status: RuleListStatus, first: number) =>
+const ruleStatusLabel = (status: RuleListStatus, first: number, rule: AutoAscendRule) =>
+  status === 'off'
+    ? ''
+    : i18next.t(`${uiKey}.ruleStatus.${status}`, { number: first + 1, time: cooldownTime(rule) })
+
+const ruleStatusExplanation = (status: RuleListStatus, first: number, rule: AutoAscendRule) =>
   i18next.t(`${uiKey}.ruleStatus.explain.${status === 'ready' && !isAutoAscendRunning() ? 'readyPaused' : status}`, {
-    number: first + 1
+    number: first + 1,
+    seconds: format(rule.cooldown, 2, true),
+    time: cooldownTime(rule)
   })
 
 const renderChecks = (expr: AutoAscendExpr): { met: boolean; html: string } => {
@@ -1158,8 +1177,8 @@ const registerRuleModal = (element: HTMLElement, rule: AutoAscendRule, index: nu
     const statusLine = status === 'off'
       ? ''
       : `<p><span class="autoAscendRuleStatusLabel" data-status="${status}">${
-        escapeHTML(ruleStatusLabel(status, first))
-      }</span>: ${escapeHTML(ruleStatusExplanation(status, first))}</p>`
+        escapeHTML(ruleStatusLabel(status, first, rule))
+      }</span>: ${escapeHTML(ruleStatusExplanation(status, first, rule))}</p>`
     const exception = rule.exception === null ? '' : ruleClause('except', rule.exception)
     return `<div class="autoAscendRuleModal"><p class="autoAscendRuleModalName">${
       escapeHTML(ruleDisplayName(rule, index))
@@ -1250,7 +1269,7 @@ const updateRuleStatuses = () => {
   const { first, statuses } = ruleListStatuses()
   chips.forEach((chip, index) => {
     const status = statuses[index]
-    const label = ruleStatusLabel(status, first)
+    const label = ruleStatusLabel(status, first, autoAscendRules.list[index])
     if (chip.dataset.status !== status || chip.textContent !== label) {
       chip.dataset.status = status
       chip.textContent = label
@@ -1353,6 +1372,16 @@ export const autoAscendRulesUICreate = () => {
   DOMCacheGetOrSet('autoAscendRuleName').addEventListener('input', (event) => {
     if (draft !== null) {
       draft.name = (event.target as HTMLInputElement).value
+      updatePreview()
+    }
+  })
+  DOMCacheGetOrSet('autoAscendRuleCooldown').addEventListener('input', (event) => {
+    const input = event.target as HTMLInputElement
+    const cooldown = input.value.trim() === '' ? 0 : Number(input.value)
+    const valid = Number.isFinite(cooldown) && cooldown >= 0
+    input.classList.toggle('autoAscendInvalid', !valid)
+    if (draft !== null && valid) {
+      draft.cooldown = cooldown
       updatePreview()
     }
   })

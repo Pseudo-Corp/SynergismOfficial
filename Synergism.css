@@ -6669,6 +6669,10 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
     width: 14em;
 }
 
+#autoAscendRuleCooldown {
+    width: 7em;
+}
+
 #autoAscendProtocolEditor {
     display: flex;
     flex-direction: column;
@@ -6734,7 +6738,9 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
 }
 
 .autoAscendRuleStatus[data-status="waiting"],
-.autoAscendRuleStatusLabel[data-status="waiting"] {
+.autoAscendRuleStatusLabel[data-status="waiting"],
+.autoAscendRuleStatus[data-status="cooldown"],
+.autoAscendRuleStatusLabel[data-status="cooldown"] {
     color: var(--gray-text-color);
 }
 
