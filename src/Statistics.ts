@@ -5888,27 +5888,32 @@ const allMiscStats: DecimalStatLineCategory = {
     {
       i18n: 'CoinsPrestige',
       stat: () => player.coinsThisPrestige,
-      color: 'var(--gold-color)'
+      color: 'var(--gold-color)',
+      displayCriterion: () => player.unlocks.prestige || player.highestSingularityCount >= 1
     },
     {
       i18n: 'CoinsTranscension',
       stat: () => player.coinsThisTranscension,
-      color: 'var(--gold-color)'
+      color: 'var(--gold-color)',
+      displayCriterion: () => player.unlocks.transcend || player.highestSingularityCount >= 1
     },
     {
       i18n: 'CoinsReincarnation',
       stat: () => player.coinsThisReincarnation,
-      color: 'var(--gold-color)'
+      color: 'var(--gold-color)',
+      displayCriterion: () => player.unlocks.reincarnate || player.highestSingularityCount >= 1
     },
     {
       i18n: 'CoinsAscension',
       stat: () => player.coinsThisAscension,
-      color: 'var(--gold-color)'
+      color: 'var(--gold-color)',
+      displayCriterion: () => player.ascensionCount > 0 || player.highestSingularityCount >= 1
     },
     {
       i18n: 'CoinsSingularity',
       stat: () => player.coinsThisSingularity,
-      color: 'var(--gold-color)'
+      color: 'var(--gold-color)',
+      displayCriterion: () => player.highestSingularityCount >= 1
     },
     {
       i18n: 'TotalCoins',
