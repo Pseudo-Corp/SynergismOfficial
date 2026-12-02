@@ -13,6 +13,7 @@ import {
   NUM_ELIGIBLE_CHALLENGES,
   resetChallengeSweep
 } from './Challenges'
+import { corruptionStatsUpdate } from './Corruptions'
 import { storageGetItem, storageSetItem } from './events/storage-events'
 import { initializeMessages } from './Messages'
 import { initializeOcteractUpgradeMap } from './Octeracts'
@@ -164,6 +165,7 @@ export const toggleChallenges = (
       reset('ascensionChallenge', false, 'enterChallenge', leftAscensionChallenge)
       applyChallengeInitialModifiers('ascensionChallenge', i)
       player.currentChallenge.ascension = i
+      corruptionStatsUpdate()
     }
   }
   updateChallengeDisplay()
