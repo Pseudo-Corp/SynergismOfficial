@@ -2288,7 +2288,8 @@
       },
       "ascensionChallenge": "Click this if you're in an Ascension Challenge and want to leave. You get it already!",
       "ascension": "Ascend, C-10 is required! Time: {{timeSpent}} Seconds. (Real-time {{realTimeSpent}} Seconds)",
-      "singularity": "Are you willing to give up your laurels for a greater Challenge? The Ant God bribes you with {{gqAmount}} Golden Quarks. Time: {{timeSpent}} Seconds."
+      "singularity": "Are you willing to give up your laurels for a greater Challenge? The Ant God bribes you with {{gqAmount}} Golden Quarks. Time: {{timeSpent}} Seconds.",
+      "singularityNoAntiquity": "Level up the Antiquities of Ant God Rune in the Runes tab to enter the Singularity!"
     },
     "challengeProgress": {
       "line": "{{check}} $t({{name}}) ({{comps}}/{{maxComps}}): <<gold|{{amount}}>> / <<gold|{{required}}>> {{resource}}",
@@ -8682,7 +8683,7 @@
     "singularityConfirm1": "So, what do you say? Do you wish to enter the Singularity?",
     "singularityConfirm2": "Are you sure you wish to enter the Singularity?",
     "singularityConfirm3": "Are you REALLY SURE? You cannot go back from this (without an older savefile)! Confirm one last time to finalize your decision.",
-    "noAntiquity": "Hmph. Please return with an Antiquity. Thank you. -Ant God",
+    "noAntiquity": "Hmph. Please return with an Antiquity. Level up the Antiquities of Ant God Rune in the Runes tab, then come back. -Ant God",
     "insideSingularityChallenge": "Derpsmith thinks you are in a Singularity Challenge. You may exit it by clicking on the challenge icon in the Exalt tab.",
     "gameBeat": "Well. It seems you've reached the eye of the Singularity. I'm pleased. This also means there is nowhere to go from here. At least, not until higher powers expand your journey.",
     "exitAscensionChallenge": "Are you absolutely sure that you want to exit the Ascension Challenge? You will need to clear challenge 10 again before you can attempt the challenge again!",

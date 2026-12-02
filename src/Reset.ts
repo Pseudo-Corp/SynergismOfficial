@@ -270,6 +270,11 @@ export const getResetDetails = (input: resetNames): ResetDetailsView => {
       resetDetails.infoColor = 'var(--gold-color)'
       break
     case 'singularity':
+      if (player.runeLevels[RuneType.Antiquities] === 0) {
+        resetDetails.infoText = i18next.t('reset.details.singularityNoAntiquity')
+        resetDetails.infoColor = 'var(--crimson-text-color)'
+        break
+      }
       resetDetails.infoText = i18next.t('reset.details.singularity', {
         gqAmount: format(calculateGoldenQuarks(), 2, true),
         timeSpent: format(player.singularityCounter, 0, false)
