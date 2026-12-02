@@ -507,7 +507,7 @@ export const updateHeaderInfo = () => {
       'octeractHeaderDisplay',
       cycleWhileEditing([false, true], layout.octeractPerSecond)
         ? i18next.t('headerLayout.perSecond', { x: format(calculateOcteractMultiplier(), 2, false, false) })
-        : format(player.wowOcteracts, 0, false, false)
+        : format(player.wowOcteracts, 2, false, false)
     )
   }
 
