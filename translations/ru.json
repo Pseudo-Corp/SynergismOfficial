@@ -2791,7 +2791,7 @@
     },
     "4": {
       "name": "Испытание Стоимость+ || {{- value}} Выполнений",
-      "progressName": "Cost+ Challenge",
+      "progressName": "Испытание Стоимость+",
       "flavor": "Вы богатеете, но инфляция ещё не стукнула? Тогда мы идём к вам!",
       "restrictions": "Выйдите за пределы и достигните цели, учитывая что строения монет и алмазов, ускорители, и множители стоят дороже. <br> ☆ Цены растут супер-экспоненциально после покупки <<gold|1,000>> каждого строения. <br> ☆ Каждое завершение понижает цифру выше на <<gold|10>> <br> ☆ Цены ускорителей и множителей <<gold|мгновенно>> растут супер-экспоненциально!",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2810,7 +2810,7 @@
     },
     "5": {
       "name": "Испытание Меньше алмазов || {{- value}} Выполнений",
-      "progressName": "Reduced Diamonds Challenge",
+      "progressName": "Испытание Меньше Алмазов",
       "flavor": "Вы когда-нибудь задумывались откуда у вас столько алмазов?",
       "restrictions": "Выйдите за пределы и достигните цели, учитывая что престижы дают в разы меньше алмазов! <br> ☆ Получение алмазов уменьшена до <<gold | монет^0.01>>",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2829,7 +2829,7 @@
     },
     "6": {
       "name": "Испытание Налоги+ || {{- value}} Выполнений",
-      "progressName": "Higher Tax Challenge",
+      "progressName": "Испытание Больше Налогов",
       "flavor": "Птичка нашептала налоговику, что вы недавно реинкарнировали...",
       "restrictions": "Реинкарнируйте и достигните цели, учитывая что вы платите больше налогов! <br> ☆ Ваша налоговая нагрузка умножена на <<gold|3 * (1 + завершения / 25)^2>> <br> ☆ Ваше производство монет поделено на <<gold | 1e250>>",
       "goal": "Цель: Заработать {{value}} осколков мифов в испытании.",
@@ -2886,7 +2886,7 @@
     },
     "9": {
       "name": "Испытание Без рун || {{- value}} Выполнений",
-      "progressName": "No Runes Challenge",
+      "progressName": "Испытание Без Рун",
       "flavor": "Ставлю на то, что вы даже не заметите исчезновение руны призмы.",
       "restrictions": "Реинкарнируйте и достигните цели, учитывая что руны всегда имеют эффект как на первом уровне. <br> ☆ Ваше производство монет поделено на <<gold | 1e2,000,000>>. Вам, вероятно, понадобится немного галактических крошек. <br> ☆ Ваша налоговая нагрузка уменьшено на <<pink|99.5%>> в качестве компенсации",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2905,7 +2905,7 @@
     },
     "10": {
       "name": "Испытание Садизм I || {{- value}} Выполнений",
-      "progressName": "Sadistic Challenge I",
+      "progressName": "Испытание Садизм I",
       "flavor": "Извиняюсь за то, что я высвободил в мир. Вы читаете запись на полу: \"Вам, вероятно, понадобится 1e300 галактических крошек, чтобы пройти данное испытание. Попробуйте принести в жертву больше муравейников, повысить мастерство муравьёв и стать едиными с муравьиным Богом, чтобы достичь этого.\" ",
       "restrictions": "Реинкарнируйте и достигните цели, но вы проходите смесь из первых пяти испытаний одновременно! <br> ☆ Сила ускорителей = <<gold|1>> всё время! <br> ☆ Сила множителей = <<gold|1>> всё время! <br> ☆ Стоимость строений растёт супер-экспоненциально после <<gold|25,000>> покупок. На это влияет задержка стоимости строений <br> ☆ Получение алмазов уменьшена до <<gold | монеты^0.0001>> <br> ☆ Получения мифов уменьше до <<gold | монеты^0.001>>",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2964,7 +2964,7 @@
       "name": "Испытание Налоги+++ || {{- value}} выполнений",
       "progressName": "Tax+++ Challenge",
       "flavor": "Удачи с ФНС, приятель.",
-      "restrictions": "Ascend and reach the goal, but taxes are much higher and grow with challenge completions. <br> ☆ Ant Speed <<gold|^num:((0.23))>> <br> ☆ Each Transcension and Reincarnation Challenge completed multiplies your tax burden by <<gold|num:((1.05))>> (completions awarded at the start of an Ascension do not count) <br> ☆ You can only complete at most one challenge per tick, to help avoid fatal mistakes",
+      "restrictions": "Вознеситесь и достигните цели, но налоги намного выше и растут с завершением испытаний. <br> ☆ Скорость муравьёв <<gold|^num:((0.23))>> <br> ☆ Каждое завершение испытаний Выхода за Пределы и Реинкарнации умножает налоговую нагрузку на <<gold|num:((1.05))>> (завершения, полученные в начале Вознесения не считаются) <br> ☆ Вы можете выполнять только один уровень испытания за такт во избежании серьёзных ошибок",
       "goal": "Цель: Выполните испытание 10 [Испытание Садизм I] {{value}} раз.",
       "per": {
         "1": "Taxes xnum:((0.966))! Current: ",
@@ -2983,7 +2983,7 @@
       "name": "Испытание Без исследований || {{- value}} Выполнений",
       "progressName": "No Research Challenge",
       "flavor": "Измерение, которое никогда не прорвалось через тёмные времена. Многие даже бояться шагнуть.",
-      "restrictions": "Вознеситесь и достигните цели, но вы не получаете ни обтаиниума, ни исследований. <br> ☆ Скорость муравьёв <<gold|^0.2>>",
+      "restrictions": "Вознеситесь и достигните цели, но вы не получаете Обтаниум и не можете приобрести никакие исследования. <br> ☆ Производство Муравьёв <<gold|^num:((0.2))>>",
       "goal": "Цель: Выполните испытание 10 [Испытание Садизм I] {{value}} раз.",
       "per": {
         "1": "+50% к силе эффекта исследования с 1x1 по 1x5. Текущее: ",
@@ -3006,22 +3006,22 @@
         "intro": "Ветеранам Синергизма приходилось жить в более суровых Порчах, чем вы. Докажите свою ценность, накопив как можно больше Монет под влиянием коварных модификаторов!",
         "modifiers": {
           "viscosity": "☆ <<orange|Вязкость>>: Бесплатные Ускорители и Множители возводятся в <<gold|^{{value}}>>",
-          "dilation": "☆ <<orange|Time Dilation>>: Global Speed <<gold|×{{value}}>>",
-          "hyperchallenge": "☆ <<orange|The Hyperchallenge Cube>>: Challenge 1-10 requirement exponents <<gold|×{{value}}>>",
-          "illiteracy": "☆ <<orange|Defunded Education>>: Obtainium multipliers are raised to <<gold|^{{value}}>>",
-          "illiteracyImproved": "☆ <<orange|Defunded Education>>: Obtainium multipliers are raised to <<gold|^{{value}}>>, improving up to <<gold|^{{max}}>> as you gain Obtainium",
-          "drought": "☆ <<orange|Drought>>: Salvage for the first five Runes <<gold|{{value}}>>",
-          "recession": "☆ <<orange|Recession>>: Coin gain is raised to <<gold|^{{value}}>>",
-          "recessionImproved": "☆ <<orange|Recession>>: Coin gain is raised to <<gold|^{{value}}>>, improving up to <<gold|^{{max}}>> as you gain Coins",
-          "deflation": "☆ <<orange|Crystal Mine Collapse>>: Diamond gain exponent <<gold|×{{value}}>>",
+          "dilation": "☆ <<orange|Замедление Времени>>: Глобальная Скорость <<gold|×{{value}}>>",
+          "hyperchallenge": "☆ <<orange|Куб Сверхиспытаний>>: Степень требований к Испытаниям 1-10 <<gold|×{{value}}>>",
+          "illiteracy": "☆ <<orange|Образовательский Долг>>: Множители Обтаимиума возводятся в <<gold|^{{value}}>>",
+          "illiteracyImproved": "☆ <<orange|Образовательский Долг>>: Множители Обтаимиума возводятся в <<gold|^{{value}}>>. Эта степень стремится к <<gold|^{{max}}>> по мере получения Обтаиниума",
+          "drought": "☆ <<orange|Засуха>>: Утилизация первых пять рун <<gold|{{value}}>>",
+          "recession": "☆ <<orange|Рецессия>>: Прибыль Монет возводится в <<gold|^{{value}}>>",
+          "recessionImproved": "☆ <<orange|Рецессия>>: Прибыль Монет возводится в <<gold|^{{value}}>>. Эта степень стремится к <<gold|^{{max}}>> по мере получения Монет",
+          "deflation": "☆ <<orange|Коллапс Кристаллических Пещер>>: Степень к прибыли Алмазов <<gold|×{{value}}>>",
           "extinction": "☆ <<orange|Второй Метеорит>>: Количество Улучшений Муравьёв <<gold|÷{{value}}>>",
           "spirit": "<<orange|Богатый Дух>>: Сила Духов <<gold|×{{value}}>><br>(Сложность этих Порч пробуждает боевой <i>дух</i> внутри игрока...)"
         },
         "extraIntro": "А. ну, ещё эти модификаторы подкинем. Для разнообразия. Наслаждайтесь!",
         "extras": {
-          "antSpeed": "☆ Ant Speed <<gold|^num:((0.5))>>",
-          "fortunae": "☆ Fortunae Formicidae effect is multiplied by <<gold|0.0001>>",
-          "tax": "☆ Your Tax burden is reduced by <<pink|num:((99.9995))%>>",
+          "antSpeed": "☆ Скорость Муравьёв <<gold|^num:((0.5))>>",
+          "fortunae": "☆ Эффект Fortunae Formicidae умножается на <<gold|0.0001>>",
+          "tax": "☆ Ваша налоговая нагрузка снижена на <<pink|num:((99.9995))%>>",
           "construction": "☆ <<lime|+num:((1.5)) Конструирования>> за каждое полностью улучшенное Улучшение Платона (текущее <<lime|+{{value}}>>)"
         }
       },
@@ -6768,7 +6768,7 @@
       },
       "sadisticPrequel": {
         "name": "ВОЗВЫШЕНИЕ САДИЗМ III - Приквел",
-        "description": "How much more will Platonic misuse the word 'Sadistic'? [No Golden Quark, Octeract, OR Ambrosia Upgrades. Red Ambrosia Upgrades are still permissible.]",
+        "description": "Сколько раз переводчик, вместе с Платоном, будут неправильно переводить и употреблять слово 'Садизм?' [Без улучшений Золотых Кварков, Октерактов ИЛИ Амброзии. Красная Амброзия всё ещё допустима.]",
         "ScalingReward1": "+6% <<cyan|Quarks>> per completion!",
         "ScalingReward2": "+6% more <<orange|Free Upgrades>> from code 'Daily' per completion!",
         "ScalingReward3": "40 Achievement Points!",
