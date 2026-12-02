@@ -3244,6 +3244,11 @@ export const resetCheck = async (
         || (a !== 15 && !getShopUpgradeEffects('instantChallenge2', 'unlocked')))
     ) {
       reset('ascensionChallenge', false, undefined, a)
+    } else if (resetAfter && player.currentChallenge.ascension === 0) {
+      player.challengecompletions[10] = 0
+      player.highestchallengecompletions[10] = 0
+      player.corruptions.ascensionLevel = player.corruptions.used
+      corruptionStatsUpdate()
     }
   }
 
