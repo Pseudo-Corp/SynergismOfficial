@@ -5743,7 +5743,7 @@
           "ambrosiaLoadout": "Ambrosia Loadout",
           "ambrosiaLoadoutSlot": "Ambrosia Loadout {{slot}}",
           "ambrosiaLoadoutWrite": "Ambrosia Loadout {{slot}} loaded",
-          "cooldownLabel": "Cooldown (optional): real seconds before this rule can run again",
+          "cooldownLabel": "Cooldown (optional, real seconds)",
           "cooldownDescription": "Cooldown: {{seconds}} real seconds",
           "modifierStates": {
             "enable": "Enable",
@@ -8683,7 +8683,7 @@
     "singularityConfirm1": "So, what do you say? Do you wish to enter the Singularity?",
     "singularityConfirm2": "Are you sure you wish to enter the Singularity?",
     "singularityConfirm3": "Are you REALLY SURE? You cannot go back from this (without an older savefile)! Confirm one last time to finalize your decision.",
-    "noAntiquity": "Hmph. Please return with an Antiquity. Level up the Antiquities of Ant God Rune in the Runes tab, then come back. -Ant God",
+    "noAntiquity": "Hmph. Please return with an Antiquity. Level up the Antiquities of Ant God Rune in the Runes tab. -Ant God",
     "insideSingularityChallenge": "Derpsmith thinks you are in a Singularity Challenge. You may exit it by clicking on the challenge icon in the Exalt tab.",
     "gameBeat": "Well. It seems you've reached the eye of the Singularity. I'm pleased. This also means there is nowhere to go from here. At least, not until higher powers expand your journey.",
     "exitAscensionChallenge": "Are you absolutely sure that you want to exit the Ascension Challenge? You will need to clear challenge 10 again before you can attempt the challenge again!",
