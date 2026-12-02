@@ -34,9 +34,9 @@ import { PURPLE_REACTOR_TICK_INTERVAL } from './PurpleReactor'
 import { addBaseQuarks } from './Quark'
 import { getRedAmbrosiaUpgradeEffects } from './RedAmbrosiaUpgrades'
 import { Seed, seededRandom } from './RNG'
-import { buyAllBlessingLevels } from './RuneBlessings'
-import { allRuneTypes, getNumberUnlockedRunes, runes, RuneType, sacrificeOfferings } from './Runes'
-import { buyAllSpiritLevels } from './RuneSpirits'
+import { blessingRuneTypes, buyBlessingLevels } from './RuneBlessings'
+import { allRuneTypes, canAutoSacrificeRune, sacrificeOfferings } from './Runes'
+import { buySpiritLevels } from './RuneSpirits'
 import { getShopUpgradeEffects, useConsumable } from './Shop'
 import { getGQUpgradeEffect } from './singularity'
 import { getSingularityChallengeEffect } from './SingularityChallenges'
@@ -527,41 +527,35 @@ export const automaticTools = (input: AutoToolInput, time: number, globalSpeedMu
         player.sacrificeTimer >= calculateAutoSacrificeInterval()
         && player.offerings.gt(new Decimal())
       ) {
-        // Automatic purchase of Blessings
-        if (player.highestSingularityCount >= 15) {
-          if (player.toggles[36]) {
-            buyAllBlessingLevels(player.offerings.div(2))
-          }
-          if (player.toggles[37]) {
-            buyAllSpiritLevels(player.offerings.div(2))
-          }
-        }
         if (player.autoBuyFragment && player.highestSingularityCount >= 40) {
           buyAllTalismanResources()
         }
 
-        // If you bought cube upgrade 2x10 then it sacrifices to all runes equally
-        if (player.cubeUpgrades[20] === 1) {
-          let numUnlocked = getNumberUnlockedRunes()
+        const autoBlessings = player.highestSingularityCount >= 15 && player.toggles[36] && player.unlocks.blessings
+        const autoSpirits = player.highestSingularityCount >= 15 && player.toggles[37] && player.unlocks.spirits
+        const autoRunes = player.cubeUpgrades[20] === 1
+          ? allRuneTypes.filter(canAutoSacrificeRune)
+          : player.autoSacrificeRune !== null && canAutoSacrificeRune(player.autoSacrificeRune)
+          ? [player.autoSacrificeRune]
+          : []
 
-          // Do not purchase AoAG under s50
-          if (player.highestSingularityCount < 50 && runes[RuneType.Antiquities].isUnlocked()) {
-            numUnlocked -= 1
+        const numSinks = (autoBlessings ? blessingRuneTypes.length : 0)
+          + (autoSpirits ? blessingRuneTypes.length : 0)
+          + autoRunes.length
+
+        if (numSinks > 0) {
+          const offeringsPerSink = Decimal.floor(player.offerings.div(numSinks))
+          for (const rune of blessingRuneTypes) {
+            if (autoBlessings) {
+              buyBlessingLevels(rune, offeringsPerSink, true)
+            }
+            if (autoSpirits) {
+              buySpiritLevels(rune, offeringsPerSink, true)
+            }
           }
-
-          // Do not purchase IA under s30
-          if (player.highestSingularityCount < 30 && runes[RuneType.InfiniteAscent].isUnlocked()) {
-            numUnlocked -= 1
+          for (const rune of autoRunes) {
+            sacrificeOfferings(rune, offeringsPerSink, true)
           }
-
-          const offeringPerRune = Decimal.floor(player.offerings.mul(0.5).div(numUnlocked))
-
-          for (const rune of allRuneTypes) {
-            sacrificeOfferings(rune, offeringPerRune, true)
-          }
-        } else if (player.autoSacrificeRune !== null) {
-          // If you did not buy cube upgrade 2x10 it sacrifices to selected rune.
-          sacrificeOfferings(player.autoSacrificeRune, player.offerings, true)
         }
         player.sacrificeTimer = 0
       }

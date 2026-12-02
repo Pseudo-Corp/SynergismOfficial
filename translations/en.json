@@ -3172,7 +3172,7 @@
       "17": "[2x7] Yep. +8 exponent per level to crystals.",
       "18": "[2x8] Quantum tunnelling ftw. +20% Global Speed.",
       "19": "[2x9] Unlocks new Coin upgrades ranging from start of Ascend to after Challenge 10 and beyond.",
-      "20": "[2x10] The Rune automator in shop now spends all Offerings automatically, splitting them into unlocked runes evenly. It also buys levels 20 times faster. Have fun!",
+      "20": "[2x10] The Rune automator in shop now levels every unlocked Rune, splitting Offerings evenly with all other automated purchases. It also buys levels 20 times faster. Have fun!",
       "21": "[3x1] Perhaps a bonus will benefit you more? Add +15 base Cubes to the Cube Bank per level.",
       "22": "[3x2] The effect of Artemis Tributes is raised to the power of (1 + level / 100).",
       "23": "[3x3] For each 20 Cubes opened at once, you get 1 additional Tribute at random.",
@@ -6555,7 +6555,7 @@
     },
     "blessings": {
       "blessingName": "<b><<{{color}}|{{name}}>></b> Rune Blessing",
-      "buyUpTo": "Buy up to <<var(--orchid-text-color);|{{amount}}>> Levels per purchase, if affordable. [Input to toggle]",
+      "buyUpTo": "Buy up to <<var(--orchid-text-color);|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
       "autoRuneOn": "Auto Rune: ON",
       "autoRuneOff": "Auto Rune: OFF",
       "allIncreaseLevel": "ALL Increase Level",
@@ -6635,7 +6635,7 @@
         "description": "I too have a theoretical degree in Physics.",
         "obtainium": "<<pink | Obtainium Gain +{{val}}>> (+1% per num:((777777)) Spirit Power)"
       },
-      "buyUpTo": "Buy up to <<var(--orchid-text-color)|{{amount}}>> Levels per purchase, if affordable. [Input to toggle]",
+      "buyUpTo": "Buy up to <<var(--orchid-text-color)|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
       "increaseLevel": "Increase Level By <<lightgoldenrodyellow|{{amount}}>> [Cost: <<lightgoldenrodyellow|{{offerings}}>> Offerings]"
     },
     "lockedRune": "LOCKED",

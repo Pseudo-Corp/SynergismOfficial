@@ -202,15 +202,21 @@ const computeOfferingsToLevel = (bless: BlessingRuneType, level: number, runeEXP
   return Decimal.max(1, computeEXPLeftToLevel(bless, level).div(runeEXPPerOffering).ceil())
 }
 
-export const buyBlessingLevels = (blessing: BlessingRuneType, budget: Decimal) => {
+export const buyBlessingLevels = (blessing: BlessingRuneType, budget: Decimal, auto = false) => {
   if (!player.unlocks.blessings) {
     return
   }
 
-  const { levels, expRequired, offerings } = maxBlessingLevelPurchaseInformation(blessing, budget)
-  if (levels > 0 && offerings.lte(budget)) {
+  const { expRequired, offerings } = maxBlessingLevelPurchaseInformation(blessing, budget)
+  if (!auto && offerings.lte(budget)) {
     player.blessingEXP[blessing] = expRequired
     player.offerings = player.offerings.sub(offerings)
+  } else {
+    const exp = player.blessingEXP[blessing].add(budget.times(getRuneBlessingEXPPerOffering(blessing)))
+    if (exp.gt(player.blessingEXP[blessing])) {
+      player.blessingEXP[blessing] = exp
+      player.offerings = player.offerings.sub(budget)
+    }
   }
 
   updateLevelsFromEXP(blessing)
