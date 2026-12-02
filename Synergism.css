@@ -12886,10 +12886,6 @@ html[data-unread-messages="false"] .unreadMessages {
     display: none;
 }
 
-html[data-auto-ascend-unlock="true"] .autoAscendUnlock {
-    display: flex;
-}
-
 html[data-auto-ascend-unlock="false"] .autoAscendUnlock,
 html[data-auto-ascend-unlock="true"] #autoAscendRequiresCubeUpgrade10 {
     display: none;
