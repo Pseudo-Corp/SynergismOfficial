@@ -5760,6 +5760,7 @@
             "waiting": "Waiting",
             "excepted": "Exception",
             "cooldown": "Cooldown {{time}}",
+            "needsC10": "Needs Challenge 10",
             "locked": "Locked",
             "explain": {
               "ready": "Its condition is met, so it runs next.",
@@ -5768,6 +5769,7 @@
               "waiting": "Its condition is not met yet.",
               "excepted": "Its condition is met, but so is its exception, so it is skipped.",
               "cooldown": "Its condition is met, but it ran less than {{seconds}} real seconds ago, so it is skipped for {{time}}.",
+              "needsC10": "Its condition is met, but it raises the Corruption level, which needs a Challenge 10 completion this Ascension, so it is skipped.",
               "locked": "It changes Corruptions, which you can't do until you complete Challenge 11, so it is skipped."
             },
             "when": "WHEN:",

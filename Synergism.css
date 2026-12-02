@@ -6740,7 +6740,9 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
 .autoAscendRuleStatus[data-status="waiting"],
 .autoAscendRuleStatusLabel[data-status="waiting"],
 .autoAscendRuleStatus[data-status="cooldown"],
-.autoAscendRuleStatusLabel[data-status="cooldown"] {
+.autoAscendRuleStatusLabel[data-status="cooldown"],
+.autoAscendRuleStatus[data-status="needsC10"],
+.autoAscendRuleStatusLabel[data-status="needsC10"] {
     color: var(--gray-text-color);
 }
 

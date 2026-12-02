@@ -365,7 +365,7 @@ export const isCorruptionProtocolType = (type: AutoAscendProtocol['type']) => !n
 export const affectsCorruptions = (rule: AutoAscendRule) =>
   isCorruptionProtocolType(rule.protocol.type) || rule.loadouts.length > 0
 
-export type AutoAscendRuleStatus = 'off' | 'locked' | 'waiting' | 'excepted' | 'cooldown' | 'ready'
+export type AutoAscendRuleStatus = 'off' | 'locked' | 'waiting' | 'excepted' | 'cooldown' | 'needsC10' | 'ready'
 
 const ruleFiredAt = new WeakMap<AutoAscendRule, number>()
 
@@ -389,6 +389,16 @@ export const autoAscendRuleStatus = (rule: AutoAscendRule): AutoAscendRuleStatus
   }
   if (autoAscendRuleCooldownRemaining(rule) > 0) {
     return 'cooldown'
+  }
+  if (
+    rule.protocol.type !== 'ascend'
+    && rule.protocol.type !== 'ascensionChallenge'
+    && rule.protocol.type !== 'nextAscensionChallenge'
+    && player.challengecompletions[10] === 0
+    && player.currentChallenge.ascension === 0
+    && normalizeCorruptionLevel(corruptionProtocolLevel(rule.protocol)) > player.corruptions.used
+  ) {
+    return 'needsC10'
   }
   return 'ready'
 }
