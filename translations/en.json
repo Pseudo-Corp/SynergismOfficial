@@ -5651,7 +5651,7 @@
             "outsideChallenges": "Outside Challenges",
             "climbWhenFast": "Climb When Fast",
             "declimbWhenStuck": "Declimb When Stuck",
-            "ascendOnStall": "Ascend on Cube Stall",
+            "ascendOnStall": "Ascend on Stall",
             "bestLevel": "Best Recent Level"
           },
           "removeGroup": "Remove group",
