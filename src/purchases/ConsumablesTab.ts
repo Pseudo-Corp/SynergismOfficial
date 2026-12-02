@@ -9,7 +9,7 @@ import {
   sendToWebsocket,
   setOwnedBells
 } from '../Login'
-import { format } from '../Synergism'
+import { format, player } from '../Synergism'
 import { changeTab, Tabs } from '../Tabs'
 import { Alert, Confirm } from '../UpdateHTML'
 import { setLotusBalance, setLotusBalanceLoading } from './PseudoCoinBalances'
@@ -64,6 +64,13 @@ const initializeConsumablesTab = () => {
         const isLotus = key.includes('LOTUS')
 
         button.addEventListener('click', async () => {
+          if (
+            key.includes('ASCENSION_TIMESKIP')
+            && (player.singularityChallenges.limitedTime.enabled || player.singularityChallenges.barDependence.enabled)
+          ) {
+            return Alert(i18next.t('pseudoCoins.consumables.ascensionTimeSkipBlocked'))
+          }
+
           let confirmMessage = i18next.t(
             isLotus ? 'pseudoCoins.lotus.buyConfirm' : 'pseudoCoins.consumables.confirmActivation',
             { name, cost }
