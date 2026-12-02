@@ -514,8 +514,9 @@ const buyCurveBuilding = (type: BuildingType, amount: BuildingBuyAmount | undefi
   const curve = getCostCurve(type, index)
   const owned = getBuildingOwned(type, index)
   const buyAmount = amount ?? keys.amount
+  const ownedCost = costBetween(curve, 0, owned)
 
-  let buyTo = maxAffordable(curve, costBetween(curve, 0, owned).add(player[keys.currency]))
+  let buyTo = maxAffordable(curve, ownedCost.add(player[keys.currency]))
   if (buyAmount !== 'max') {
     buyTo = Math.min(buyTo, owned + buyAmount)
   }
@@ -524,7 +525,7 @@ const buyCurveBuilding = (type: BuildingType, amount: BuildingBuyAmount | undefi
   }
 
   if (!getShopUpgradeEffects('shopMindPalace', 'freeBuildings')) {
-    player[keys.currency] = player[keys.currency].sub(costBetween(curve, owned, buyTo)).max(0)
+    player[keys.currency] = player[keys.currency].sub(costBetween(curve, 0, buyTo).sub(ownedCost).max(0)).max(0)
   }
   setBuildingOwned(type, index, buyTo)
   return true
