@@ -4,6 +4,7 @@ import {
   calculateGlobalTimerModifiers,
   calculateOfferings
 } from '../../../../../Calculate'
+import { getOwnedOfferings } from '../../../../../Runes'
 import { player } from '../../../../../Synergism'
 
 export const calculateAntSacrificeOffering = (stageMult: number) => {
@@ -18,6 +19,6 @@ export const calculateAntSacrificeOffering = (stageMult: number) => {
 
   return (player.singularityChallenges.taxmanLastStand.enabled
       && player.singularityChallenges.taxmanLastStand.completions >= 2)
-    ? Decimal.min(player.offerings.times(100).plus(1), finalOfferings)
+    ? Decimal.min(getOwnedOfferings().times(100).plus(1), finalOfferings)
     : finalOfferings
 }

@@ -7,6 +7,7 @@ import {
 } from '../../../Achievements'
 import { resetHistoryAdd, type ResetHistoryEntryAntSacrifice } from '../../../History'
 import { AntSacrificeTiers } from '../../../Reset'
+import { addOfferings } from '../../../Runes'
 import { player } from '../../../Synergism'
 import { Confirm } from '../../../UpdateHTML'
 import { Globals as G } from '../../../Variables'
@@ -36,7 +37,7 @@ export const sacrificeAnts = () => {
 
   const sacRewards = antSacrificeRewards()
   player.ants.immortalELO += sacRewards.immortalELO
-  player.offerings = player.offerings.add(sacRewards.offerings)
+  addOfferings(sacRewards.offerings)
 
   if (player.currentChallenge.ascension !== 14) {
     player.obtainium = player.obtainium.add(sacRewards.obtainium)

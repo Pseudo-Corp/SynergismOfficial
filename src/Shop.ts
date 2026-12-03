@@ -24,7 +24,7 @@ import type { IMultiBuy } from './Cubes'
 import { PCoinUpgradeEffects } from './PseudoCoinUpgrades'
 import { calculateSingularityTimePrimaryMultiplier, worlds } from './Quark'
 import { getRedAmbrosiaUpgradeEffects } from './RedAmbrosiaUpgrades'
-import { getRuneEffectiveLevel, getRuneEffects, RuneType } from './Runes'
+import { addOfferings, getOwnedOfferings, getRuneEffectiveLevel, getRuneEffects, RuneType } from './Runes'
 import { getGQUpgradeEffect } from './singularity'
 import { getSingularityChallengeEffect } from './SingularityChallenges'
 import { format, formatAsPercentIncrease, player, scheduleDailyResetCheck } from './Synergism'
@@ -2669,16 +2669,16 @@ export const useConsumable = (
     ) {
       offeringPotionValue = Decimal.min(
         offeringPotionValue,
-        player.offerings.times(100).plus(1)
+        getOwnedOfferings().times(100).plus(1)
       )
     }
 
     if (infiniteAutoBrew && automatic) {
-      player.offerings = player.offerings.add(offeringPotionValue.times(used))
+      addOfferings(offeringPotionValue.times(used))
       player.shopPotionsConsumed.offering += used
     } else if (player.shopUpgrades.offeringPotion >= used || !spend) {
       player.shopUpgrades.offeringPotion -= spend ? used : 0
-      player.offerings = player.offerings.add(offeringPotionValue.times(used))
+      addOfferings(offeringPotionValue.times(used))
       player.shopPotionsConsumed.offering += used
     }
 

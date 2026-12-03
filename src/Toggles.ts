@@ -1,3 +1,4 @@
+import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
 import {
   awardUngroupedAchievement,
@@ -19,7 +20,8 @@ import { initializeMessages } from './Messages'
 import { initializeOcteractUpgradeMap } from './Octeracts'
 import { researchOrderByCost, roombaResearchEnabled, setResearchRoombaHighlight } from './Research'
 import { applyChallengeInitialModifiers, reset } from './Reset'
-import { allRuneTypes, runes, type RuneType } from './Runes'
+import { blessingRuneTypes } from './RuneBlessings'
+import { allRuneTypes, runes, type RuneType, updateAutoTargetToggle } from './Runes'
 import { getShopUpgradeEffects } from './Shop'
 import {
   updateSingularityElevator,
@@ -32,13 +34,23 @@ import { subTabsInMainTab, Tabs } from './Tabs'
 import { updateBuildingAutomationButtons } from './tabs/buildings'
 import { updateTalismanInventory } from './Talismans'
 import { settingSymbols } from './Themes'
-import type { BuildingBuyAmount, BuildingSubtab, BuyAmount, Player } from './types/Synergism'
+import type { BuildingBuyAmount, BuildingSubtab, Player } from './types/Synergism'
 import { Alert, challengeExit, Confirm, createFitties, Prompt, updateChallengeDisplay } from './UpdateHTML'
+import { visualUpdateRunes } from './UpdateVisuals'
 import { Globals as G } from './Variables'
 
-export const buildingBuyAmountTypes = ['coin', 'crystal', 'mythos', 'particle', 'tesseract'] as const
+export const buyAmountPlayerKeys = {
+  coin: 'coinbuyamount',
+  crystal: 'crystalbuyamount',
+  mythos: 'mythosbuyamount',
+  particle: 'particlebuyamount',
+  tesseract: 'tesseractbuyamount',
+  offering: 'offeringbuyamount',
+  blessing: 'runeBlessingBuyAmount',
+  spirit: 'runeSpiritBuyAmount'
+} as const
 
-const buyAmountNames = ['one', 'ten', 'hundred', 'thousand', '10k', '100k']
+export const buyAmountTypes = Object.keys(buyAmountPlayerKeys) as (keyof typeof buyAmountPlayerKeys)[]
 const MONOSPACE_FONT_STORAGE_KEY = 'monospaceFont'
 
 const applyMonospaceFont = (enabled: boolean) => {
@@ -179,36 +191,8 @@ export const toggleChallenges = (
   }
 }
 
-export const toggleOfferingBuyAmount = (quantity: BuyAmount) => {
-  player.offeringbuyamount = quantity
-  const a = buyAmountNames[quantity.toString().length - 1]
-
-  DOMCacheGetOrSet(`offering${a}`).style.backgroundColor = 'var(--green-background-color)'
-  if (quantity !== 1) {
-    DOMCacheGetOrSet('offeringone').style.backgroundColor = ''
-  }
-  if (quantity !== 10) {
-    DOMCacheGetOrSet('offeringten').style.backgroundColor = ''
-  }
-  if (quantity !== 100) {
-    DOMCacheGetOrSet('offeringhundred').style.backgroundColor = ''
-  }
-  if (quantity !== 1000) {
-    DOMCacheGetOrSet('offeringthousand').style.backgroundColor = ''
-  }
-  if (quantity !== 10000) {
-    DOMCacheGetOrSet('offering10k').style.backgroundColor = ''
-  }
-  if (quantity !== 100000) {
-    DOMCacheGetOrSet('offering100k').style.backgroundColor = ''
-  }
-}
-
-export const toggleBuildingBuyAmount = (
-  quantity: BuildingBuyAmount,
-  type: typeof buildingBuyAmountTypes[number]
-) => {
-  player[`${type}buyamount` as const] = quantity
+export const toggleBuyAmount = (quantity: BuildingBuyAmount, type: typeof buyAmountTypes[number]) => {
+  player[buyAmountPlayerKeys[type]] = quantity
   DOMCacheGetOrSet(`${type}one`).style.backgroundColor = quantity === 1 ? 'var(--green-background-color)' : ''
   DOMCacheGetOrSet(`${type}max`).style.backgroundColor = quantity === 'max' ? 'var(--green-background-color)' : ''
 }
@@ -414,29 +398,63 @@ const updateAutoSacrificeRuneHighlight = () => {
   }
 }
 
-export const toggleAutoSacrifice = () => {
-  const el = DOMCacheGetOrSet('toggleautosacrifice')
-  const label = DOMCacheGetOrSet('toggleAutoSacrificeText')
-  if (player.autoSacrificeToggle) {
-    player.autoSacrificeToggle = false
-    label.setAttribute('i18n', 'runes.blessings.autoRuneOff')
-    label.textContent = i18next.t('runes.blessings.autoRuneOff')
-    el.style.border = '2px solid var(--red-color)'
-    player.autoSacrificeRune = null
-  } else {
-    player.autoSacrificeToggle = true
-    label.setAttribute('i18n', 'runes.blessings.autoRuneOn')
-    label.textContent = i18next.t('runes.blessings.autoRuneOn')
-    el.style.border = '2px solid var(--green-color)'
+export const toggleAutoSacrificeRune = (rune: RuneType) => {
+  if (player.toggles[44] && getShopUpgradeEffects('offeringAuto', 'autoRune')) {
+    player.autoSacrificeRune = player.autoSacrificeRune === rune ? null : rune
   }
   updateAutoSacrificeRuneHighlight()
 }
 
-export const toggleAutoSacrificeRune = (rune: RuneType) => {
-  if (player.autoSacrificeToggle && getShopUpgradeEffects('offeringAuto', 'autoRune')) {
-    player.autoSacrificeRune = player.autoSacrificeRune === rune ? null : rune
+export const updateAutoRuneSettingsButtons = () => {
+  for (const rune of allRuneTypes) {
+    updateAutoTargetToggle(`${runes[rune].key}RuneAuto`, player.autoRuneTargets[rune])
   }
-  updateAutoSacrificeRuneHighlight()
+  for (const rune of blessingRuneTypes) {
+    updateAutoTargetToggle(`${runes[rune].key}RuneBlessingAuto`, player.autoBlessingTargets[rune])
+    updateAutoTargetToggle(`${runes[rune].key}RuneSpiritAuto`, player.autoSpiritTargets[rune])
+  }
+  DOMCacheGetOrSet('toggleAutoRuneOfferingBalance').textContent = i18next.t(
+    player.autoRuneUseOfferingBalance ? 'runes.autoSpendAllOfferings' : 'runes.autoOnlyReservedOfferings'
+  )
+  const percentageButton = DOMCacheGetOrSet('autoRuneOfferingPercentageButton')
+  percentageButton.textContent = i18next.t('runes.autoOfferingPercentage', {
+    x: player.autoRuneOfferingPercentage
+  })
+  percentageButton.style.display = player.autoRuneUseOfferingBalance ? 'none' : ''
+  DOMCacheGetOrSet('autoRuneOfferingReserve').style.display = player.autoRuneUseOfferingBalance ? 'none' : ''
+}
+
+export const withdrawAutoRuneOfferings = () => {
+  player.offerings = player.offerings.add(player.autoRuneOfferingPool)
+  player.autoRuneOfferingPool = new Decimal()
+  visualUpdateRunes()
+}
+
+export const toggleAutoRuneOfferingBalance = () => {
+  player.autoRuneUseOfferingBalance = !player.autoRuneUseOfferingBalance
+  if (player.autoRuneUseOfferingBalance) {
+    withdrawAutoRuneOfferings()
+  }
+  updateAutoRuneSettingsButtons()
+}
+
+export const setAutoRuneOfferingPercentage = async (): Promise<void> => {
+  const amount = await Prompt(i18next.t('runes.autoOfferingPercentagePrompt'))
+
+  if (amount === null) {
+    return
+  }
+
+  const rawPercentage = Number(amount.endsWith('%') ? amount.slice(0, -1) : amount)
+
+  if (!Number.isInteger(rawPercentage)) {
+    return Alert(i18next.t('general.validation.finiteInt'))
+  } else if (rawPercentage < 0 || rawPercentage > 100) {
+    return Alert(i18next.t('toggles.percentBetweenInclusive', { x: 0, y: 100 }))
+  }
+
+  player.autoRuneOfferingPercentage = rawPercentage
+  updateAutoRuneSettingsButtons()
 }
 
 export const toggleAutoBuyFragment = () => {
@@ -926,27 +944,6 @@ export const toggleautoopensCubes = (i: number) => {
       }
 
       player.autoOpenPlatonicsCubes = !player.autoOpenPlatonicsCubes
-    }
-  }
-}
-
-export const updateRuneBlessingBuyAmount = (i: number) => {
-  switch (i) {
-    case 1: {
-      const t = Math.floor(Number.parseFloat((DOMCacheGetOrSet('buyRuneBlessingInput') as HTMLInputElement).value)) || 1
-      player.runeBlessingBuyAmount = Math.max(t, 1)
-      DOMCacheGetOrSet('buyRuneBlessingToggle').innerHTML = i18next.t('runes.blessings.buyUpTo', {
-        amount: format(player.runeBlessingBuyAmount)
-      })
-      return
-    }
-    case 2: {
-      const u = Math.floor(Number.parseFloat((DOMCacheGetOrSet('buyRuneSpiritInput') as HTMLInputElement).value)) || 1
-      player.runeSpiritBuyAmount = Math.max(u, 1)
-      DOMCacheGetOrSet('buyRuneSpiritToggleValue').innerHTML = i18next.t('runes.spirits.buyUpTo', {
-        amount: format(player.runeSpiritBuyAmount)
-      })
-      return
     }
   }
 }

@@ -6,7 +6,7 @@ import { calculateSalvageRuneEXPMultiplier } from './Calculate'
 import { challenge15CorruptionEffect } from './Corruptions'
 import { resetTiers } from './Reset'
 import { type BlessingRuneType, blessingRuneTypes, runeBlessings } from './RuneBlessings'
-import { getRuneTotalLevel, runes, RuneType } from './Runes'
+import { type AutoRuneTarget, createAutoTargetToggle, getRuneTotalLevel, runes, RuneType } from './Runes'
 import { spritePlaceholder } from './SpriteSheets'
 import { format, formatAsPercentIncrease, player } from './Synergism'
 import { Tabs } from './Tabs'
@@ -178,13 +178,13 @@ const computeOfferingsToLevel = (spirit: BlessingRuneType, level: number, runeEX
   return Decimal.max(1, computeEXPLeftToLevel(spirit, level).div(runeEXPPerOffering).ceil())
 }
 
-export const buySpiritLevels = (spirit: BlessingRuneType, budget: Decimal, auto = false) => {
+export const buySpiritLevels = (spirit: BlessingRuneType, budget: Decimal) => {
   if (!player.unlocks.spirits) {
     return
   }
 
   const { expRequired, offerings } = maxSpiritLevelPurchaseInformation(spirit, budget)
-  if (!auto && offerings.lte(budget)) {
+  if (offerings.lte(budget)) {
     player.spiritEXP[spirit] = expRequired
     player.offerings = player.offerings.sub(offerings)
   } else {
@@ -197,6 +197,18 @@ export const buySpiritLevels = (spirit: BlessingRuneType, budget: Decimal, auto 
 
   updateLevelsFromEXP(spirit)
 }
+
+export const spiritAutoTarget = (spirit: BlessingRuneType): AutoRuneTarget => ({
+  levelsPerOOM: runeSpirits[spirit].levelsPerOOM,
+  costCoefficient: runeSpirits[spirit].costCoefficient,
+  expPerOffering: getRuneSpiritEXPPerOffering(spirit),
+  level: player.spiritLevels[spirit],
+  exp: player.spiritEXP[spirit],
+  setEXP: (exp) => {
+    player.spiritEXP[spirit] = exp
+    updateLevelsFromEXP(spirit)
+  }
+})
 
 export const buyAllSpiritLevels = (budget: Decimal) => {
   const ratio = blessingRuneTypes.length
@@ -250,7 +262,7 @@ const maxSpiritLevelPurchaseInformation = (spirit: BlessingRuneType, budget: Dec
   // Solving for level: level = levelsPerOOM * log10((EXP/costCoeff) + 1)
   // Unlike Runes, we always call this function, BUT we have a set cap on levels we can buy at once
   // (chosen by the player)
-  const upperLimit = player.runeSpiritBuyAmount
+  const upperLimit = player.runeSpiritBuyAmount === 'max' ? Number.POSITIVE_INFINITY : 1
   const maxLevel = Math.floor(levelsPerOOM * Decimal.log10(totalEXPAvailable.div(costCoeff).plus(1)))
   const levelsGained = Math.min(upperLimit, Math.max(0, maxLevel - player.spiritLevels[spirit]))
 
@@ -464,6 +476,14 @@ export const generateWebRuneSpiritsHTML = () => {
     )
 
     runesDiv.appendChild(sacrificeButton)
+    runesDiv.appendChild(
+      createAutoTargetToggle(
+        `${key}RuneSpiritAuto`,
+        'runeTypeElement autoDivinityTargetToggle',
+        'autoSpiritTargets',
+        rune
+      )
+    )
 
     spiritRow.appendChild(runesDiv)
   }
@@ -557,6 +577,14 @@ export const generateMobileRuneSpiritsHTML = () => {
     )
 
     runesDiv.appendChild(sacrificeButton)
+    runesDiv.appendChild(
+      createAutoTargetToggle(
+        `${key}RuneSpiritAuto`,
+        'runeTypeElementMobile autoDivinityTargetToggle',
+        'autoSpiritTargets',
+        rune
+      )
+    )
 
     spiritRow.appendChild(runesDiv)
   }

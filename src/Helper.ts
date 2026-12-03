@@ -34,9 +34,16 @@ import { PURPLE_REACTOR_TICK_INTERVAL } from './PurpleReactor'
 import { addBaseQuarks } from './Quark'
 import { getRedAmbrosiaUpgradeEffects } from './RedAmbrosiaUpgrades'
 import { Seed, seededRandom } from './RNG'
-import { blessingRuneTypes, buyBlessingLevels } from './RuneBlessings'
-import { allRuneTypes, canAutoSacrificeRune, sacrificeOfferings } from './Runes'
-import { buySpiritLevels } from './RuneSpirits'
+import { blessingAutoTarget, blessingRuneTypes } from './RuneBlessings'
+import {
+  addOfferings,
+  buyCheapestRuneLevels,
+  getAutoRuneTypes,
+  isAutoBlessingsActive,
+  isAutoSpiritsActive,
+  runeAutoTarget
+} from './Runes'
+import { spiritAutoTarget } from './RuneSpirits'
 import { getShopUpgradeEffects, useConsumable } from './Shop'
 import { getGQUpgradeEffect } from './singularity'
 import { getSingularityChallengeEffect } from './SingularityChallenges'
@@ -517,7 +524,7 @@ export const automaticTools = (input: AutoToolInput, time: number, globalSpeedMu
       // As well as cube upgrade 1x2 (2).
       G.autoOfferingCounter += time
       // Any time this exceeds 1 it adds an offering
-      player.offerings = player.offerings.add(Math.floor(G.autoOfferingCounter))
+      addOfferings(Math.floor(G.autoOfferingCounter))
       G.autoOfferingCounter %= 1
       break
     case 'runeSacrifice':
@@ -525,37 +532,28 @@ export const automaticTools = (input: AutoToolInput, time: number, globalSpeedMu
       player.sacrificeTimer += time
       if (
         player.sacrificeTimer >= calculateAutoSacrificeInterval()
-        && player.offerings.gt(new Decimal())
+        && (player.offerings.gt(new Decimal()) || player.autoRuneOfferingPool.gt(new Decimal()))
       ) {
         if (player.autoBuyFragment && player.highestSingularityCount >= 40) {
           buyAllTalismanResources()
         }
 
-        const autoBlessings = player.highestSingularityCount >= 15 && player.toggles[36] && player.unlocks.blessings
-        const autoSpirits = player.highestSingularityCount >= 15 && player.toggles[37] && player.unlocks.spirits
-        const autoRunes = player.cubeUpgrades[20] === 1
-          ? allRuneTypes.filter(canAutoSacrificeRune)
-          : player.autoSacrificeRune !== null && canAutoSacrificeRune(player.autoSacrificeRune)
-          ? [player.autoSacrificeRune]
-          : []
-
-        const numSinks = (autoBlessings ? blessingRuneTypes.length : 0)
-          + (autoSpirits ? blessingRuneTypes.length : 0)
-          + autoRunes.length
-
-        if (numSinks > 0) {
-          const offeringsPerSink = Decimal.floor(player.offerings.div(numSinks))
-          for (const rune of blessingRuneTypes) {
-            if (autoBlessings) {
-              buyBlessingLevels(rune, offeringsPerSink, true)
-            }
-            if (autoSpirits) {
-              buySpiritLevels(rune, offeringsPerSink, true)
-            }
-          }
-          for (const rune of autoRunes) {
-            sacrificeOfferings(rune, offeringsPerSink, true)
-          }
+        const spent = buyCheapestRuneLevels(
+          [
+            ...(isAutoBlessingsActive()
+              ? blessingRuneTypes.filter((rune) => player.autoBlessingTargets[rune]).map(blessingAutoTarget)
+              : []),
+            ...(isAutoSpiritsActive()
+              ? blessingRuneTypes.filter((rune) => player.autoSpiritTargets[rune]).map(spiritAutoTarget)
+              : []),
+            ...getAutoRuneTypes().map(runeAutoTarget)
+          ],
+          player.autoRuneUseOfferingBalance ? player.offerings : player.autoRuneOfferingPool
+        )
+        if (player.autoRuneUseOfferingBalance) {
+          player.offerings = Decimal.max(0, player.offerings.sub(spent))
+        } else {
+          player.autoRuneOfferingPool = Decimal.max(0, player.autoRuneOfferingPool.sub(spent))
         }
         player.sacrificeTimer = 0
       }

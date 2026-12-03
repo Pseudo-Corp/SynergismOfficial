@@ -2752,15 +2752,6 @@ p#promocodeStatus {
     height: 32px;
 }
 
-#buyamountoffering {
-    left: calc(50% + 350px);
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    z-index: 1;
-}
-
 .talismansModify {
     display: grid;
     justify-items: center;
@@ -2889,6 +2880,52 @@ p#prestigehotkeys {
 #offeringDetails > p,
 #runeFooter > p {
     margin: 0;
+}
+
+.labeledBorder {
+    padding: 4px 8px 8px;
+    border: 2px solid var(--silver-color);
+}
+
+.labeledBorder > legend {
+    padding: 0 4px;
+    text-align: left;
+    color: var(--white-color);
+}
+
+#autoRuneSettings {
+    width: fit-content;
+    margin: 5px auto 0;
+}
+
+#autoRuneSettings > button {
+    min-width: 200px;
+    padding: 0 10px;
+    border: 2px solid var(--yellow-color);
+}
+
+#autoRuneOfferingReserve {
+    display: grid;
+    grid-template-columns: 24px 8em auto;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 6px auto 0;
+}
+
+#autoRuneOfferingReserve > img {
+    width: 24px;
+    height: 24px;
+}
+
+#autoRuneOfferingPool {
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
+
+#autoRuneWithdrawOfferings {
+    padding: 0 10px;
+    border: 2px solid var(--yellow-color);
 }
 
 #runeDetails,
@@ -6124,7 +6161,8 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
 }
 
 #toggle36,
-#toggle37 {
+#toggle37,
+#toggle44 {
     width: 6em;
     min-width: 80px;
 }
@@ -6140,22 +6178,6 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
 
 .runeButtonsAvailable > span {
     pointer-events: none;
-}
-
-#buyRuneBlessingInput {
-    min-width: 100px;
-    width: 5em;
-    font-size: 0.8em;
-    border: 2px solid var(--crimson-color);
-    color: var(--white-color);
-}
-
-#buyRuneSpiritInput {
-    min-width: 100px;
-    width: 5em;
-    font-size: 0.8em;
-    border: 2px solid var(--orange-color);
-    color: var(--white-color);
 }
 
 /* Credit: gwabo_ */
@@ -12793,6 +12815,24 @@ html[data-offering-auto="false"] .offeringAuto {
     display: none;
 }
 
+.autoRuneTargetToggle,
+.autoDivinityTargetToggle {
+    display: none;
+    width: 6em;
+    min-width: 80px;
+    margin-top: 4px;
+}
+
+html[data-auto-rune-targets="true"] .autoRuneTargetToggle,
+html[data-auto-divinity-targets="true"] .autoDivinityTargetToggle {
+    display: block;
+}
+
+.runeTypeElementMobile.autoRuneTargetToggle,
+.runeTypeElementMobile.autoDivinityTargetToggle {
+    width: 100%;
+}
+
 html[data-auto-buy-fragments="true"] .autoBuyFragments {
     display: block;
 }
@@ -14285,11 +14325,6 @@ html[data-mobile="true"] #achievements {
     #runeBlessings,
     #runeSpirits {
         width: 100%;
-    }
-
-    #buyRuneBlessingToggle,
-    #buyRuneSpiritToggleValue {
-        text-align: center;
     }
 
     /* Achievements */

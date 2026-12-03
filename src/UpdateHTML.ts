@@ -408,6 +408,11 @@ export const revealStuff = () => {
   document.documentElement.dataset.offeringAuto = // Auto Offering Shop Purchase
     getShopUpgradeEffects('offeringAuto', 'autoRune') ? 'true' : 'false'
 
+  document.documentElement.dataset.autoRuneTargets =
+    getShopUpgradeEffects('offeringAuto', 'autoRune') && player.cubeUpgrades[20] === 1 ? 'true' : 'false'
+
+  document.documentElement.dataset.autoDivinityTargets = player.highestSingularityCount >= 15 ? 'true' : 'false'
+
   document.documentElement.dataset.autoBuyFragments = // Auto Fragments Buy (Singularity 40)
     player.highestSingularityCount >= 40 ? 'true' : 'false'
 
@@ -573,7 +578,8 @@ export const revealStuff = () => {
     toggle40: player.unlocks.prestige, // Number Hotkeys
     toggle41: isCorruptionLoadoutUnlocked(), // Loadouts Notify
     toggle42: player.highestSingularityCount >= 6, // Potion Autogenerator for Offering Potions
-    toggle43: player.highestSingularityCount >= 6 // Potion Autogenerator for Obtainium Potions
+    toggle43: player.highestSingularityCount >= 6, // Potion Autogenerator for Obtainium Potions
+    toggle44: getShopUpgradeEffects('offeringAuto', 'autoRune') // Auto Runes
   }
 
   Object.keys(automationUnlocks).forEach((key) => {

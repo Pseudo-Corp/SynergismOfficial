@@ -6272,6 +6272,14 @@
   "runes": {
     "runeName": "<b><<{{color}}|{{name}}>></b> Rune",
     "offeringsYouHave": "You have {{offerings}} Offerings.",
+    "buyAll": "Buy ALL Rune",
+    "autoToggles": "Auto Toggles",
+    "autoOfferingPercentage": "Reserve {{x}}% of all Incoming Offerings",
+    "autoSpendAllOfferings": "Spend all Offerings",
+    "autoOnlyReservedOfferings": "Only spend reserved Offerings",
+    "autoOfferingPercentagePrompt": "Enter an integer from 0 to 100.",
+    "autoOfferingReserve": "Offering Reserve",
+    "autoWithdrawOfferings": "Withdraw",
     "gainExp": "Gain {{amount}}x EXP per Offering sacrificed.",
     "recycleChance": "You have {{amount}} Salvage. The amount of Offerings needed to level up Runes, Blessings, and Spirits is divided by {{mult}}!",
     "recycleChanceDividedBy": "You have {{amount}} Salvage. The amount of Offerings needed to level up Runes, Blessings, and Spirits is multiplied by {{div}}.",
@@ -6557,10 +6565,9 @@
     },
     "blessings": {
       "blessingName": "<b><<{{color}}|{{name}}>></b> Rune Blessing",
-      "buyUpTo": "Buy up to <<var(--orchid-text-color);|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
-      "autoRuneOn": "Auto Rune: ON",
-      "autoRuneOff": "Auto Rune: OFF",
-      "allIncreaseLevel": "ALL Increase Level",
+      "buyAmountOne": "One Blessing Level",
+      "buyAmountMax": "Max Blessing Levels",
+      "buyAll": "Buy ALL Blessing",
       "blessingLevel": "Blessing level <<orchid | {{amount}}>>",
       "blessingPower": "Blessing Power: <<turquoise|{{value}}>> =-=-= Effect: {{desc}}",
       "rewards": {
@@ -6637,7 +6644,9 @@
         "description": "I too have a theoretical degree in Physics.",
         "obtainium": "<<pink | Obtainium Gain +{{val}}>> (+1% per num:((777777)) Spirit Power)"
       },
-      "buyUpTo": "Buy up to <<var(--orchid-text-color)|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
+      "buyAll": "Buy ALL Spirit",
+      "buyAmountOne": "One Spirit Level",
+      "buyAmountMax": "Max Spirit Levels",
       "increaseLevel": "Increase Level By <<lightgoldenrodyellow|{{amount}}>> [Cost: <<lightgoldenrodyellow|{{offerings}}>> Offerings]"
     },
     "lockedRune": "LOCKED",

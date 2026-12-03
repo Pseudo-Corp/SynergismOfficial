@@ -33,7 +33,7 @@ import {
 import { resetQuarkLedger } from './Quark'
 import { getRedAmbrosiaUpgradeEffects } from './RedAmbrosiaUpgrades'
 import { updatePrestigeCount, updateReincarnationCount, updateTranscensionCount } from './Reset'
-import { getRuneEffects, RuneType } from './Runes'
+import { getOwnedOfferings, getRuneEffects, RuneType } from './Runes'
 import { getShopUpgradeEffects } from './Shop'
 import { generousOrbsLevels, getGQUpgradeEffect, resetGoldenQuarkLedger } from './singularity'
 import { getSingularityChallengeEffect } from './SingularityChallenges'
@@ -211,7 +211,7 @@ export const calculateOfferings = (timeMultUsed = true) => {
     && player.singularityChallenges.taxmanLastStand.completions >= 2
   ) {
     return Decimal.min(
-      player.offerings.times(100).plus(1),
+      getOwnedOfferings().times(100).plus(1),
       Decimal.max(
         baseOfferings,
         offeringMult.times(timeMultiplier)
@@ -981,7 +981,7 @@ const runOfflineProgress = async (forceTime: number, fromTips: boolean, generati
     // Auto Offerings
     automaticTools('addOfferings', timeTick)
     // Auto Rune Sacrifice Stuff
-    if (player.autoSacrificeToggle && getShopUpgradeEffects('offeringAuto', 'autoRune')) {
+    if (getShopUpgradeEffects('offeringAuto', 'autoRune')) {
       automaticTools('runeSacrifice', timeTick)
     }
 

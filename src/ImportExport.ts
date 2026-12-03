@@ -24,7 +24,7 @@ import {
 } from './Quark'
 import { Seed, seededBetween, seededRandom } from './RNG'
 import { resetRuneBlessings } from './RuneBlessings'
-import { resetRunes } from './Runes'
+import { addOfferings, resetRunes } from './Runes'
 import { resetRuneSpirits } from './RuneSpirits'
 import { playerSchema } from './saves/PlayerSchema'
 import { flushSaveStorage, getStoredSave, queueSave } from './saves/SaveStorage'
@@ -481,7 +481,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
     codes.redeem(1)
     const year = new Date().getFullYear()
     const quarks = 50
-    player.offerings = player.offerings.add(25)
+    addOfferings(25)
     const quarksAwarded = addBaseQuarks('promoCodes', quarks)
     el.textContent = i18next.t('importexport.promocodes.synergism2021', {
       year: year,

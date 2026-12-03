@@ -29,7 +29,6 @@ import type { AutoAscensionModes, AutoResetModes } from '../Toggles'
 
 type ArrayStartingWithNull<T> = [null, ...T[]]
 
-export type BuyAmount = 1 | 10 | 100 | 1000 | 10_000 | 100_000
 export type BuildingBuyAmount = 1 | 'max'
 
 export interface HeaderLayout {
@@ -222,7 +221,7 @@ export interface Player {
   crystalbuyamount: BuildingBuyAmount
   mythosbuyamount: BuildingBuyAmount
   particlebuyamount: BuildingBuyAmount
-  offeringbuyamount: BuyAmount
+  offeringbuyamount: BuildingBuyAmount
   tesseractbuyamount: BuildingBuyAmount
 
   shoptoggles: {
@@ -249,7 +248,6 @@ export interface Player {
   autoPotionTimer: number
   autoPotionTimerObtainium: number
 
-  autoSacrificeToggle: boolean
   autoBuyFragment: boolean
   autoFortifyToggle: boolean
   autoResearchToggle: boolean
@@ -257,6 +255,12 @@ export interface Player {
   autoResearchMode: 'cheapest' | 'manual'
   autoResearch: number
   autoSacrificeRune: RuneType | null
+  autoRuneOfferingPercentage: number
+  autoRuneOfferingPool: Decimal
+  autoRuneTargets: boolean[]
+  autoBlessingTargets: boolean[]
+  autoSpiritTargets: boolean[]
+  autoRuneUseOfferingBalance: boolean
   sacrificeTimer: number
 
   antSacrificeTimer: number
@@ -378,8 +382,8 @@ export interface Player {
     enter: number
   }
 
-  runeBlessingBuyAmount: number
-  runeSpiritBuyAmount: number
+  runeBlessingBuyAmount: BuildingBuyAmount
+  runeSpiritBuyAmount: BuildingBuyAmount
 
   autoTesseracts: boolean[]
 

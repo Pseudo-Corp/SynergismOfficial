@@ -122,6 +122,7 @@ import {
 import {
   allRuneTypes,
   generateRunesHTML,
+  getOwnedOfferings,
   getRuneEffects,
   runes,
   RuneType,
@@ -145,19 +146,19 @@ import {
   autoCubeUpgradesToggle,
   autoPlatonicUpgradesToggle,
   AutoResetModes,
-  buildingBuyAmountTypes,
+  buyAmountPlayerKeys,
+  buyAmountTypes,
   initializeMonospaceFont,
   setAutoAscendResetActiveText,
   setAutoResetModeTexts,
   settingMonospaceFont,
   toggleAscStatPerSecond,
   toggleauto,
-  toggleBuildingBuyAmount,
+  toggleBuyAmount,
   toggleChallenges,
-  toggleOfferingBuyAmount,
   toggleShops,
   updateAutoChallenge,
-  updateRuneBlessingBuyAmount
+  updateAutoRuneSettingsButtons
 } from './Toggles'
 import { type OneToFive, type Player, type resetNames, type ZeroToFour } from './types/Synergism'
 import {
@@ -393,7 +394,8 @@ export const player: Player = {
     40: true,
     41: true,
     42: false,
-    43: false
+    43: false,
+    44: true
   },
 
   challengecompletions: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -650,7 +652,6 @@ export const player: Player = {
   autoPotionTimer: 0,
   autoPotionTimerObtainium: 0,
 
-  autoSacrificeToggle: false,
   autoBuyFragment: false,
   autoFortifyToggle: false,
   autoResearchToggle: false,
@@ -658,6 +659,12 @@ export const player: Player = {
   autoResearchMode: 'manual',
   autoResearch: 0,
   autoSacrificeRune: null,
+  autoRuneOfferingPercentage: 100,
+  autoRuneOfferingPool: new Decimal(),
+  autoRuneTargets: [true, true, true, true, true, true, true, true, true, true],
+  autoBlessingTargets: [true, true, true, true, true],
+  autoSpiritTargets: [true, true, true, true, true],
+  autoRuneUseOfferingBalance: false,
   sacrificeTimer: 0,
 
   antSacrificeTimer: 0,
@@ -940,8 +947,8 @@ export const player: Player = {
     enter: 2
   },
 
-  runeBlessingBuyAmount: 0,
-  runeSpiritBuyAmount: 0,
+  runeBlessingBuyAmount: 1,
+  runeSpiritBuyAmount: 1,
 
   autoTesseracts: [false, false, false, false, false, false],
 
@@ -1324,10 +1331,9 @@ const loadSynergy = (saveString: string): boolean => {
       updatePlatonicUpgradeBG(j)
     }
 
-    for (const type of buildingBuyAmountTypes) {
-      toggleBuildingBuyAmount(player[`${type}buyamount` as const], type)
+    for (const type of buyAmountTypes) {
+      toggleBuyAmount(player[buyAmountPlayerKeys[type]], type)
     }
-    toggleOfferingBuyAmount(player.offeringbuyamount)
 
     player.roombaResearchIndex = 0
 
@@ -1515,41 +1521,6 @@ const loadSynergy = (saveString: string): boolean => {
       )
       updateAutoCubesOpens(4)
     }
-    inputd = player.runeBlessingBuyAmount
-    inpute = Number(
-      (DOMCacheGetOrSet('buyRuneBlessingInput') as HTMLInputElement).value
-    )
-    if (inpute !== inputd || isNaN(inpute + inputd)) {
-      ;(DOMCacheGetOrSet('buyRuneBlessingInput') as HTMLInputElement).value = `${
-        player.runeBlessingBuyAmount || blankSave.runeBlessingBuyAmount
-      }`.replace(omit, 'e')
-      updateRuneBlessingBuyAmount(1)
-    }
-
-    DOMCacheGetOrSet('buyRuneBlessingToggle').innerHTML = i18next.t(
-      'runes.blessings.buyUpTo',
-      {
-        amount: format(player.runeBlessingBuyAmount)
-      }
-    )
-
-    inputd = player.runeSpiritBuyAmount
-    inpute = Number(
-      (DOMCacheGetOrSet('buyRuneSpiritInput') as HTMLInputElement).value
-    )
-    if (inpute !== inputd || isNaN(inpute + inputd)) {
-      ;(DOMCacheGetOrSet('buyRuneSpiritInput') as HTMLInputElement).value = `${
-        player.runeSpiritBuyAmount || blankSave.runeSpiritBuyAmount
-      }`.replace(omit, 'e')
-      updateRuneBlessingBuyAmount(2)
-    }
-    DOMCacheGetOrSet('buyRuneSpiritToggleValue').innerHTML = i18next.t(
-      'runes.spirits.buyUpTo',
-      {
-        amount: format(player.runeSpiritBuyAmount)
-      }
-    )
-
     setAutoResetModeTexts()
 
     if (player.tesseractAutoBuyerToggle) {
@@ -1636,16 +1607,6 @@ const loadSynergy = (saveString: string): boolean => {
         'researches.autoModeManual'
       )
     }
-    const autoSacrificeI18nKey = player.autoSacrificeToggle
-      ? 'runes.blessings.autoRuneOn'
-      : 'runes.blessings.autoRuneOff'
-    const autoSacrificeToggle = DOMCacheGetOrSet('toggleautosacrifice')
-    const autoSacrificeLabel = DOMCacheGetOrSet('toggleAutoSacrificeText')
-    autoSacrificeLabel.setAttribute('i18n', autoSacrificeI18nKey)
-    autoSacrificeLabel.textContent = i18next.t(autoSacrificeI18nKey)
-    autoSacrificeToggle.style.border = `2px solid ${
-      player.autoSacrificeToggle ? 'var(--green-color)' : 'var(--red-color)'
-    }`
     if (player.autoBuyFragment) {
       DOMCacheGetOrSet('toggleautoBuyFragments').textContent = i18next.t(
         'runes.talismans.autoBuyOn'
@@ -1771,7 +1732,7 @@ const loadSynergy = (saveString: string): boolean => {
       )
     }
 
-    if (player.autoSacrificeToggle && player.autoSacrificeRune !== null) {
+    if (player.autoSacrificeRune !== null) {
       DOMCacheGetOrSet(`${runes[player.autoSacrificeRune].key}Rune`).style.backgroundColor =
         'var(--orange-background-color)'
     }
@@ -3607,8 +3568,9 @@ export const updateAll = (): void => {
     )
   }
 
-  if (player.offerings.greaterThan(player.maxOfferings)) {
-    player.maxOfferings = new Decimal(player.offerings)
+  const ownedOfferings = getOwnedOfferings()
+  if (ownedOfferings.greaterThan(player.maxOfferings)) {
+    player.maxOfferings = ownedOfferings
   }
   if (player.obtainium.greaterThan(player.maxObtainium)) {
     player.maxObtainium = new Decimal(player.obtainium)
@@ -3827,7 +3789,7 @@ const tack = (dt: number) => {
     addTimers('purpleReactor', dt)
 
     // Triggers automatic rune sacrifice (adds milliseconds to payload timer)
-    if (player.autoSacrificeToggle && getShopUpgradeEffects('offeringAuto', 'autoRune')) {
+    if (getShopUpgradeEffects('offeringAuto', 'autoRune')) {
       automaticTools('runeSacrifice', dt)
     }
 
@@ -4239,6 +4201,7 @@ export const reloadShit = async (ignoreOfflineProgress = false, saveOverride?: s
   player.corruptions.ascensionLevel = Math.min(player.corruptions.ascensionLevel, player.corruptions.used)
   corruptionStatsUpdate()
   renderAutoAscendRules()
+  updateAutoRuneSettingsButtons()
 
   updateTokens()
   refundOvercapResearches()

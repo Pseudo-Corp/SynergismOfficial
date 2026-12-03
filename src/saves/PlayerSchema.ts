@@ -77,19 +77,10 @@ const arrayExtendGeneral = <T>(array: T[], blankArray: T[]): T[] => {
   return array
 }
 
-const buyAmount = z.number().refine((arg) =>
-  arg === 1 || arg === 10 || arg === 100 || arg === 1000 || arg === 10_000 || arg === 100_000
-).default(1).catch(1)
-
-const buildingBuyAmount = z.union([
-  z.literal('max'),
-  z.literal(1),
-  z.literal(10),
-  z.literal(100),
-  z.literal(1000),
-  z.literal(10_000),
-  z.literal(100_000)
-]).transform((arg) => arg === 1 ? 1 as const : 'max' as const).default(1).catch(1)
+const buildingBuyAmount = z.union([z.literal('max'), z.number()])
+  .transform((arg) => arg === 'max' || arg > 1 ? 'max' as const : 1 as const)
+  .default(1)
+  .catch(1)
 
 const leaderboardEntrySchema = z.object({
   elo: z.number(),
@@ -728,7 +719,7 @@ export const playerSchema = z.object({
   crystalbuyamount: buildingBuyAmount,
   mythosbuyamount: buildingBuyAmount,
   particlebuyamount: buildingBuyAmount,
-  offeringbuyamount: buyAmount,
+  offeringbuyamount: buildingBuyAmount,
   tesseractbuyamount: buildingBuyAmount,
 
   shoptoggles: z.record(z.string(), z.boolean()),
@@ -764,7 +755,6 @@ export const playerSchema = z.object({
   autoPotionTimer: z.number().default(() => blankSave.autoPotionTimer),
   autoPotionTimerObtainium: z.number().default(() => blankSave.autoPotionTimerObtainium),
 
-  autoSacrificeToggle: z.boolean().default(() => blankSave.autoSacrificeToggle),
   autoBuyFragment: z.boolean().default(() => blankSave.autoBuyFragment),
   autoFortifyToggle: z.boolean().default(() => blankSave.autoFortifyToggle),
   autoResearchToggle: z.boolean().default(() => blankSave.autoResearchToggle),
@@ -774,6 +764,18 @@ export const playerSchema = z.object({
   autoSacrificeRune: z.number().nullable()
     .transform((rune) => rune !== null && rune in runes ? rune : null)
     .default(() => blankSave.autoSacrificeRune),
+  autoRuneOfferingPercentage: z.number().default(() => blankSave.autoRuneOfferingPercentage),
+  autoRuneOfferingPool: decimalSchema.prefault(() => blankSave.autoRuneOfferingPool),
+  autoRuneTargets: z.boolean().array()
+    .transform((array) => arrayExtendGeneral(array, blankSave.autoRuneTargets))
+    .default(() => [...blankSave.autoRuneTargets]),
+  autoBlessingTargets: z.boolean().array()
+    .transform((array) => arrayExtendGeneral(array, blankSave.autoBlessingTargets))
+    .default(() => [...blankSave.autoBlessingTargets]),
+  autoSpiritTargets: z.boolean().array()
+    .transform((array) => arrayExtendGeneral(array, blankSave.autoSpiritTargets))
+    .default(() => [...blankSave.autoSpiritTargets]),
+  autoRuneUseOfferingBalance: z.boolean().default(() => blankSave.autoRuneUseOfferingBalance),
   sacrificeTimer: z.number().default(() => blankSave.sacrificeTimer),
 
   antSacrificeTimer: z.number().default(() => blankSave.antSacrificeTimer),
@@ -897,8 +899,8 @@ export const playerSchema = z.object({
     }
   }).default(() => ({ ...blankSave.autoChallengeTimer })),
 
-  runeBlessingBuyAmount: z.number().default(() => blankSave.runeBlessingBuyAmount),
-  runeSpiritBuyAmount: z.number().default(() => blankSave.runeSpiritBuyAmount),
+  runeBlessingBuyAmount: buildingBuyAmount,
+  runeSpiritBuyAmount: buildingBuyAmount,
 
   autoTesseracts: z.boolean().array().default(() => [...blankSave.autoTesseracts]),
 
