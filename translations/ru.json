@@ -3002,7 +3002,7 @@
     },
     "15": {
       "name": "ИСПЫТАНИЕ САДИЗМ II || {{- value}} выполнений",
-      "progressName": "SADISTIC CHALLENGE II",
+      "progressName": "ИСПЫТАНИЕ САДИЗМ II",
       "flavor": "Худшее злодеяние, которое может совершить человек, это без мучений наблюдать за страданиями других.",
       "restrictions": {
         "intro": "Ветеранам Синергизма приходилось жить в более суровых Порчах, чем вы. Докажите свою ценность, накопив как можно больше Монет под влиянием коварных модификаторов!",
@@ -6783,9 +6783,9 @@
       "sadisticPrequel": {
         "name": "ВОЗВЫШЕНИЕ САДИЗМ III - Приквел",
         "description": "Сколько раз переводчик, вместе с Платоном, будут неправильно переводить и употреблять слово 'Садизм?' [Без улучшений Золотых Кварков, Октерактов ИЛИ Амброзии. Красная Амброзия всё ещё допустима.]",
-        "ScalingReward1": "+6% <<cyan|Quarks>> per completion!",
-        "ScalingReward2": "+6% more <<orange|Free Upgrades>> from code 'Daily' per completion!",
-        "ScalingReward3": "40 Achievement Points!",
+        "ScalingReward1": "+6% <<cyan|Кварков>> за каждое прохождение!",
+        "ScalingReward2": "+6% <<orange|Бесплатных Улучшений>> от кода 'Daily' за каждое прохождение!",
+        "ScalingReward3": "40 Очков достижений!",
         "UniqueReward1": "1-ое - +50 Бесплатных Улучшений от кода 'Daily\"!",
         "UniqueReward2": "5th - A new <<orchid|Quark Upgrade>>!",
         "UniqueReward3": "10th - Another new <<orchid|Quark Upgrade>>!",
