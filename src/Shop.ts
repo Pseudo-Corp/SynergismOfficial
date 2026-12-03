@@ -1269,7 +1269,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
   shopImprovedDaily: {
     name: () => i18next.t('shop.names.shopImprovedDaily'),
     description: () => i18next.t('shop.upgradeDescriptions.shopImprovedDaily'),
-    effects: (n) => 1 + 0.15 * n, // dailyCodeQuarkMult
+    effects: (n) => 1 + 0.05 * n, // dailyCodeQuarkMult
     effectDescription () {
       const effects = getShopUpgradeEffects('shopImprovedDaily', 'dailyCodeQuarkMult')
       return i18next.t('shop.upgradeEffects.shopImprovedDaily', {
@@ -1293,7 +1293,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
         return n
       }
 
-      return 1 + 0.15 * n // dailyCodeQuarkMult
+      return 1 + 0.05 * n // dailyCodeQuarkMult
     },
     effectDescription () {
       return i18next.t('shop.upgradeEffects.shopImprovedDaily2', {
@@ -1316,7 +1316,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
         return n
       }
 
-      return 1 + 0.15 * n // dailyCodeQuarkMult
+      return 1 + 0.1 * n // dailyCodeQuarkMult
     },
     effectDescription () {
       return i18next.t('shop.upgradeEffects.shopImprovedDaily3', {
