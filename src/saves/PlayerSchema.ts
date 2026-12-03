@@ -1,7 +1,7 @@
 import Decimal, { type DecimalSource } from 'break_infinity.js'
 import * as z from 'zod'
 import type { ZodType } from 'zod'
-import { corruptionLoadoutCount } from '../AutoAscension'
+import { maxCorruptionLoadoutSlots } from '../AutoAscension'
 import { ambrosiaUpgradeNames } from '../BlueberryUpgrades'
 import { convertLegacyTesseractBuildingsPaid } from '../Buy'
 import { transcensionChallengeCap } from '../Challenges'
@@ -328,7 +328,7 @@ const playerCorruptionSchema = z.object({
   cleanseKeepsNext: z.boolean().catch(() => blankSave.corruptions.cleanseKeepsNext),
   showRealTime: z.boolean().catch(() => blankSave.corruptions.showRealTime),
   loadouts: corruptionLevelSchema.catch(0).array().catch(() => []).transform((levels) =>
-    Array.from({ length: corruptionLoadoutCount }, (_, i) => levels[i] ?? 0)
+    Array.from({ length: maxCorruptionLoadoutSlots }, (_, i) => levels[i] ?? 0)
   )
 }).transform(({ highestCleared, ascensionLevel, ...corruptions }) => ({
   ...corruptions,

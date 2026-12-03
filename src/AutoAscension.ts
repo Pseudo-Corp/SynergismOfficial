@@ -324,9 +324,13 @@ export const isAutoAscendRunning = () => player.autoAscend && player.unlocks.asc
 
 export const isAmbrosiaLoadoutUnlocked = () => player.singularityChallenges.noSingularityUpgrades.completions > 0
 
-export const corruptionLoadoutCount = 8
+export const baseCorruptionLoadoutSlots = 8
+export const maxCorruptionLoadoutSlots = 16
 
-export const corruptionLoadoutSlots = Array.from({ length: corruptionLoadoutCount }, (_, i) => i + 1)
+export const corruptionLoadoutSlots = Array.from({ length: maxCorruptionLoadoutSlots }, (_, i) => i + 1)
+
+export const getCorruptionLoadoutSlotCount = () =>
+  Math.min(maxCorruptionLoadoutSlots, baseCorruptionLoadoutSlots + PCoinUpgradeEffects.CORRUPTION_LOADOUT_SLOT_QOL)
 
 const loadoutOpMinimums = { '=': 0, '+': 1, '-': 1 } as const
 
@@ -442,12 +446,6 @@ const evaluateExpr = (expr: AutoAscendExpr): boolean => {
   }
 }
 
-const baseAutoAscendRuleSlots = 8
-const maxAutoAscendRuleSlots = 16
-
-export const getAutoAscendRuleSlots = () =>
-  Math.min(maxAutoAscendRuleSlots, baseAutoAscendRuleSlots + PCoinUpgradeEffects.CORRUPTION_LOADOUT_SLOT_QOL)
-
 export const maxComparisonsPerExpr = 16
 export const maxRuleNameLength = 20
 export const invalidRuleNameCharacter = /[^\x20-\x7e]/
@@ -541,13 +539,13 @@ const isAscensionChallenge = (n: number): n is AscensionChallenge =>
 
 const loadoutIdPattern = /^s(\d+)$/
 
-const parseLoadoutSlot = (id: string) => {
+const parseLoadoutSlot = (id: string, slotCount: number) => {
   const match = loadoutIdPattern.exec(id)
   if (match === null) {
     return null
   }
   const slot = Number(match[1])
-  return slot >= 1 && slot <= corruptionLoadoutCount ? slot : Number.NaN
+  return slot >= 1 && slot <= slotCount ? slot : Number.NaN
 }
 
 const corruptionKeywordProtocols = {
@@ -573,7 +571,7 @@ const parseRuleName = (token: string, column: number) => {
   return trimmed
 }
 
-export const parseRule = (text: string): AutoAscendRule => {
+export const parseRule = (text: string, loadoutSlotCount = getCorruptionLoadoutSlotCount()): AutoAscendRule => {
   if (text.length > maxRuleLength) {
     throw new RuleParseError('ruleTooLong', maxRuleLength)
   }
@@ -792,7 +790,7 @@ export const parseRule = (text: string): AutoAscendRule => {
       return { type: corruptionKeywordProtocols[value] }
     }
 
-    const slot = parseLoadoutSlot(value)
+    const slot = parseLoadoutSlot(value, loadoutSlotCount)
     if (slot !== null) {
       if (Number.isNaN(slot)) {
         return fail('invalidLoadout')
@@ -881,7 +879,7 @@ export const parseRule = (text: string): AutoAscendRule => {
       ambrosiaLoadout = slot
       continue
     }
-    const slot = parseLoadoutSlot(id)
+    const slot = parseLoadoutSlot(id, loadoutSlotCount)
     if (slot !== null) {
       if (Number.isNaN(slot)) {
         fail('invalidLoadout')
@@ -961,11 +959,11 @@ export const parseRules = (text: string): AutoAscendRule[] => {
 const parseSavedRules = (text: string): AutoAscendRule[] =>
   text.split('\n').flatMap((line) => {
     try {
-      return line === '' ? [] : [parseRule(line)]
+      return line === '' ? [] : [parseRule(line, maxCorruptionLoadoutSlots)]
     } catch {
       return []
     }
-  }).slice(0, maxAutoAscendRuleSlots)
+  }).slice(0, maxCorruptionLoadoutSlots)
 
 export const defaultAutoAscendRuleText = [
   '"Challenge 10" c10>=1:asc',

@@ -6560,6 +6560,10 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
     min-width: 0;
 }
 
+.corruptionLoadoutRow[hidden] {
+    display: none;
+}
+
 .corruptionLoadoutName {
     overflow: hidden;
     color: var(--white-color);

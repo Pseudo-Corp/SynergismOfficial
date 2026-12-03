@@ -45,10 +45,12 @@ import {
 } from './Achievements'
 import {
   autoAscendRules,
-  corruptionLoadoutCount,
+  baseCorruptionLoadoutSlots,
   defaultAutoAscendRuleText,
+  getCorruptionLoadoutSlotCount,
   isAutoAscendRunning,
   isCorruptionLoadoutUnlocked,
+  maxCorruptionLoadoutSlots,
   resetCubeRateTracking,
   runAutoAscendRules
 } from './AutoAscension'
@@ -911,7 +913,7 @@ export const player: Player = {
     cleanseToHighest: false,
     cleanseKeepsNext: false,
     showRealTime: false,
-    loadouts: Array.from({ length: corruptionLoadoutCount }, () => 0)
+    loadouts: Array.from({ length: maxCorruptionLoadoutSlots }, () => 0)
   },
 
   constantUpgrades: [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -3990,13 +3992,16 @@ export const synergismHotkeys = (event: KeyboardEvent, key: string): void => {
   if (event.shiftKey) {
     const slot = key === 'BACKQUOTE' ? 0 : Number(key)
     if (isCorruptionLoadoutUnlocked() && Number.isInteger(slot)) {
-      if (slot >= 1 && slot <= corruptionLoadoutCount) {
-        setNextCorruptionLevel(player.corruptions.loadouts[slot - 1])
-        if (player.toggles[41]) {
-          void Notification(
-            i18next.t('main.corruptionLoadoutApplied', { x: slot, y: player.corruptions.next }),
-            5000
-          )
+      if (slot >= 1 && slot <= baseCorruptionLoadoutSlots) {
+        const loadout = event.ctrlKey ? slot + baseCorruptionLoadoutSlots : slot
+        if (loadout <= getCorruptionLoadoutSlotCount()) {
+          setNextCorruptionLevel(player.corruptions.loadouts[loadout - 1])
+          if (player.toggles[41]) {
+            void Notification(
+              i18next.t('main.corruptionLoadoutApplied', { x: loadout, y: player.corruptions.next }),
+              5000
+            )
+          }
         }
       } else {
         setNextCorruptionLevel(0)

@@ -25,7 +25,7 @@ import {
   equalityComparatorKeys,
   evaluateCondition,
   exaltKeys,
-  getAutoAscendRuleSlots,
+  getCorruptionLoadoutSlotCount,
   invalidRuleNameCharacter,
   isAmbrosiaLoadoutUnlocked,
   isAutoAscendRunning,
@@ -164,6 +164,7 @@ const protocolName = (type: ProtocolType) => i18next.t(`${uiKey}.protocols.${typ
 const modifierName = (key: ProtocolModifierKey) => i18next.t(`${uiKey}.modifiers.${key}`)
 const modifierStateName = (state: ModifierState) => i18next.t(`${uiKey}.modifierStates.${state}`)
 const loadoutName = (slot: number) => i18next.t(`${uiKey}.loadoutSlot`, { slot })
+const unlockedLoadoutSlots = () => corruptionLoadoutSlots.slice(0, getCorruptionLoadoutSlotCount())
 const loadoutSlotOptions = (slots: number[]) => slots.map((slot) => ({ value: slot, label: loadoutName(slot) }))
 const ambrosiaLoadoutName = (slot: number) => i18next.t(`${uiKey}.ambrosiaLoadoutSlot`, { slot })
 const completionName = (challenge: number) =>
@@ -748,7 +749,7 @@ const renderProtocolEditor = () => {
       protocol.level = level
     }))
   } else if (protocol?.type === 'corruptionLoadout') {
-    row.append(createSelect(loadoutSlotOptions(corruptionLoadoutSlots), protocol.slot, (slot) => {
+    row.append(createSelect(loadoutSlotOptions(unlockedLoadoutSlots()), protocol.slot, (slot) => {
       protocol.slot = slot
       updatePreview()
     }))
@@ -795,7 +796,7 @@ const renderProtocolEditor = () => {
     const loadoutRow = createElement('div', 'autoAscendComparison')
     loadoutRow.append(
       createSelect(
-        loadoutSlotOptions(corruptionLoadoutSlots.filter((slot) => slot === write.slot || !usedSlots.has(slot))),
+        loadoutSlotOptions(unlockedLoadoutSlots().filter((slot) => slot === write.slot || !usedSlots.has(slot))),
         write.slot,
         (slot) => {
           write.slot = slot
@@ -861,7 +862,7 @@ const renderProtocolEditor = () => {
     modifierRows.push(ambrosiaRow)
   }
 
-  const freeSlot = corruptionLoadoutSlots.find((slot) => !usedSlots.has(slot))
+  const freeSlot = unlockedLoadoutSlots().find((slot) => !usedSlots.has(slot))
   const extraOptions: { value: ExtraKey; label: string }[] = [
     ...(freeSlot === undefined || !isCorruptionUnlocked()
       ? []
@@ -1017,7 +1018,7 @@ const syncDraftInputs = ({ name, cooldown }: RuleDraft) => {
 }
 
 const parseErrorMessage = (error: RuleParseError, line: number) =>
-  i18next.t(`${errorKey}.${error.code}`, { line, column: error.column + 1 })
+  i18next.t(`${errorKey}.${error.code}`, { line, column: error.column + 1, slots: getCorruptionLoadoutSlotCount() })
 
 const applyRuleText = (text: string) => {
   if (draft === null) {
@@ -1087,7 +1088,7 @@ const saveDraft = () => {
   }
 
   if (draft.index === null) {
-    if (autoAscendRules.list.length >= getAutoAscendRuleSlots()) {
+    if (autoAscendRules.list.length >= getCorruptionLoadoutSlotCount()) {
       return showEditorError('noSlots')
     }
     autoAscendRules.add(rule)
@@ -1316,7 +1317,7 @@ const createLoadoutRow = (slot: number) => {
 
 export const renderAutoAscendRules = () => {
   const rules = autoAscendRules.list
-  const slots = getAutoAscendRuleSlots()
+  const slots = getCorruptionLoadoutSlotCount()
 
   DOMCacheGetOrSet('autoAscendRulesHeading').textContent = i18next.t(`${uiKey}.heading`, {
     count: rules.length,
@@ -1326,6 +1327,10 @@ export const renderAutoAscendRules = () => {
     ...rules.map((rule, index) => renderRuleItem(rule, index, rules.length))
   )
   DOMCacheGetOrSet('autoAscendAddRule').toggleAttribute('disabled', rules.length >= slots)
+  const loadoutRows = DOMCacheGetOrSet('corruptionLoadoutList').children
+  for (let i = 0; i < loadoutRows.length; i++) {
+    ;(loadoutRows[i] as HTMLElement).hidden = i >= slots
+  }
   updateCorruptionLoadouts()
 }
 
@@ -1479,7 +1484,7 @@ const importRulePalette = async (text: string) => {
     return Alert(i18next.t(`${uiKey}.palette.empty`))
   }
 
-  const slots = getAutoAscendRuleSlots()
+  const slots = getCorruptionLoadoutSlotCount()
   const imported = rules.slice(0, slots)
   if (autoAscendRules.list.length > 0) {
     const confirmed = await Confirm(i18next.t(`${uiKey}.palette.confirm`, { count: imported.length }))

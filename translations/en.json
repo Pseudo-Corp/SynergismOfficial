@@ -5810,7 +5810,7 @@
           "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown) or s1 to s8 (Loadout).",
           "invalidModifierValue": "Line {{line}}, column {{column}}: Modifiers must be set to 1 (enable) or 0 (disable).",
           "duplicateModifier": "Line {{line}}, column {{column}}: This modifier is already set for this rule.",
-          "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s8. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
+          "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s{{slots}}. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
           "duplicateLoadout": "Line {{line}}, column {{column}}: This Loadout is already changed by this rule.",
           "invalidAmbrosiaLoadout": "Line {{line}}, column {{column}}: Ambrosia Loadouts are al=1 to al=16.",
           "invalidCooldown": "Line {{line}}, column {{column}}: Cooldowns are cd= followed by a number of real seconds of 0 or more, like cd=60.",
@@ -8982,7 +8982,7 @@
     "failed": "Could not send your feedback: {{error}}"
   },
   "hotkeys": {
-    "note1": "SHIFT + 1 to SHIFT + 8 load Corruption Loadouts 1 to 8 for the next Ascension. SHIFT + 9, SHIFT + 0 and SHIFT + BACKQUOTE set the next Ascension to Corruption level 0. You can't change these!",
+    "note1": "SHIFT + 1 to SHIFT + 8 load Corruption Loadouts 1 to 8 for the next Ascension, and CTRL + SHIFT + 1 to CTRL + SHIFT + 8 load Corruption Loadouts 9 to 16 once unlocked. SHIFT + 9, SHIFT + 0 and SHIFT + BACKQUOTE set the next Ascension to Corruption level 0. You can't change these!",
     "note2": "Why don't you try clicking on one of the item's <span style=\"color:var(--gold-color);\">gold</span> text above to get started? You can always cancel!",
     "reset": "Reset Hotkeys",
     "mobile": {
