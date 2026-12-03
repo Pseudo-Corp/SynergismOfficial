@@ -869,7 +869,7 @@ const getRuneBuyLimit = () => {
 }
 
 // Gives levels to buy, total EXP to that level, and offerings required to reach that level
-const maxRuneLevelPurchaseInformation = (rune: RuneType, budget: Decimal, upperLimit: number) => {
+const maxRuneLevelPurchaseInformation = (rune: RuneType, budget: Decimal) => {
   if (!runes[rune].isUnlocked() || budget.lt(new Decimal())) {
     return { levels: 0, expRequired: new Decimal(), offerings: new Decimal() }
   }
@@ -883,7 +883,7 @@ const maxRuneLevelPurchaseInformation = (rune: RuneType, budget: Decimal, upperL
   // EXP formula: costCoeff * (10^(level/levelsPerOOM) - 1)
   // Solving for level: level = levelsPerOOM * log10((EXP/costCoeff) + 1)
   const maxLevel = Math.floor(levelsPerOOM * Decimal.log10(totalEXPAvailable.div(costCoeff).plus(1)))
-  const levelsGained = Math.min(upperLimit, Math.max(0, maxLevel - player.runeLevels[rune]))
+  const levelsGained = Math.min(getRuneBuyLimit(), Math.max(0, maxLevel - player.runeLevels[rune]))
 
   if (levelsGained === 0) {
     // Can't afford any levels, return next level stuff
@@ -959,7 +959,7 @@ export const updateWebRuneHTML = (rune: RuneType) => {
     x: format(runes[rune].freeLevels(), 0, true)
   })
 
-  const { levels, offerings } = maxRuneLevelPurchaseInformation(rune, player.offerings, getRuneBuyLimit())
+  const { levels, offerings } = maxRuneLevelPurchaseInformation(rune, player.offerings)
   DOMCacheGetOrSet(`${runes[rune].key}RuneTNL`).innerHTML = i18next.t('runes.TNL', {
     levelAmount: format(levels, 0, true),
     offerings: format(offerings, 2, false)
@@ -989,7 +989,7 @@ export const updateMobileRuneHTML = (rune: RuneType) => {
 
   DOMCacheGetOrSet(`${runes[rune].key}RuneEffects`).innerHTML = runes[rune].effectsDescription()
 
-  const { levels, offerings } = maxRuneLevelPurchaseInformation(rune, player.offerings, getRuneBuyLimit())
+  const { levels, offerings } = maxRuneLevelPurchaseInformation(rune, player.offerings)
   DOMCacheGetOrSet(`${runes[rune].key}RuneCost`).innerHTML = i18next.t('runes.TNL', {
     levelAmount: format(levels, 0, true),
     offerings: format(offerings, 0, true)
@@ -1038,11 +1038,7 @@ export const focusedRuneHTML = (rune: RuneType) => {
     perEXP: format(getRuneEXPPerOffering(rune), 2, true)
   })
 
-  const { levels, expRequired, offerings } = maxRuneLevelPurchaseInformation(
-    rune,
-    player.offerings,
-    getRuneBuyLimit()
-  )
+  const { levels, expRequired, offerings } = maxRuneLevelPurchaseInformation(rune, player.offerings)
   const levelInfo = i18next.t('runes.EXPNeeded', {
     level: format(levels, 0, true),
     exp: format(expRequired, 2, true),
@@ -1065,8 +1061,10 @@ export const focusedRuneLockedHTML = (rune: RuneType) => {
   return `${nameHTML}<br>${lockedDescriptionHTML}`
 }
 
-export const getNumberUnlockedRunes = () => {
-  return Object.values(runes).filter((rune) => rune.isUnlocked()).length
+export const canAutoSacrificeRune = (rune: RuneType) => {
+  return runes[rune].isUnlocked()
+    && (rune !== RuneType.InfiniteAscent || player.highestSingularityCount >= 30)
+    && (rune !== RuneType.Antiquities || player.highestSingularityCount >= 50)
 }
 
 export function resetRunes (tier: keyof typeof resetTiers) {
@@ -1088,28 +1086,20 @@ export const resetOfferings = () => {
 }
 
 export const sacrificeOfferings = (rune: RuneType, budget: Decimal, auto = false) => {
-  // if automated && 2x10 cube upgrade bought, this will be >0.
-
   if (!runes[rune].isUnlocked()) {
     return
   }
 
-  if (auto && rune === RuneType.InfiniteAscent && player.highestSingularityCount < 30) {
-    return
-  }
-
-  if (auto && rune === RuneType.Antiquities && player.highestSingularityCount < 50) {
-    return
-  }
-
-  const { levels, expRequired, offerings } = maxRuneLevelPurchaseInformation(
-    rune,
-    budget,
-    auto ? Number.POSITIVE_INFINITY : getRuneBuyLimit()
-  )
-  if (levels > 0 && offerings.lte(budget)) {
+  const { expRequired, offerings } = maxRuneLevelPurchaseInformation(rune, budget)
+  if (!auto && offerings.lte(budget)) {
     player.runeEXP[rune] = expRequired
     player.offerings = player.offerings.sub(offerings)
+  } else {
+    const exp = player.runeEXP[rune].add(budget.times(getRuneEXPPerOffering(rune)))
+    if (exp.gt(player.runeEXP[rune])) {
+      player.runeEXP[rune] = exp
+      player.offerings = player.offerings.sub(budget)
+    }
   }
 
   updateLevelsFromEXP(rune)

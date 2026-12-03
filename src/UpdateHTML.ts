@@ -1,5 +1,4 @@
 import Decimal from 'break_infinity.js'
-import fitty, { type FittyInstance } from 'fitty'
 import i18next from 'i18next'
 import {
   AchievementId,
@@ -182,7 +181,6 @@ export const challengeExit = (tier: ChallengeTier) => {
   }
 
   const textElement = DOMCacheGetOrSet(`${challengeProgressRowIds[tier]}Text`)
-  resetFitText(textElement)
   DOMCacheGetOrSet(challengeProgressRowIds[tier]).hidden = true
   textElement.textContent = ''
 }
@@ -403,6 +401,10 @@ export const revealStuff = () => {
   document.documentElement.dataset.research190 = // 8x15 Research [Auto Tesseracts]
     player.researches[190] > 0 ? 'true' : 'false'
 
+  document.documentElement.dataset.mindPalace = getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+    ? 'true'
+    : 'false'
+
   document.documentElement.dataset.offeringAuto = // Auto Offering Shop Purchase
     getShopUpgradeEffects('offeringAuto', 'autoRune') ? 'true' : 'false'
 
@@ -611,6 +613,14 @@ export const htmlInserts = () => {
   updateHeaderLoadouts()
 
   visualUpdate(G.currentTab)
+
+  for (const element of fitTextElements) {
+    const fittedText = fittedTexts.get(element)
+    if (fittedText !== undefined && fittedText !== element.textContent) {
+      pendingFitTexts.add(element)
+    }
+  }
+  requestFitTexts()
 }
 
 // TODO(not @KhafraDev): cache the elements and stop getting them every time?
@@ -1369,6 +1379,7 @@ type PurchasePromptText = {
   summaryKey: string
   affordableKey: string
   unavailable: string
+  getValue?: (levels: number) => number
 }
 
 /** Buy levels of Singularity-tier upgrades by level count or resource budget. */
@@ -1403,7 +1414,8 @@ export const StockPurchasePrompt = (options: SingularityUpgradePurchaseOptions &
     costLabel: i18next.t('shop.goldenQuarkStockMarket.prompt.quarks'),
     summaryKey: 'shop.goldenQuarkStockMarket.prompt.summary',
     affordableKey: 'shop.goldenQuarkStockMarket.prompt.affordable',
-    unavailable: i18next.t('shop.goldenQuarkStockMarket.prompt.unavailable')
+    unavailable: i18next.t('shop.goldenQuarkStockMarket.prompt.unavailable'),
+    getValue: (stocks) => stocks * options.getStockValue()
   }))
 
 const openPurchasePrompt = (
@@ -1457,7 +1469,8 @@ const openPurchasePrompt = (
           ? ''
           : i18next.t(text.affordableKey, {
             levels: format(affordable.levels, 0, true),
-            cost: format(affordable.cost, 2, true)
+            cost: format(affordable.cost, 2, true),
+            value: format(text.getValue?.(affordable.levels) ?? 0, 2, true)
           })
       } else if (quote === null) {
         summary.textContent = i18next.t('general.purchasePrompt.invalid')
@@ -1466,7 +1479,8 @@ const openPurchasePrompt = (
       } else {
         summary.textContent = i18next.t(text.summaryKey, {
           levels: format(quote.levels, 0, true),
-          cost: format(quote.cost, 2, true)
+          cost: format(quote.cost, 2, true),
+          value: format(text.getValue?.(quote.levels) ?? 0, 2, true)
         })
       }
     }
@@ -2029,39 +2043,79 @@ export const closeIframeOverlay = () => {
   }
 }
 
-const fittyInstances = new WeakMap<HTMLElement, FittyInstance>()
+const fitTextElements = document.getElementsByClassName('fitText') as HTMLCollectionOf<HTMLElement>
+const fittedTexts = new WeakMap<HTMLElement, string>()
+const pendingFitTexts = new Set<HTMLElement>()
+let fitTextFrameRequested = false
 
-export const resetFitText = (element: HTMLElement) => {
-  fittyInstances.get(element)?.unsubscribe()
-  fittyInstances.delete(element)
+const availableFitWidth = (element: HTMLElement) => {
+  const parent = element.parentElement!
+  const parentStyle = getComputedStyle(parent)
+  return parent.clientWidth - Number.parseFloat(parentStyle.paddingLeft) - Number.parseFloat(parentStyle.paddingRight)
+}
+
+const fitPendingTexts = () => {
+  fitTextFrameRequested = false
+  const elements = [...pendingFitTexts].filter((element) => element.isConnected)
+  pendingFitTexts.clear()
+
+  for (const element of elements) {
+    fittedTexts.set(element, element.textContent)
+    element.style.fontSize = ''
+    element.style.whiteSpace = 'nowrap'
+  }
+
+  const fits = elements.map((element) => {
+    const maxSize = Number.parseFloat(getComputedStyle(element).fontSize)
+    return {
+      element,
+      size: maxSize,
+      minSize: element.classList.contains('fitTextMultiLine') ? maxSize / 2 : 0,
+      available: availableFitWidth(element),
+      width: element.scrollWidth
+    }
+  })
+
+  let overflowing = fits.filter((fit) => fit.available > 0 && fit.width > fit.available + 1)
+  for (let pass = 0; pass < 4 && overflowing.length > 0; pass++) {
+    for (const fit of overflowing) {
+      fit.size = Math.max(fit.minSize, fit.size * fit.available / fit.width)
+      fit.element.style.fontSize = `${fit.size}px`
+    }
+    overflowing = overflowing.filter((fit) => {
+      fit.available = availableFitWidth(fit.element)
+      fit.width = fit.element.scrollWidth
+      return fit.size > fit.minSize && fit.width > fit.available + 1
+    })
+  }
+
+  for (const fit of fits) {
+    if (fit.minSize > 0 && fit.size === fit.minSize) {
+      fit.element.style.whiteSpace = 'normal'
+    }
+  }
+}
+
+const requestFitTexts = () => {
+  if (!fitTextFrameRequested && pendingFitTexts.size > 0) {
+    fitTextFrameRequested = true
+    requestAnimationFrame(fitPendingTexts)
+  }
 }
 
 export const createFitties = (root: Document | HTMLElement = document) => {
-  const fittyElements = root.getElementsByClassName('fitText') as HTMLCollectionOf<HTMLElement>
-  for (const element of fittyElements) {
-    const existingInstance = fittyInstances.get(element)
-
-    // Fitty cannot measure elements inside a hidden building tab. Unsubscribe
-    // hidden instances so they can be initialized from a valid width when shown.
-    if (element.getClientRects().length === 0 || element.parentElement?.clientWidth === 0) {
-      existingInstance?.unsubscribe()
-      fittyInstances.delete(element)
-      continue
-    }
-
-    if (!existingInstance) {
-      const maxSize = Number.parseFloat(getComputedStyle(element).fontSize)
-      const multiLine = element.classList.contains('fitTextMultiLine')
-      const fittyOptions = {
-        minSize: multiLine ? maxSize / 2 : 0,
-        maxSize,
-        multiLine
+  const elements = Array.from(root.getElementsByClassName('fitText') as HTMLCollectionOf<HTMLElement>)
+    .filter((element) => element.getClientRects().length > 0)
+  for (const element of elements) {
+    if (!fittedTexts.has(element)) {
+      fittedTexts.set(element, element.textContent)
+      if (!getComputedStyle(element).display.startsWith('inline-')) {
+        element.style.display = 'inline-block'
       }
-      fittyInstances.set(element, fitty(element, fittyOptions))
-    } else {
-      existingInstance.fit()
     }
+    pendingFitTexts.add(element)
   }
+  requestFitTexts()
 }
 
 /**

@@ -22,7 +22,7 @@ import {
   toggleChallenges
 } from './Toggles'
 import { challengeExit } from './UpdateHTML'
-import { nullPrototype } from './Utility'
+import { nullPrototype, PerformanceNow } from './Utility'
 
 const comparators = {
   '>=': (a: number, b: number) => a >= b,
@@ -39,8 +39,6 @@ export const comparatorKeys = Object.keys(comparators) as Comparator[]
 
 const numberRules = nullPrototype(
   {
-    t: () => player.ascensionCounter,
-    srt: () => player.ascensionCounterReal,
     at: () => player.ascensionAttemptCounter,
     rt: () => player.ascensionCounterRealReal,
     sg: () => player.singularityCount,
@@ -52,6 +50,11 @@ const numberRules = nullPrototype(
     hb: () => activeHappyHourBells()
   } satisfies Record<string, () => number>
 )
+
+const legacyTimerRules: Record<string, { rule: 'at' | 'rt'; requiresC10: boolean }> = {
+  t: { rule: 'at', requiresC10: true },
+  srt: { rule: 'rt', requiresC10: false }
+}
 
 export const completionChallenges = Array.from({ length: 15 }, (_, i) => i + 1)
 
@@ -321,9 +324,13 @@ export const isAutoAscendRunning = () => player.autoAscend && player.unlocks.asc
 
 export const isAmbrosiaLoadoutUnlocked = () => player.singularityChallenges.noSingularityUpgrades.completions > 0
 
-export const corruptionLoadoutCount = 8
+export const baseCorruptionLoadoutSlots = 8
+export const maxCorruptionLoadoutSlots = 16
 
-export const corruptionLoadoutSlots = Array.from({ length: corruptionLoadoutCount }, (_, i) => i + 1)
+export const corruptionLoadoutSlots = Array.from({ length: maxCorruptionLoadoutSlots }, (_, i) => i + 1)
+
+export const getCorruptionLoadoutSlotCount = () =>
+  Math.min(maxCorruptionLoadoutSlots, baseCorruptionLoadoutSlots + PCoinUpgradeEffects.CORRUPTION_LOADOUT_SLOT_QOL)
 
 const loadoutOpMinimums = { '=': 0, '+': 1, '-': 1 } as const
 
@@ -343,6 +350,7 @@ export type AutoAscendRule = {
   modifiers: ProtocolModifiers
   loadouts: LoadoutWrite[]
   ambrosiaLoadout: number | null
+  cooldown: number
   disabled: boolean
 }
 
@@ -361,7 +369,14 @@ export const isCorruptionProtocolType = (type: AutoAscendProtocol['type']) => !n
 export const affectsCorruptions = (rule: AutoAscendRule) =>
   isCorruptionProtocolType(rule.protocol.type) || rule.loadouts.length > 0
 
-export type AutoAscendRuleStatus = 'off' | 'locked' | 'waiting' | 'excepted' | 'ready'
+export type AutoAscendRuleStatus = 'off' | 'locked' | 'waiting' | 'excepted' | 'cooldown' | 'needsC10' | 'ready'
+
+const ruleFiredAt = new WeakMap<AutoAscendRule, number>()
+
+export const autoAscendRuleCooldownRemaining = (rule: AutoAscendRule) => {
+  const firedAt = ruleFiredAt.get(rule)
+  return firedAt === undefined ? 0 : Math.max(0, rule.cooldown - (PerformanceNow() - firedAt) / 1000)
+}
 
 export const autoAscendRuleStatus = (rule: AutoAscendRule): AutoAscendRuleStatus => {
   if (rule.disabled) {
@@ -375,6 +390,19 @@ export const autoAscendRuleStatus = (rule: AutoAscendRule): AutoAscendRuleStatus
   }
   if (rule.exception !== null && evaluateExpr(rule.exception)) {
     return 'excepted'
+  }
+  if (autoAscendRuleCooldownRemaining(rule) > 0) {
+    return 'cooldown'
+  }
+  if (
+    rule.protocol.type !== 'ascend'
+    && rule.protocol.type !== 'ascensionChallenge'
+    && rule.protocol.type !== 'nextAscensionChallenge'
+    && player.challengecompletions[10] === 0
+    && player.currentChallenge.ascension === 0
+    && normalizeCorruptionLevel(corruptionProtocolLevel(rule.protocol)) > player.corruptions.used
+  ) {
+    return 'needsC10'
   }
   return 'ready'
 }
@@ -398,9 +426,6 @@ export const evaluateCondition = (c: AutoAscendCondition): boolean => {
     return comparators[c.op](cubeRateStallSeconds(c), c.value)
   }
   if ('op' in c) {
-    if (c.rule === 't' && player.challengecompletions[10] === 0) {
-      return false
-    }
     return comparators[c.op](numberRules[c.rule](), c.value)
   }
   return booleanRules[c.rule]() === c.value
@@ -420,12 +445,6 @@ const evaluateExpr = (expr: AutoAscendExpr): boolean => {
     }
   }
 }
-
-const baseAutoAscendRuleSlots = 8
-const maxAutoAscendRuleSlots = 16
-
-export const getAutoAscendRuleSlots = () =>
-  Math.min(maxAutoAscendRuleSlots, baseAutoAscendRuleSlots + PCoinUpgradeEffects.CORRUPTION_LOADOUT_SLOT_QOL)
 
 export const maxComparisonsPerExpr = 16
 export const maxRuleNameLength = 20
@@ -472,6 +491,7 @@ type RuleParseErrorCode =
   | 'invalidLoadout'
   | 'duplicateLoadout'
   | 'invalidAmbrosiaLoadout'
+  | 'invalidCooldown'
   | 'tooManyComparisons'
   | 'invalidName'
   | 'nameTooLong'
@@ -519,13 +539,13 @@ const isAscensionChallenge = (n: number): n is AscensionChallenge =>
 
 const loadoutIdPattern = /^s(\d+)$/
 
-const parseLoadoutSlot = (id: string) => {
+const parseLoadoutSlot = (id: string, slotCount: number) => {
   const match = loadoutIdPattern.exec(id)
   if (match === null) {
     return null
   }
   const slot = Number(match[1])
-  return slot >= 1 && slot <= corruptionLoadoutCount ? slot : Number.NaN
+  return slot >= 1 && slot <= slotCount ? slot : Number.NaN
 }
 
 const corruptionKeywordProtocols = {
@@ -551,7 +571,7 @@ const parseRuleName = (token: string, column: number) => {
   return trimmed
 }
 
-export const parseRule = (text: string): AutoAscendRule => {
+export const parseRule = (text: string, loadoutSlotCount = getCorruptionLoadoutSlotCount()): AutoAscendRule => {
   if (text.length > maxRuleLength) {
     throw new RuleParseError('ruleTooLong', maxRuleLength)
   }
@@ -677,6 +697,20 @@ export const parseRule = (text: string): AutoAscendRule => {
       i++
       return expr
     }
+    if (Object.hasOwn(legacyTimerRules, peek())) {
+      const { rule, requiresC10 } = legacyTimerRules[peek()]
+      i++
+      const timer: AutoAscendExpr = {
+        type: 'rule',
+        condition: { rule, ...parseComparison(Number.isFinite, 'expectedNumber') }
+      }
+      return requiresC10
+        ? {
+          type: 'and',
+          children: [timer, { type: 'rule', condition: { rule: 'cc', challenge: 10, op: '>=', value: 1 } }]
+        }
+        : timer
+    }
     return { type: 'rule', condition: parseCondition() }
   }
 
@@ -756,7 +790,7 @@ export const parseRule = (text: string): AutoAscendRule => {
       return { type: corruptionKeywordProtocols[value] }
     }
 
-    const slot = parseLoadoutSlot(value)
+    const slot = parseLoadoutSlot(value, loadoutSlotCount)
     if (slot !== null) {
       if (Number.isNaN(slot)) {
         return fail('invalidLoadout')
@@ -807,9 +841,27 @@ export const parseRule = (text: string): AutoAscendRule => {
   const modifiers: ProtocolModifiers = {}
   const loadouts: LoadoutWrite[] = []
   let ambrosiaLoadout: number | null = null
+  let cooldown: number | null = null
   while (peek() === ',') {
     i++
     const id = peek()
+    if (id === 'cd') {
+      if (cooldown !== null) {
+        fail('duplicateModifier')
+      }
+      i++
+      if (peek() !== '=') {
+        fail('unexpectedToken')
+      }
+      i++
+      const seconds = Number(peek())
+      if (peek() === '' || !Number.isFinite(seconds) || seconds < 0) {
+        fail('invalidCooldown')
+      }
+      i++
+      cooldown = seconds
+      continue
+    }
     if (id === 'al') {
       if (ambrosiaLoadout !== null) {
         fail('duplicateModifier')
@@ -827,7 +879,7 @@ export const parseRule = (text: string): AutoAscendRule => {
       ambrosiaLoadout = slot
       continue
     }
-    const slot = parseLoadoutSlot(id)
+    const slot = parseLoadoutSlot(id, loadoutSlotCount)
     if (slot !== null) {
       if (Number.isNaN(slot)) {
         fail('invalidLoadout')
@@ -870,7 +922,17 @@ export const parseRule = (text: string): AutoAscendRule => {
   if (i < tokens.length) {
     fail('unexpectedToken')
   }
-  return { name, condition, exception, protocol, modifiers, loadouts, ambrosiaLoadout, disabled }
+  return {
+    name,
+    condition,
+    exception,
+    protocol,
+    modifiers,
+    loadouts,
+    ambrosiaLoadout,
+    cooldown: cooldown ?? 0,
+    disabled
+  }
 }
 
 export const parseRules = (text: string): AutoAscendRule[] => {
@@ -897,11 +959,11 @@ export const parseRules = (text: string): AutoAscendRule[] => {
 const parseSavedRules = (text: string): AutoAscendRule[] =>
   text.split('\n').flatMap((line) => {
     try {
-      return line === '' ? [] : [parseRule(line)]
+      return line === '' ? [] : [parseRule(line, maxCorruptionLoadoutSlots)]
     } catch {
       return []
     }
-  }).slice(0, maxAutoAscendRuleSlots)
+  }).slice(0, maxCorruptionLoadoutSlots)
 
 export const defaultAutoAscendRuleText = [
   '"Challenge 10" c10>=1:asc',
@@ -991,9 +1053,10 @@ export const printRule = (rule: AutoAscendRule) => {
     .join('')
   const loadouts = rule.loadouts.map(({ slot, op, value }) => `,s${slot}${op}${value}`).join('')
   const ambrosiaLoadout = rule.ambrosiaLoadout === null ? '' : `,al=${rule.ambrosiaLoadout}`
+  const cooldown = rule.cooldown === 0 ? '' : `,cd=${rule.cooldown}`
   return `${disabled}${name}${printExpr(rule.condition)}${exception}:${
     printProtocol(rule.protocol)
-  }${loadouts}${modifiers}${ambrosiaLoadout}`
+  }${loadouts}${modifiers}${ambrosiaLoadout}${cooldown}`
 }
 
 export const printRules = (rules: AutoAscendRule[]) => rules.map(printRule).join('\n')
@@ -1197,6 +1260,7 @@ export const runAutoAscendRules = () => {
     return index
   }
   const firedRule = autoAscendRules.list[index]
+  ruleFiredAt.set(firedRule, PerformanceNow())
   runAutoAscendProtocol(firedRule.protocol)
   applyLoadoutWrites(firedRule.loadouts)
   applyProtocolModifiers(firedRule.modifiers)

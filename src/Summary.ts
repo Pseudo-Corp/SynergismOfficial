@@ -143,7 +143,7 @@ export const generateExportSummary = async (): Promise<void> => {
     } -+- Total Plats Opened: ${platonicSum}\n`
     resources = `${resources}Wow! Hepteracts: ${format(player.wowAbyssals, 0, true)}\n`
     if (getGQUpgradeEffect('octeractUnlock', 'unlocked')) {
-      resources = `${resources}Wow! Octeracts: ${format(player.wowOcteracts, 0, true)}\n`
+      resources = `${resources}Wow! Octeracts: ${format(player.wowOcteracts, 2, true, false)}\n`
     }
   }
 
@@ -151,7 +151,7 @@ export const generateExportSummary = async (): Promise<void> => {
   let octeract = ''
   if (getGQUpgradeEffect('octeractUnlock', 'unlocked')) {
     octeract = '===== OCTERACTS =====\n'
-    octeract = `${octeract}Current Octeracts: ${format(player.wowOcteracts, 2, true)}\n`
+    octeract = `${octeract}Current Octeracts: ${format(player.wowOcteracts, 2, true, false)}\n`
     octeract = `${octeract}Current Per Second: ${format(calculateOcteractMultiplier(), 2, true)}\n`
     octeract = `${octeract}Total Generated Octeracts: ${format(player.totalWowOcteracts, 2, true)}\n`
     octeract = `${octeract}Octeract Cube Bonus: ${format(100 * (calculateTotalOcteractCubeBonus() - 1), 2, true)}%\n`

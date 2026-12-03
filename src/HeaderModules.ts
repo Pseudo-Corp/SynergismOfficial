@@ -36,7 +36,7 @@ import { RuneType } from './Runes'
 import { getGQUpgradeEffect } from './singularity'
 import { blankSave, deepClone, format, player } from './Synergism'
 import type { HeaderLayout } from './types/Synergism'
-import { CloseModal, Confirm, createFitties, MEDIUM_MODAL_UPDATE_TICK, Modal, resetFitText } from './UpdateHTML'
+import { CloseModal, Confirm, createFitties, MEDIUM_MODAL_UPDATE_TICK, Modal } from './UpdateHTML'
 import { formatS, isMobile, timeRemainingMinutes } from './Utility'
 import { Globals as G } from './Variables'
 
@@ -289,10 +289,6 @@ export const renderHeaderLayout = () => {
       for (const id of slot) {
         const element = DOMCacheGetOrSet(id)
         const size = isGrid && !isHeaderProgress(id) && moduleSpan(layout, id).columns > 1 ? 'M' : sizeOf(layout, id)
-        const fitText = element.querySelector<HTMLElement>('.fitText')
-        if (element.dataset.size !== size && fitText !== null) {
-          resetFitText(fitText)
-        }
         element.dataset.size = size
         element.classList.toggle('headerModuleWide', span.columns > 1)
         element.classList.toggle('headerModuleSelected', id === selectedModule)
@@ -511,7 +507,7 @@ export const updateHeaderInfo = () => {
       'octeractHeaderDisplay',
       cycleWhileEditing([false, true], layout.octeractPerSecond)
         ? i18next.t('headerLayout.perSecond', { x: format(calculateOcteractMultiplier(), 2, false, false) })
-        : format(player.wowOcteracts, 0, false, false)
+        : format(player.wowOcteracts, 2, false, false)
     )
   }
 

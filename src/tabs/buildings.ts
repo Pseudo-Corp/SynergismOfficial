@@ -91,6 +91,9 @@ const renderAutomationControl = (): string =>
   '<div class="buildingAutomationControls">'
   + '<button class="buildingAutomationToggle" type="button" style="display: none"></button>'
   + '<button class="automatedBuildingVisibilityToggle" type="button" style="display: none" aria-pressed="false"></button>'
+  + `<p class="mindPalaceDominion rainbowText" i18n="buildings.mindPalaceDominion">${
+    i18next.t('buildings.mindPalaceDominion')
+  }</p>`
   + '</div>'
 
 const renderSpacer = (infoId?: string): string =>

@@ -617,11 +617,13 @@ export const promocodes = async (input: string | null, amount?: number) => {
       })
       : ''
 
-    // Calculator 5: Increases today's Export Quark multiplier.
-    const exportQuarkMult = realAttemptsUsed * addEffects.exportQuarkMult
-    const exportQuarkMultText = exportQuarkMult > 0
+    const miscellaneousQuarkMult = Math.max(
+      0,
+      Math.min(realAttemptsUsed * addEffects.miscellaneousQuarkMult, 1 - player.dailyExportAddCodeMult)
+    )
+    const miscellaneousQuarkMultText = miscellaneousQuarkMult > 0
       ? i18next.t('importexport.promocodes.add.calculator5', {
-        x: format(100 * exportQuarkMult, 2, true)
+        x: format(100 * miscellaneousQuarkMult, 2, true)
       })
       : ''
 
@@ -647,7 +649,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
       awardAchievementGroup(AchievementGroup.AddCodesUsed)
       const quarksAwarded = addBaseQuarks('addCode', actualQuarks)
       addTimers('ascension', ascensionTimer)
-      player.dailyExportAddCodeMult += exportQuarkMult
+      player.dailyExportAddCodeMult += miscellaneousQuarkMult
       addTimers('octeracts', octeractTime)
       runPurpleReactor(blueberryTime, 0, 0)
       const freeLevelsText = addCodeFreeLevelsText(awardAddCodeFreeUpgrades(realAttemptsUsed))
@@ -667,7 +669,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
               d: format(quarksAwarded, 0, true)
             }),
             ascensionTimerText,
-            exportQuarkMultText,
+            miscellaneousQuarkMultText,
             octeractTimeText,
             freeLevelsText,
             blueberryTimeText,
@@ -705,7 +707,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
     if (first + second === +addPrompt) {
       const quarksAwarded = addBaseQuarks('addCode', actualQuarks)
       addTimers('ascension', ascensionTimer)
-      player.dailyExportAddCodeMult += exportQuarkMult
+      player.dailyExportAddCodeMult += miscellaneousQuarkMult
       addTimers('octeracts', octeractTime)
       runPurpleReactor(blueberryTime, 0, 0)
       const freeLevelsText = addCodeFreeLevelsText(awardAddCodeFreeUpgrades(realAttemptsUsed))
@@ -714,7 +716,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
         [
           i18next.t('importexport.promocodes.add.rewardQuarks', { x: format(quarksAwarded, 0, true) }),
           ascensionTimerText,
-          exportQuarkMultText,
+          miscellaneousQuarkMultText,
           octeractTimeText,
           freeLevelsText,
           blueberryTimeText,
@@ -934,14 +936,15 @@ export const addCodeBonuses = () => {
   const perkRewardDivisor = addCodeSingularityPerkBonus().intervalDivisor
 
   const varianceMult = getShopUpgradeEffects('calculator3', 'addRewardVarianceMultiplier')
-  const quarks = 1 - seededBetween(Seed.PromoCodes, 0, 1000) / 1000 * varianceMult
+  const quarks = 6 * (1 - seededBetween(Seed.PromoCodes, 0, 1000) / 1000 * varianceMult)
 
   // Calculator 3: Adds ascension timer.  Also includes Expert Pack multiplier.
   const ascMult = getGQUpgradeEffect('expertPack', 'addCodeAscensionTimeMult')
   const ascensionTimer = getShopUpgradeEffects('calculator3', 'ascensionTimerAdd') * ascMult / perkRewardDivisor
 
   // Calculator 5: Increases today's Export Quark multiplier.
-  const exportQuarkMult = getShopUpgradeEffects('calculator5', 'exportQuarkMultPerUse') / perkRewardDivisor
+  const miscellaneousQuarkMult = getShopUpgradeEffects('calculator5', 'miscellaneousQuarkMultPerUse')
+    / perkRewardDivisor
 
   // Calculator 6: Octeract Generation
   const octeractTime = getShopUpgradeEffects('calculator6', 'octeractTimerAdd') / perkRewardDivisor
@@ -951,10 +954,10 @@ export const addCodeBonuses = () => {
 
   return {
     quarks, // The quarks to actually reward (if not for stats)
-    minQuarks: 1 - varianceMult,
-    maxQuarks: 1,
+    minQuarks: 6 * (1 - varianceMult),
+    maxQuarks: 6,
     ascensionTimer,
-    exportQuarkMult,
+    miscellaneousQuarkMult,
     octeractTime,
     blueberryTime
   }

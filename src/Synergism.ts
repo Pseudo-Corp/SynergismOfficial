@@ -5,7 +5,6 @@ import DOMPurify from 'dompurify'
 import LZString from 'lz-string'
 
 import {
-  autoAscensionChallengeSweepUnlock,
   awardChallengeQuarks,
   calculateChallenge15Score,
   challenge15ScoreMultiplier,
@@ -46,10 +45,12 @@ import {
 } from './Achievements'
 import {
   autoAscendRules,
-  corruptionLoadoutCount,
+  baseCorruptionLoadoutSlots,
   defaultAutoAscendRuleText,
+  getCorruptionLoadoutSlotCount,
   isAutoAscendRunning,
   isCorruptionLoadoutUnlocked,
+  maxCorruptionLoadoutSlots,
   resetCubeRateTracking,
   runAutoAscendRules
 } from './AutoAscension'
@@ -144,13 +145,16 @@ import {
   autoCubeUpgradesToggle,
   autoPlatonicUpgradesToggle,
   AutoResetModes,
+  buildingBuyAmountTypes,
   initializeMonospaceFont,
   setAutoAscendResetActiveText,
   setAutoResetModeTexts,
   settingMonospaceFont,
   toggleAscStatPerSecond,
   toggleauto,
+  toggleBuildingBuyAmount,
   toggleChallenges,
+  toggleOfferingBuyAmount,
   toggleShops,
   updateAutoChallenge,
   updateRuneBlessingBuyAmount
@@ -257,15 +261,6 @@ import { changeSubTab, changeTab, getActiveSubTab, resetAllSubTabs, Tabs } from 
 import { populateBuildingButtonRows } from './tabs/buildings'
 import { settingAnnotation, settingSymbols, toggleIconSet, toggleTheme } from './Themes'
 import { clearTimeout, clearTimers, setInterval, setTimeout } from './Timers'
-
-const buyAmountTypes = [
-  'coin',
-  'crystal',
-  'mythos',
-  'particle',
-  'offering',
-  'tesseract'
-] as const
 
 const researchAutoChallengeIndices = [71, 72, 73, 74, 75]
 // 2020 Platonic... Why the FUCK did you settle on this?
@@ -916,8 +911,9 @@ export const player: Player = {
     highestCleared: 0,
     autoIncrease: false,
     cleanseToHighest: false,
+    cleanseKeepsNext: false,
     showRealTime: false,
-    loadouts: Array.from({ length: corruptionLoadoutCount }, () => 0)
+    loadouts: Array.from({ length: maxCorruptionLoadoutSlots }, () => 0)
   },
 
   constantUpgrades: [null, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -1328,54 +1324,10 @@ const loadSynergy = (saveString: string): boolean => {
       updatePlatonicUpgradeBG(j)
     }
 
-    for (let j = 0; j <= 5; j++) {
-      for (let k = 0; k < 6; k++) {
-        let d = ''
-        if (k === 0) {
-          d = 'one'
-        }
-        if (k === 1) {
-          d = 'ten'
-        }
-        if (k === 2) {
-          d = 'hundred'
-        }
-        if (k === 3) {
-          d = 'thousand'
-        }
-        if (k === 4) {
-          d = '10k'
-        }
-        if (k === 5) {
-          d = '100k'
-        }
-        const e = `${buyAmountTypes[j]}${d}`
-        DOMCacheGetOrSet(e).style.backgroundColor = ''
-      }
-      let c = ''
-      const curBuyAmount = player[`${buyAmountTypes[j]}buyamount` as const]
-      if (curBuyAmount === 1) {
-        c = 'one'
-      }
-      if (curBuyAmount === 10) {
-        c = 'ten'
-      }
-      if (curBuyAmount === 100) {
-        c = 'hundred'
-      }
-      if (curBuyAmount === 1000) {
-        c = 'thousand'
-      }
-      if (curBuyAmount === 10000) {
-        c = '10k'
-      }
-      if (curBuyAmount === 100000) {
-        c = '100k'
-      }
-
-      const b = `${buyAmountTypes[j]}${c}`
-      DOMCacheGetOrSet(b).style.backgroundColor = 'var(--green-background-color)'
+    for (const type of buildingBuyAmountTypes) {
+      toggleBuildingBuyAmount(player[`${type}buyamount` as const], type)
     }
+    toggleOfferingBuyAmount(player.offeringbuyamount)
 
     player.roombaResearchIndex = 0
 
@@ -2139,7 +2091,7 @@ export const format = (
     return `${mantissaLook}e${powerLook}` // Returns format (1.23e456,789)
   } else if (power >= 1e6) {
     // The only difference between Default and Pure Scientific is how it handles numbers larger than 1e1M / E1e6 || rus9384
-    if (player.notation === 'Pure Scientific') {
+    if (player.notation !== 'Default') {
       return `E${format(power, 3, false, truncate)}`
     }
 
@@ -3167,15 +3119,22 @@ export const resetCheck = async (
         clearCorruptionLevel(player.corruptions.used)
       }
     }
-    if (player.highestchallengecompletions[8] > 0) {
+    let shouldReveal = false
+    if (!player.unlocks.anthill && player.highestchallengecompletions[8] > 0) {
       player.unlocks.anthill = true
+      shouldReveal = true
     }
-    if (player.highestchallengecompletions[9] > 0) {
+    if (!player.unlocks.talismans && player.highestchallengecompletions[9] > 0) {
       player.unlocks.talismans = true
       player.unlocks.blessings = true
+      shouldReveal = true
     }
-    if (player.highestchallengecompletions[10] > 0) {
+    if (!player.unlocks.ascensions && player.highestchallengecompletions[10] > 0) {
       player.unlocks.ascensions = true
+      shouldReveal = true
+    }
+    if (shouldReveal) {
+      revealStuff()
     }
     if (
       !player.retrychallenges
@@ -3283,20 +3242,23 @@ export const resetCheck = async (
 
     if (!player.retrychallenges || manual || leaving) {
       // With Auto Ascend on, stay in the Ascension Challenge so Auto Ascension Rules decide whether to leave it.
-      if (
-        !(
-          !manual
-          && (autoAscensionChallengeSweepUnlock()
-            || !player.autoChallengeRunning) // If not autochallenge, don't reset
-          && isAutoAscendRunning()
-        )
-      ) {
+      if (manual || leaving || !isAutoAscendRunning()) {
         challengeExit('ascension')
       }
     }
 
-    if (resetAfter && (manual || (a !== 15 && !getShopUpgradeEffects('instantChallenge2', 'unlocked')))) {
+    if (
+      resetAfter
+      && (manual
+        || (leaving && isAutoAscendRunning())
+        || (a !== 15 && !getShopUpgradeEffects('instantChallenge2', 'unlocked')))
+    ) {
       reset('ascensionChallenge', false, undefined, a)
+    } else if (resetAfter && player.currentChallenge.ascension === 0) {
+      player.challengecompletions[10] = 0
+      player.highestchallengecompletions[10] = 0
+      player.corruptions.ascensionLevel = player.corruptions.used
+      corruptionStatsUpdate()
     }
   }
 
@@ -3461,27 +3423,32 @@ export const updateAll = (): void => {
   // Autobuy "Upgrades" Tab
   autoUpgrades()
 
+  const mindPalace = getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+
   // Autobuy "Building" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[i] && player.upgrades[80 + i]) {
+    if (mindPalace || (player.toggles[i] && player.upgrades[80 + i])) {
       buyBuilding('coin', 'max', zeroIndex)
     }
   }
-  if (player.toggles[6] && player.upgrades[86] === 1) {
+  if (mindPalace || (player.toggles[6] && player.upgrades[86] === 1)) {
     buyBuilding('accelerator', 'max')
   }
-  if (player.toggles[7] && player.upgrades[87] === 1) {
+  if (mindPalace || (player.toggles[7] && player.upgrades[87] === 1)) {
     buyBuilding('multiplier', 'max')
   }
-  if (player.toggles[8] && player.upgrades[88] === 1) {
+  if (mindPalace || (player.toggles[8] && player.upgrades[88] === 1)) {
     boostAccelerator('max')
   }
 
   // Autobuy "Prestige" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[9 + i] && getLevelMilestone(`tier${i as OneToFive}CrystalAutobuy` as const) === 1) {
+    if (
+      mindPalace
+      || (player.toggles[9 + i] && getLevelMilestone(`tier${i as OneToFive}CrystalAutobuy` as const) === 1)
+    ) {
       buyBuilding('diamond', 'max', zeroIndex)
     }
   }
@@ -3514,7 +3481,7 @@ export const updateAll = (): void => {
   // Autobuy "Transcension" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[15 + i] && player.upgrades[93 + i] === 1) {
+    if (mindPalace || (player.toggles[15 + i] && player.upgrades[93 + i] === 1)) {
       buyBuilding('mythos', 'max', zeroIndex)
     }
   }
@@ -3522,7 +3489,7 @@ export const updateAll = (): void => {
   // Autobuy "Reincarnation" Tab
   for (let i = 1; i <= 5; i++) {
     const zeroIndex = i - 1 as ZeroToFour
-    if (player.toggles[21 + i] && player.cubeUpgrades[7] === 1) {
+    if (mindPalace || (player.toggles[21 + i] && player.cubeUpgrades[7] === 1)) {
       buyBuilding('particle', 'max', zeroIndex)
     }
   }
@@ -3804,6 +3771,7 @@ const tick = () => {
       if (!G.timeWarp && !isOfflineDialogOpen()) {
         lastTickWallClock = wallNow
         lastUpdate = now
+        dailyResetCheck()
         calculateOffline(wallGap / 1000).catch(console.error)
         return
       }
@@ -4024,13 +3992,16 @@ export const synergismHotkeys = (event: KeyboardEvent, key: string): void => {
   if (event.shiftKey) {
     const slot = key === 'BACKQUOTE' ? 0 : Number(key)
     if (isCorruptionLoadoutUnlocked() && Number.isInteger(slot)) {
-      if (slot >= 1 && slot <= corruptionLoadoutCount) {
-        setNextCorruptionLevel(player.corruptions.loadouts[slot - 1])
-        if (player.toggles[41]) {
-          void Notification(
-            i18next.t('main.corruptionLoadoutApplied', { x: slot, y: player.corruptions.next }),
-            5000
-          )
+      if (slot >= 1 && slot <= baseCorruptionLoadoutSlots) {
+        const loadout = event.ctrlKey ? slot + baseCorruptionLoadoutSlots : slot
+        if (loadout <= getCorruptionLoadoutSlotCount()) {
+          setNextCorruptionLevel(player.corruptions.loadouts[loadout - 1])
+          if (player.toggles[41]) {
+            void Notification(
+              i18next.t('main.corruptionLoadoutApplied', { x: loadout, y: player.corruptions.next }),
+              5000
+            )
+          }
         }
       } else {
         setNextCorruptionLevel(0)
@@ -4273,6 +4244,7 @@ export const reloadShit = async (ignoreOfflineProgress = false, saveOverride?: s
   refundOvercapResearches()
   updateShopLevels()
   convertLegacyBuildings()
+  dailyResetCheck()
 
   if (!ignoreOfflineProgress) {
     try {
@@ -4312,7 +4284,6 @@ export const reloadShit = async (ignoreOfflineProgress = false, saveOverride?: s
   changeTab(Tabs.Buildings)
   changeSubTab(Tabs.Buildings, { page: 0 })
 
-  dailyResetCheck()
   scheduleDailyResetCheck()
 
   constantIntervals()

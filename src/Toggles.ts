@@ -13,6 +13,7 @@ import {
   NUM_ELIGIBLE_CHALLENGES,
   resetChallengeSweep
 } from './Challenges'
+import { corruptionStatsUpdate } from './Corruptions'
 import { storageGetItem, storageSetItem } from './events/storage-events'
 import { initializeMessages } from './Messages'
 import { initializeOcteractUpgradeMap } from './Octeracts'
@@ -31,11 +32,11 @@ import { subTabsInMainTab, Tabs } from './Tabs'
 import { updateBuildingAutomationButtons } from './tabs/buildings'
 import { updateTalismanInventory } from './Talismans'
 import { settingSymbols } from './Themes'
-import type { BuildingSubtab, BuyAmount, Player } from './types/Synergism'
+import type { BuildingBuyAmount, BuildingSubtab, BuyAmount, Player } from './types/Synergism'
 import { Alert, challengeExit, Confirm, createFitties, Prompt, updateChallengeDisplay } from './UpdateHTML'
 import { Globals as G } from './Variables'
 
-type ToggleBuy = 'coin' | 'crystal' | 'mythos' | 'particle' | 'offering' | 'tesseract'
+export const buildingBuyAmountTypes = ['coin', 'crystal', 'mythos', 'particle', 'tesseract'] as const
 
 const buyAmountNames = ['one', 'ten', 'hundred', 'thousand', '10k', '100k']
 const MONOSPACE_FONT_STORAGE_KEY = 'monospaceFont'
@@ -159,11 +160,12 @@ export const toggleChallenges = (
       return
     } else {
       if (player.currentChallenge.ascension === 15) {
-        void resetCheck('ascensionChallenge', false, true)
+        void resetCheck('ascensionChallenge', false, true, false)
       }
       reset('ascensionChallenge', false, 'enterChallenge', leftAscensionChallenge)
       applyChallengeInitialModifiers('ascensionChallenge', i)
       player.currentChallenge.ascension = i
+      corruptionStatsUpdate()
     }
   }
   updateChallengeDisplay()
@@ -177,29 +179,38 @@ export const toggleChallenges = (
   }
 }
 
-export const toggleBuyAmount = (quantity: BuyAmount, type: ToggleBuy) => {
-  player[`${type}buyamount` as const] = quantity
+export const toggleOfferingBuyAmount = (quantity: BuyAmount) => {
+  player.offeringbuyamount = quantity
   const a = buyAmountNames[quantity.toString().length - 1]
 
-  DOMCacheGetOrSet(`${type}${a}`).style.backgroundColor = 'var(--green-background-color)'
+  DOMCacheGetOrSet(`offering${a}`).style.backgroundColor = 'var(--green-background-color)'
   if (quantity !== 1) {
-    DOMCacheGetOrSet(`${type}one`).style.backgroundColor = ''
+    DOMCacheGetOrSet('offeringone').style.backgroundColor = ''
   }
   if (quantity !== 10) {
-    DOMCacheGetOrSet(`${type}ten`).style.backgroundColor = ''
+    DOMCacheGetOrSet('offeringten').style.backgroundColor = ''
   }
   if (quantity !== 100) {
-    DOMCacheGetOrSet(`${type}hundred`).style.backgroundColor = ''
+    DOMCacheGetOrSet('offeringhundred').style.backgroundColor = ''
   }
   if (quantity !== 1000) {
-    DOMCacheGetOrSet(`${type}thousand`).style.backgroundColor = ''
+    DOMCacheGetOrSet('offeringthousand').style.backgroundColor = ''
   }
   if (quantity !== 10000) {
-    DOMCacheGetOrSet(`${type}10k`).style.backgroundColor = ''
+    DOMCacheGetOrSet('offering10k').style.backgroundColor = ''
   }
   if (quantity !== 100000) {
-    DOMCacheGetOrSet(`${type}100k`).style.backgroundColor = ''
+    DOMCacheGetOrSet('offering100k').style.backgroundColor = ''
   }
+}
+
+export const toggleBuildingBuyAmount = (
+  quantity: BuildingBuyAmount,
+  type: typeof buildingBuyAmountTypes[number]
+) => {
+  player[`${type}buyamount` as const] = quantity
+  DOMCacheGetOrSet(`${type}one`).style.backgroundColor = quantity === 1 ? 'var(--green-background-color)' : ''
+  DOMCacheGetOrSet(`${type}max`).style.backgroundColor = quantity === 'max' ? 'var(--green-background-color)' : ''
 }
 
 export type upgradeAutos = 'coin' | 'prestige' | 'transcend' | 'generators' | 'reincarnate'

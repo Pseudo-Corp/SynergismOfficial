@@ -178,15 +178,21 @@ const computeOfferingsToLevel = (spirit: BlessingRuneType, level: number, runeEX
   return Decimal.max(1, computeEXPLeftToLevel(spirit, level).div(runeEXPPerOffering).ceil())
 }
 
-export const buySpiritLevels = (spirit: BlessingRuneType, budget: Decimal) => {
+export const buySpiritLevels = (spirit: BlessingRuneType, budget: Decimal, auto = false) => {
   if (!player.unlocks.spirits) {
     return
   }
 
-  const { levels, expRequired, offerings } = maxSpiritLevelPurchaseInformation(spirit, budget)
-  if (levels > 0 && offerings.lte(budget)) {
+  const { expRequired, offerings } = maxSpiritLevelPurchaseInformation(spirit, budget)
+  if (!auto && offerings.lte(budget)) {
     player.spiritEXP[spirit] = expRequired
     player.offerings = player.offerings.sub(offerings)
+  } else {
+    const exp = player.spiritEXP[spirit].add(budget.times(getRuneSpiritEXPPerOffering(spirit)))
+    if (exp.gt(player.spiritEXP[spirit])) {
+      player.spiritEXP[spirit] = exp
+      player.offerings = player.offerings.sub(budget)
+    }
   }
 
   updateLevelsFromEXP(spirit)

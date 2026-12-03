@@ -6,6 +6,8 @@
 - Add all user-facing text to `translations/en.json` for i18next. Colored text uses `<<color|{{text}}>>`.
 - Use `DOMCacheGetOrSet('elementId')` instead of `document.getElementById`.
 - Match existing TypeScript/import/naming patterns. Hoist constant objects and arrays to module scope when practical.
+- i18next: Do NOT use applyPostProcessor or enforce a 'lng'.
+- Do NOT use a MutationObserver.
 
 ## Platform-Specific Code
 

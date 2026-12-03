@@ -2321,6 +2321,10 @@ p#promocodeStatus {
     cursor: default;
 }
 
+.buildingPurchaseBtn > .fitText {
+    padding: 0 0.4em;
+}
+
 .buildingPurchaseBtn:hover {
     background-color: var(--buttonbuy-color);
 }
@@ -3458,6 +3462,11 @@ p#transcendhotkeys {
     margin: 4px auto 0;
     font-size: 12px;
     overflow: hidden;
+}
+
+#challenge15level {
+    max-width: none;
+    white-space: nowrap;
 }
 
 #challengeDetails {
@@ -5400,6 +5409,8 @@ p#reincarnatehotkeys {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    contain: inline-size;
     margin-bottom: 10px;
 }
 
@@ -6424,7 +6435,15 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
     white-space: normal;
 }
 
-.corruptionBreakdown tr:last-child td {
+.corruptionBreakdown tbody tr:nth-child(odd) {
+    background-color: var(--hex-1f1f1f-background-color);
+}
+
+.corruptionBreakdown tbody tr:last-child {
+    background-color: var(--hex-2f2f2f-background-color);
+}
+
+.corruptionBreakdown tbody tr:last-child td {
     border-top: 1px solid var(--gray-color);
     color: var(--gold-color);
 }
@@ -6541,6 +6560,10 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
     min-width: 0;
 }
 
+.corruptionLoadoutRow[hidden] {
+    display: none;
+}
+
 .corruptionLoadoutName {
     overflow: hidden;
     color: var(--white-color);
@@ -6650,6 +6673,10 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
     width: 14em;
 }
 
+#autoAscendRuleCooldown {
+    width: 7em;
+}
+
 #autoAscendProtocolEditor {
     display: flex;
     flex-direction: column;
@@ -6715,7 +6742,11 @@ html[data-mobile="true"] #statisticsSubTab > .statContainer {
 }
 
 .autoAscendRuleStatus[data-status="waiting"],
-.autoAscendRuleStatusLabel[data-status="waiting"] {
+.autoAscendRuleStatusLabel[data-status="waiting"],
+.autoAscendRuleStatus[data-status="cooldown"],
+.autoAscendRuleStatusLabel[data-status="cooldown"],
+.autoAscendRuleStatus[data-status="needsC10"],
+.autoAscendRuleStatusLabel[data-status="needsC10"] {
     color: var(--gray-text-color);
 }
 
@@ -9854,6 +9885,10 @@ html:not([data-mobile="true"]) #mainHeader:not(.headerEditMode) .ascensionStats:
     cursor: pointer;
 }
 
+.singularityUpgrade > img {
+    transition: filter var(--transition-extra);
+}
+
 #singularityInfo {
     display: grid;
     grid-template-columns: repeat(2, auto);
@@ -12726,6 +12761,30 @@ html[data-research190="false"] .research190 {
     display: none !important;
 }
 
+html[data-mind-palace="true"] #buildings .buttonRow .autobuyerToggleButton,
+html[data-mind-palace="true"] #buyamountcoin,
+html[data-mind-palace="true"] #buyamountcrystal,
+html[data-mind-palace="true"] #buyamountmythos,
+html[data-mind-palace="true"] #buyamountparticle,
+html[data-mind-palace="true"] #buyAmountTesseract,
+html[data-mind-palace="true"] #ascendautomation,
+html[data-mind-palace="true"] #buildinghotkeys,
+html[data-mind-palace="true"] #buildinghotkeys2,
+html[data-mind-palace="true"] #prestigehotkeys,
+html[data-mind-palace="true"] #transcendhotkeys,
+html[data-mind-palace="true"] #reincarnatehotkeys,
+html[data-mind-palace="true"] #ascendHotKeys {
+    display: none !important;
+}
+
+.mindPalaceDominion {
+    display: none;
+}
+
+html[data-mind-palace="true"] .mindPalaceDominion {
+    display: block;
+}
+
 html[data-offering-auto="true"] .offeringAuto {
     display: block;
 }
@@ -12829,10 +12888,6 @@ html[data-unread-messages="true"] .unreadMessages {
 
 html[data-unread-messages="false"] .unreadMessages {
     display: none;
-}
-
-html[data-auto-ascend-unlock="true"] .autoAscendUnlock {
-    display: flex;
 }
 
 html[data-auto-ascend-unlock="false"] .autoAscendUnlock,

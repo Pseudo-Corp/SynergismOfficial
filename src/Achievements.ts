@@ -398,9 +398,10 @@ export const progressiveAchievements: Record<ProgressiveAchievements, Progressiv
   singularityCount: {
     maxPointValue: 3600,
     pointsAwarded: (_cached: number) => {
-      return 9 * player.highestSingularityCount
-        + 3 * Math.max(0, player.highestSingularityCount - 100)
-        + 3 * Math.max(0, player.highestSingularityCount - 200)
+      const cappedSingularity = Math.min(300, player.highestSingularityCount)
+      return 9 * cappedSingularity
+        + 3 * Math.max(0, cappedSingularity - 100)
+        + 3 * Math.max(0, cappedSingularity - 200)
     },
     updateValue: () => {
       return player.highestSingularityCount

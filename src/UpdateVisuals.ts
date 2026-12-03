@@ -490,6 +490,8 @@ export const visualUpdateBuildings = () => {
     return
   }
 
+  const mindPalace = getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+
   // When you're in Building --> Coin, update these.
   if (G.buildingSubTab === 'coin') {
     const accelMultStats = calculateAccelMultStats()
@@ -504,10 +506,7 @@ export const visualUpdateBuildings = () => {
         2,
         false,
         false
-      ),
-      thisAscension: format(player.coinsThisAscension, 0, false, false),
-      thisSingularity: format(player.coinsThisSingularity, 0, false, false),
-      totalGenerated: format(player.coinsTotal, 0, false, false)
+      )
     })
     const coinConstruction = updateConstructionTexts('coin')
     DOMCacheGetOrSet('accelMultConstruction').innerHTML = i18next.t('buildings.accelMultConstruction', {
@@ -549,7 +548,7 @@ export const visualUpdateBuildings = () => {
       setFitText(
         getBuildingCostElement(`buycoin${i}`),
         i18next.t(
-          'buildings.costCoins',
+          mindPalace ? 'buildings.requiresCoins' : 'buildings.costCoins',
           {
             coins: format(getBuildingCost('coin', (i - 1) as ZeroToFour), 0, false, false)
           }
@@ -647,7 +646,7 @@ export const visualUpdateBuildings = () => {
     )
 
     DOMCacheGetOrSet('buildtext16').textContent = i18next.t(
-      'buildings.acceleratorBoost',
+      mindPalace ? 'buildings.acceleratorBoostMindPalace' : 'buildings.acceleratorBoost',
       {
         amount: format(
           (player.upgrades[46] > 0.5 ? 1.05 : 1) * (1 + player.challengecompletions[2] / 20),
@@ -662,7 +661,7 @@ export const visualUpdateBuildings = () => {
     setFitText(
       getBuildingCostElement('buyaccelerator'),
       i18next.t(
-        'buildings.costCoins',
+        mindPalace ? 'buildings.requiresCoins' : 'buildings.costCoins',
         {
           coins: format(getBuildingCost('accelerator'), 0, false, false)
         }
@@ -671,7 +670,7 @@ export const visualUpdateBuildings = () => {
     setFitText(
       getBuildingCostElement('buymultiplier'),
       i18next.t(
-        'buildings.costCoins',
+        mindPalace ? 'buildings.requiresCoins' : 'buildings.costCoins',
         {
           coins: format(getBuildingCost('multiplier'), 0, false, false)
         }
@@ -680,7 +679,7 @@ export const visualUpdateBuildings = () => {
     setFitText(
       getBuildingCostElement('buyacceleratorboost'),
       i18next.t(
-        'buildings.costDiamonds',
+        mindPalace ? 'buildings.requiresDiamonds' : 'buildings.costDiamonds',
         {
           diamonds: format(getBuildingCost('acceleratorBoost'), 0, false, false)
         }
@@ -750,7 +749,7 @@ export const visualUpdateBuildings = () => {
       setFitText(
         getBuildingCostElement(`buydiamond${i}`),
         i18next.t(
-          'buildings.costDiamonds',
+          mindPalace ? 'buildings.requiresDiamonds' : 'buildings.costDiamonds',
           {
             diamonds: format(getBuildingCost('diamond', (i - 1) as ZeroToFour), 2, false, false)
           }
@@ -825,7 +824,7 @@ export const visualUpdateBuildings = () => {
       setFitText(
         getBuildingCostElement(`buymythos${i}`),
         i18next.t(
-          'buildings.costMythos',
+          mindPalace ? 'buildings.requiresMythos' : 'buildings.costMythos',
           {
             mythos: format(getBuildingCost('mythos', (i - 1) as ZeroToFour), 2, false, false)
           }
@@ -895,7 +894,7 @@ export const visualUpdateBuildings = () => {
       setFitText(
         getBuildingCostElement(`buyparticles${i}`),
         i18next.t(
-          'buildings.costParticles',
+          mindPalace ? 'buildings.requiresParticles' : 'buildings.costParticles',
           {
             particles: format(getBuildingCost('particle', (i - 1) as ZeroToFour), 2, false, false)
           }
@@ -998,7 +997,7 @@ export const visualUpdateBuildings = () => {
       setFitText(
         getBuildingCostElement(`buyTesseracts${i}`),
         i18next.t(
-          'buildings.costTesseracts',
+          mindPalace ? 'buildings.requiresTesseracts' : 'buildings.costTesseracts',
           {
             tesseracts: format(getTesseractBuildingCost(i as OneToFive), 0, false, false)
           }

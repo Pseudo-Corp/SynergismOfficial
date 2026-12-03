@@ -730,6 +730,9 @@ function handleStateTransition (oldState: SweepStates, newState: SweepStates): v
       break
 
     case 'active':
+      if (newState.index <= 5 && player.currentChallenge.reincarnation !== 0) {
+        void resetCheck('reincarnationChallenge', undefined, true)
+      }
       toggleChallenges(newState.index, true)
       toggleAutoChallengeModeText('CHALLENGE')
       break
@@ -792,11 +795,6 @@ export function tickChallengeSweep (dt: number): void {
     timeSinceLastStateChange = 0
     handleStateTransition(oldState, newState)
   }
-}
-
-export const autoAscensionChallengeSweepUnlock = () => {
-  return player.highestSingularityCount >= 101 // I believe this is a perk...
-    && getShopUpgradeEffects('instantChallenge2', 'unlocked')
 }
 
 export const challenge15ScoreMultiplier = () => {

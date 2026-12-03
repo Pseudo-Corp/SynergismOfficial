@@ -3025,8 +3025,6 @@ export const getGQUpgradeEffect = <
   return upgrade.effect(totalLevels, key) as GoldenQuarkUpgradeRewards[T][K]
 }
 
-const currentSingularityText = () => i18next.t('singularity.perks.usesCurrentSing')
-
 /**
  * Singularity Perks are automatically obtained and upgraded, based on player.singularityCount
  * They can have one or several levels with a description for each level
@@ -3036,6 +3034,7 @@ interface SingularityPerk {
   readonly levels: number[]
   readonly description: (n: number, levels: number[]) => string
   readonly ID: string
+  readonly usesCurrentSingularity?: boolean
 }
 
 // List of Singularity Perks based on player.highestSingularityCount
@@ -3054,12 +3053,13 @@ export const singularityPerks: SingularityPerk[] = [
   {
     name: 'singularity.perks.unlimitedGrowth.name',
     levels: [1],
-    description: () => {
+    description: (n: number) => {
       return i18next.t('singularity.perks.unlimitedGrowth.default', {
-        amount: format(10 * player.singularityCount)
+        amount: format(10 * n)
       })
     },
-    ID: 'unlimitedGrowth'
+    ID: 'unlimitedGrowth',
+    usesCurrentSingularity: true
   },
   {
     name: 'singularity.perks.goldenCoins.name',
@@ -3142,17 +3142,17 @@ export const singularityPerks: SingularityPerk[] = [
     name: 'singularity.perks.bringToLife.name',
     levels: [1, 9, 25, 49, 81, 121, 169, 196, 225, 256, 289],
     description: (n: number, levels: number[]) => {
-      for (let i = levels.length - 1; i > 0; i--) {
+      for (let i = levels.length - 1; i >= 0; i--) {
         if (n >= levels[i]) {
-          const effectText = i18next.t('singularity.perks.bringToLife.default', {
+          return i18next.t('singularity.perks.bringToLife.default', {
             amount: format(2 - 0.01 - i * 0.009, 3, true)
           })
-          return `${effectText}<br><b>${currentSingularityText()}</b>`
         }
       }
       return i18next.t('singularity.perks.bringToLife.default', { amount: 2 })
     },
-    ID: 'bringToLife'
+    ID: 'bringToLife',
+    usesCurrentSingularity: true
   },
   {
     name: 'singularity.perks.tokenInheritance.name',
@@ -3171,13 +3171,9 @@ export const singularityPerks: SingularityPerk[] = [
   },
   {
     name: 'singularity.perks.sweepomatic.name',
-    levels: [2, 101],
-    description: (n: number, levels: number[]) => {
-      if (n >= levels[1]) {
-        return i18next.t('singularity.perks.sweepomatic.hasLevel1')
-      } else {
-        return i18next.t('singularity.perks.sweepomatic.default')
-      }
+    levels: [2],
+    description: () => {
+      return i18next.t('singularity.perks.sweepomatic.default')
     },
     ID: 'sweepomatic'
   },
@@ -3212,12 +3208,13 @@ export const singularityPerks: SingularityPerk[] = [
           const line3 = i18next.t('singularity.perks.invigoratedSpirits.line3', {
             x: format(0.1 + 0.09 * i, 2, true)
           })
-          return `${intro}<br>${line2}<br>${line3}<br><b>${currentSingularityText()}</b>`
+          return `${intro}<br>${line2}<br>${line3}`
         }
       }
       return i18next.t('singularity.perks.invigoratedSpirits.default', { amount: 0 })
     },
-    ID: 'invigoratedSpirits'
+    ID: 'invigoratedSpirits',
+    usesCurrentSingularity: true
   },
   {
     name: 'singularity.perks.eloBonus.name',
@@ -3225,15 +3222,15 @@ export const singularityPerks: SingularityPerk[] = [
     description: (n: number, levels: number[]) => {
       for (let i = levels.length - 1; i >= 0; i--) {
         if (n >= levels[i]) {
-          const effectText = i18next.t('singularity.perks.eloBonus.default', {
+          return i18next.t('singularity.perks.eloBonus.default', {
             amount: format(0.1 + 0.09 * i, 2, true)
           })
-          return `${effectText}<br><b>${currentSingularityText()}</b>`
         }
       }
       return i18next.t('singularity.perks.eloBonus.default', { amount: 0 })
     },
-    ID: 'eloBonus'
+    ID: 'eloBonus',
+    usesCurrentSingularity: true
   },
   {
     name: 'singularity.perks.notSoChallenging.name',
@@ -3294,7 +3291,8 @@ export const singularityPerks: SingularityPerk[] = [
 
       return i18next.t('singularity.perks.evenMoreQuarks.bug')
     },
-    ID: 'evenMoreQuarks'
+    ID: 'evenMoreQuarks',
+    usesCurrentSingularity: true
   },
   {
     name: 'singularity.perks.potionAutogenerator.name',
@@ -3377,9 +3375,13 @@ export const singularityPerks: SingularityPerk[] = [
   },
   {
     name: 'singularity.perks.firstClearTokens.name',
-    levels: [16],
-    description: () => {
-      return i18next.t('singularity.perks.firstClearTokens.default')
+    levels: [16, 69],
+    description: (n: number, levels: number[]) => {
+      if (n >= levels[1]) {
+        return i18next.t('singularity.perks.firstClearTokens.hasLevel1')
+      } else {
+        return i18next.t('singularity.perks.firstClearTokens.default')
+      }
     },
     ID: 'firstClearTokens'
   },
@@ -3498,7 +3500,8 @@ export const singularityPerks: SingularityPerk[] = [
         multiplier: format(multiplier, 2, true)
       })
     },
-    ID: 'immaculateAlchemy'
+    ID: 'immaculateAlchemy',
+    usesCurrentSingularity: true
   },
   {
     name: 'singularity.perks.overclocked.name',
@@ -3548,14 +3551,6 @@ export const singularityPerks: SingularityPerk[] = [
     ID: 'congealedblueberries'
   },
   {
-    name: 'singularity.perks.lastClearTokens.name',
-    levels: [69],
-    description: () => {
-      return i18next.t('singularity.perks.lastClearTokens.default')
-    },
-    ID: 'lastClearTokens'
-  },
-  {
     name: 'singularity.perks.recyclistsDesktop.name',
     levels: [75, 85, 105, 125, 155, 185, 215, 245, 260, 275],
     description: (n: number, levels: number[]) => {
@@ -3576,7 +3571,7 @@ export const singularityPerks: SingularityPerk[] = [
     levels: [100],
     description: () => {
       return i18next.t('singularity.perks.goldenRevolution.default', {
-        current: format(Math.min(100, 0.4 * player.singularityCount), 1)
+        current: format(Math.min(100, 0.4 * player.highestSingularityCount), 1)
       })
     },
     ID: 'goldenRevolution'
@@ -3630,7 +3625,7 @@ export const singularityPerks: SingularityPerk[] = [
 
       return i18next.t('singularity.perks.platSigma.default', {
         counter,
-        current: format(Math.min(60, counter * player.singularityCount), 1)
+        current: format(Math.min(60, counter * n), 1)
       })
     },
     ID: 'platSigma'
@@ -3670,13 +3665,14 @@ export const singularityPerks: SingularityPerk[] = [
   {
     name: 'singularity.perks.skrauQ.name',
     levels: [200],
-    description: () => {
-      const amt = (player.singularityCount >= 200)
-        ? format(Math.pow(1 + (player.singularityCount - 199) / 20, 2), 4)
+    description: (n: number) => {
+      const amt = (n >= 200)
+        ? format(Math.pow(1 + (n - 199) / 20, 2), 4)
         : format(1, 4)
       return i18next.t('singularity.perks.skrauQ.default', { amt })
     },
-    ID: 'skrauQ'
+    ID: 'skrauQ',
+    usesCurrentSingularity: true
   },
   {
     name: 'singularity.perks.demeterHarvest.name',
@@ -3801,7 +3797,6 @@ const SINGULARITY_PERK_TREE_PLACEMENTS: Record<string, SingularityPerkTreePlacem
   tokenInheritance: { parentID: 'welcometoSingularity', x: -3, y: -2, independentChildConnections: true },
   bonusTokens: { parentID: 'tokenInheritance', x: -4, y: -3 },
   firstClearTokens: { parentID: 'tokenInheritance', x: -4, y: -2 },
-  lastClearTokens: { parentID: 'firstClearTokens', x: -5, y: -2 },
   sweepomatic: { parentID: 'welcometoSingularity', x: -3, y: 0 },
   automationUpgrades: { parentID: 'sweepomatic', x: -4, y: 0, independentChildConnections: true },
   potionAutogenerator: { parentID: 'automationUpgrades', x: -4, y: 1 },
@@ -4119,9 +4114,11 @@ export const singularityPerkModalHTML = (perk: SingularityPerk, imageSrc: string
     }</div>
   </div>`
   }
+  const activeSingularity = perk.usesCurrentSingularity ? player.singularityCount : player.highestSingularityCount
+  const activeInfo = getLastUpgradeInfo(perk, activeSingularity)
   const levelInfo = i18next.t('singularity.perks.levelInfo', {
-    level: perkInfo.level,
-    singularity: perkInfo.singularity
+    level: activeInfo.level,
+    singularity: activeInfo.singularity
   })
   const recentStatus = getRecentSingularityPerkStatus(
     perkInfo,
@@ -4136,9 +4133,12 @@ export const singularityPerkModalHTML = (perk: SingularityPerk, imageSrc: string
     ? i18next.t('singularity.perks.nextSoon')
     : ''
   const statusText = [recentStatusText, nextSoonText].filter(Boolean).join(' ')
-  const nextLevelInfo = perkInfo.next === null
+  const nextLevelInfo = activeInfo.next === null
     ? i18next.t('singularity.perks.highestLevel')
-    : i18next.t('singularity.perks.nextLevelInfo', { singularity: perkInfo.next })
+    : i18next.t('singularity.perks.nextLevelInfo', { singularity: activeInfo.next })
+  const currentSingularityText = perk.usesCurrentSingularity
+    ? `<br><b>${i18next.t('singularity.perks.usesCurrentSing')}</b>`
+    : ''
 
   return `<div class="singularityPerkModal" data-modal-preserve="children">
     <div class="singularityPerkModalTitle" data-modal-preserve="children">
@@ -4149,10 +4149,10 @@ export const singularityPerkModalHTML = (perk: SingularityPerk, imageSrc: string
     <div class="singularityPerkModalNextLevel">${nextLevelInfo}</div>
     <div class="singularityPerkModalDescription" data-modal-preserve="children">${
     perk.description(
-      player.highestSingularityCount,
+      activeSingularity,
       perk.levels
     )
-  }</div>
+  }${currentSingularityText}</div>
   </div>`
 }
 

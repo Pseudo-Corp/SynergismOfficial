@@ -11,7 +11,7 @@ import {
 import { applyPendingAutoAscendProtocol, resetCubeRateTracking } from './AutoAscension'
 import { renderAutoAscendRules } from './AutoAscensionUI'
 import { lastBlueberryLoadout, setLastBlueberryLoadout } from './BlueberryUpgrades'
-import { autoBuyTesseractBuildings, CoinBuilding, grantBuildings } from './Buy'
+import { autoBuyTesseractBuildings, CoinBuilding, grantBuildings, maximizeMindPalaceTesseractBuildings } from './Buy'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import {
   CalcCorruptionStuff,
@@ -270,6 +270,11 @@ export const getResetDetails = (input: resetNames): ResetDetailsView => {
       resetDetails.infoColor = 'var(--gold-color)'
       break
     case 'singularity':
+      if (player.runeLevels[RuneType.Antiquities] === 0) {
+        resetDetails.infoText = i18next.t('reset.details.singularityNoAntiquity')
+        resetDetails.infoColor = 'var(--crimson-text-color)'
+        break
+      }
       resetDetails.infoText = i18next.t('reset.details.singularity', {
         gqAmount: format(calculateGoldenQuarks(), 2, true),
         timeSpent: format(player.singularityCounter, 0, false)
@@ -666,6 +671,7 @@ export const reset = (
       player.ascensionCount += ascensionCountToBeGained
       cubes.wowCubes.add(ascensionRewards.wowCubes)
       cubes.wowTesseracts.add(ascensionRewards.wowTesseracts)
+      maximizeMindPalaceTesseractBuildings()
       cubes.wowHypercubes.add(ascensionRewards.wowHypercubes)
       cubes.wowPlatonicCubes.add(ascensionRewards.wowPlatonicCubes)
       player.wowAbyssals = Math.min(1e300, player.wowAbyssals + ascensionRewards.wowHepteracts)
@@ -814,7 +820,11 @@ export const reset = (
         cubes.wowCubes.open(Math.floor(player.wowCubes * player.openCubes / 100), false)
       }
       if (player.autoOpenTesseracts && player.openTesseracts !== 0 && player.challengecompletions[11] > 0) {
-        if (!player.tesseractAutoBuyerToggle || player.resetToggleModes.ascension === AutoAscensionModes.percentage) {
+        if (
+          !player.tesseractAutoBuyerToggle
+          || player.resetToggleModes.ascension === AutoAscensionModes.percentage
+          || getShopUpgradeEffects('shopMindPalace', 'freeBuildings')
+        ) {
           cubes.wowTesseracts.open(Math.floor(player.wowTesseracts * player.openTesseracts / 100), false)
         }
       }
@@ -1086,6 +1096,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
 
   hold.history.singularity = player.history.singularity
   hold.totalQuarksEver = player.totalQuarksEver
+  hold.coinsTotal = player.coinsTotal
   hold.singularityCount = player.singularityCount
   hold.highestSingularityCount = player.highestSingularityCount
   hold.singularityElevatorTarget = player.singularityElevatorTarget
@@ -1128,6 +1139,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.ambrosiaUpgrades = { ...player.ambrosiaUpgrades }
 
   hold.spentBlueberries = player.spentBlueberries
+  hold.autoChallengeRunning = player.autoChallengeRunning
   hold.autoChallengeToggles = player.autoChallengeToggles
   hold.autoChallengeTimer = player.autoChallengeTimer
   hold.saveString = player.saveString
@@ -1135,6 +1147,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.corruptions.autoIncrease = player.corruptions.autoIncrease
   hold.corruptions.highestCleared = player.corruptions.highestCleared
   hold.corruptions.cleanseToHighest = player.corruptions.cleanseToHighest
+  hold.corruptions.cleanseKeepsNext = player.corruptions.cleanseKeepsNext
   hold.corruptions.showRealTime = player.corruptions.showRealTime
   hold.corruptions.loadouts = [...player.corruptions.loadouts]
   hold.toggles = player.toggles
@@ -1148,6 +1161,7 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.tesseractbuyamount = player.tesseractbuyamount
   hold.shoptoggles = player.shoptoggles
   hold.autoSacrificeToggle = player.autoSacrificeToggle
+  hold.autoSacrificeRune = player.autoSacrificeRune
   hold.autoBuyFragment = player.autoBuyFragment
   hold.autoFortifyToggle = player.autoFortifyToggle
   hold.autoResearchToggle = player.autoResearchToggle

@@ -1,7 +1,7 @@
 import i18next from 'i18next'
 import { DOMCacheGetOrSet, DOMCacheHas } from './Cache/DOM'
 import { isAscensionTabUnlocked, isCorruptionUnlocked } from './Corruptions'
-import { storageGetItem, storageSetItem } from './events/storage-events'
+import { storageGetItem, storageRemoveItem, storageSetItem } from './events/storage-events'
 import { hasUnreadMessages } from './Messages'
 import { initializeCart } from './purchases/CartTab'
 import { getGQUpgradeEffect } from './singularity'
@@ -407,6 +407,7 @@ const tabInfo: Record<Tabs, TabInfo> = {
 }
 
 const TAB_ORDER_KEY = 'synergism-tab-order'
+const TAB_HIDDEN_KEY = 'synergism-hidden-tabs'
 const TAB_EDIT_HOLD_MS = 650
 const TAB_HOLD_CANCEL_DISTANCE_PX = 8
 
@@ -452,6 +453,7 @@ class TabRow extends HTMLDivElement {
     }
 
     this.#restoreOrder()
+    this.#restoreHidden()
     this.#currentTab = this.#list[0]
     this.#createDrag()
   }
@@ -495,6 +497,7 @@ class TabRow extends HTMLDivElement {
     }
 
     this.#list.forEach((el) => el.resetHidden())
+    storageRemoveItem(TAB_HIDDEN_KEY)
   }
 
   isEditing () {
@@ -541,6 +544,21 @@ class TabRow extends HTMLDivElement {
     } catch {
       // Corrupted data — ignore
     }
+  }
+
+  #restoreHidden () {
+    const saved = storageGetItem(TAB_HIDDEN_KEY)
+    if (!saved) return
+
+    try {
+      const hidden = new Set<string>(JSON.parse(saved))
+      for (const tab of this.#list) {
+        if (tab.canBeRemoved() && hidden.has(tab.id)) {
+          tab.toggleHidden()
+          tab.remove()
+        }
+      }
+    } catch {}
   }
 
   #createDrag = memoize(() => {
@@ -701,6 +719,8 @@ class TabRow extends HTMLDivElement {
         tab.remove()
       }
     })
+
+    storageSetItem(TAB_HIDDEN_KEY, JSON.stringify(this.#list.filter((tab) => tab.isHidden()).map((tab) => tab.id)))
 
     if (this.#currentTab.isHidden()) {
       const nextTab = this.#getNextUnlockedTab(this.#currentTab)

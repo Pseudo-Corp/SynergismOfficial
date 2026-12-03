@@ -1,7 +1,7 @@
 import Decimal, { type DecimalSource } from 'break_infinity.js'
 import * as z from 'zod'
 import type { ZodType } from 'zod'
-import { corruptionLoadoutCount } from '../AutoAscension'
+import { maxCorruptionLoadoutSlots } from '../AutoAscension'
 import { ambrosiaUpgradeNames } from '../BlueberryUpgrades'
 import { convertLegacyTesseractBuildingsPaid } from '../Buy'
 import { transcensionChallengeCap } from '../Challenges'
@@ -80,6 +80,16 @@ const arrayExtendGeneral = <T>(array: T[], blankArray: T[]): T[] => {
 const buyAmount = z.number().refine((arg) =>
   arg === 1 || arg === 10 || arg === 100 || arg === 1000 || arg === 10_000 || arg === 100_000
 ).default(1).catch(1)
+
+const buildingBuyAmount = z.union([
+  z.literal('max'),
+  z.literal(1),
+  z.literal(10),
+  z.literal(100),
+  z.literal(1000),
+  z.literal(10_000),
+  z.literal(100_000)
+]).transform((arg) => arg === 1 ? 1 as const : 'max' as const).default(1).catch(1)
 
 const leaderboardEntrySchema = z.object({
   elo: z.number(),
@@ -315,9 +325,10 @@ const playerCorruptionSchema = z.object({
   highestCleared: z.number().int().min(0).optional().catch(undefined),
   autoIncrease: z.boolean().catch(() => blankSave.corruptions.autoIncrease),
   cleanseToHighest: z.boolean().catch(() => blankSave.corruptions.cleanseToHighest),
+  cleanseKeepsNext: z.boolean().catch(() => blankSave.corruptions.cleanseKeepsNext),
   showRealTime: z.boolean().catch(() => blankSave.corruptions.showRealTime),
   loadouts: corruptionLevelSchema.catch(0).array().catch(() => []).transform((levels) =>
-    Array.from({ length: corruptionLoadoutCount }, (_, i) => levels[i] ?? 0)
+    Array.from({ length: maxCorruptionLoadoutSlots }, (_, i) => levels[i] ?? 0)
   )
 }).transform(({ highestCleared, ascensionLevel, ...corruptions }) => ({
   ...corruptions,
@@ -713,12 +724,12 @@ export const playerSchema = z.object({
   }).default(() => blankSave.tesseractAutoBuyerToggle),
   tesseractAutoBuyerAmount: z.number().default(() => blankSave.tesseractAutoBuyerAmount),
 
-  coinbuyamount: buyAmount,
-  crystalbuyamount: buyAmount,
-  mythosbuyamount: buyAmount,
-  particlebuyamount: buyAmount,
+  coinbuyamount: buildingBuyAmount,
+  crystalbuyamount: buildingBuyAmount,
+  mythosbuyamount: buildingBuyAmount,
+  particlebuyamount: buildingBuyAmount,
   offeringbuyamount: buyAmount,
-  tesseractbuyamount: buyAmount,
+  tesseractbuyamount: buildingBuyAmount,
 
   shoptoggles: z.record(z.string(), z.boolean()),
   tabnumber: z.any().optional(),
