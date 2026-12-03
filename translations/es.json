@@ -322,7 +322,8 @@
       "imported": "Imported loadout",
       "quickSave": "SAVE TO LOADOUT {{n}}",
       "quickSaveEmpty": "SAVE TO LOADOUT: -",
-      "quickSaveNone": "Load or save a loadout slot first, then this button will overwrite that same slot!"
+      "quickSaveNone": "Load or save a loadout slot first, then this button will overwrite that same slot!",
+      "invalidCleared": "Loadout {{n}} is invalid and has been cleared."
     },
     "edit": {
       "enter": "EDIT LEVELS",
@@ -2287,7 +2288,8 @@
       },
       "ascensionChallenge": "Click this if you're in an Ascension Challenge and want to leave. You get it already!",
       "ascension": "Ascend, C-10 is required! +{{cubeAmount}} Wow! Cubes for doing it! Time: {{timeSpent}} Seconds. (Real-time {{realTimeSpent}} Seconds)",
-      "singularity": "Are you willing to give up your laurels for a greater Challenge? The Ant God bribes you with {{gqAmount}} Golden Quarks. Time: {{timeSpent}} Seconds."
+      "singularity": "Are you willing to give up your laurels for a greater Challenge? The Ant God bribes you with {{gqAmount}} Golden Quarks. Time: {{timeSpent}} Seconds.",
+      "singularityNoAntiquity": "Level up the Antiquities of Ant God Rune in the Runes tab to enter the Singularity!"
     },
     "challengeProgress": {
       "line": "{{check}} $t({{name}}) ({{comps}}/{{maxComps}}): <<gold|{{amount}}>> / <<gold|{{required}}>> {{resource}}",
@@ -3172,7 +3174,7 @@
       "17": "[2x7] Yep. +8 exponent per level to crystals.",
       "18": "[2x8] Quantum tunnelling ftw. +20% Global Speed.",
       "19": "[2x9] Unlocks new Coin upgrades ranging from start of Ascend to after Challenge 10 and beyond.",
-      "20": "[2x10] The Rune automator in shop now spends all Offerings automatically, splitting them into unlocked runes evenly. It also buys levels 20 times faster. Have fun!",
+      "20": "[2x10] The Rune automator in shop now levels every unlocked Rune, splitting Offerings evenly with all other automated purchases. It also buys levels 20 times faster. Have fun!",
       "21": "[3x1] Perhaps Score will benefit you more? Gain +5% more Ascension Score per level.",
       "22": "[3x2] The effect of Artemis Tributes is raised to the power of (1 + level / 100).",
       "23": "[3x3] For each 20 Cubes opened at once, you get 1 additional Tribute at random.",
@@ -3357,8 +3359,8 @@
       "96": "[4x21] Ants slow? Multiply Ant Speed by (1 + 0.0002 * level) per Worker Ant purchased.",
       "97": "[4x22] Add +2 free levels to Ant Upgrades per level! Free levels require a corresponding purchased level to work!",
       "98": "[4x23] Add +2 more free levels to Ant Upgrades per level!",
-      "99": "[4x24] Are the Quark Upgrades too hot to resist? +0.2x Quark multiplier for Exports and Code 'add' for each level!",
-      "100": "[4x25] Alright, Platonic is off his rocker. +0.2x MORE Quark multiplier for Exports and Code 'add' for each level!",
+      "99": "[4x24] Are the Quark Upgrades too hot to resist? +4% Miscellaneous Quarks per level!",
+      "100": "[4x25] Alright, Platonic is off his rocker. +4% MORE Miscellaneous Quarks per level!",
       "101": "[5x1] Let's add +.001 to Inceptus Ant efficiency per level?",
       "102": "[5x2] Gain +1 free level to ALL Ants per level! A rainbow attack!",
       "103": "[5x3] Pray to Ant God for +5% Ant Sacrifice rewards per level!",
@@ -3383,7 +3385,7 @@
       "122": "[5x22] +2% Ant Sacrifice rewards per level.",
       "123": "[5x23] +40 Ant ELO per level.",
       "124": "[5x24] Unlock enhanced toggles for The Great Automator! Be able to control when you Sacrifice based on your Reborn ELO.",
-      "125": "[5x25] Good luck, buddy. [+0.2x Quark multiplier for Exports and Code 'add' per level]",
+      "125": "[5x25] Good luck, buddy. [+4% Miscellaneous Quarks per level]",
       "126": "[6x1] 6 rows? That can't be... (+1% Accelerators / level)",
       "127": "[6x2] Another +1% Accelerator Boosts / level!",
       "128": "[6x3] The trifecta! +1% Multipliers / level.",
@@ -3438,7 +3440,7 @@
       "177": "[8x2] +Log10(Crumbs)% to Ant Speed per level. Pretty cool buff ain't it?",
       "178": "[8x3] ¡+666 ELO base por nivel! Espeluznante número del diablo.",
       "179": "[8x4] +0.04% more Offerings per level per Midas Talisman level!",
-      "180": "[8x5] +0.2x Quark multiplier for Exports and Code 'add' per level, yet again.",
+      "180": "[8x5] +4% Miscellaneous Quarks per level, yet again.",
       "181": "[8x6] +0.6% Global Speed per level because why not? You're already the speed of light.",
       "182": "[8x7] +0.7% Cubes in Ascension bank per level, from dividends in Wow! Stock.",
       "183": "[8x8] ¡Al abrir un Hipercubo, también abres 100 Teseractos! (Funciona con 7x3, lo dejo caer.)",
@@ -3453,7 +3455,7 @@
       "192": "[8x17] Each purchased level of Mortuus Est (the Ant Upgrade) also increases Wow! Cube reward by +0.20%",
       "193": "[8x18] +1% Ant Sacrifice reward per level.",
       "194": "[8x19] Increases both Spirit Power AND Blessing Power by +2% per level.",
-      "195": "[8x20] +0.2x Quark multiplier for Exports and Code 'add' per level!",
+      "195": "[8x20] +4% Miscellaneous Quarks per level!",
       "196": "[8x21] +0.3% Global Speed per level. Faster than the speed of light?",
       "197": "[8x22] +0.6% Cubes in Ascension Bank per level. No one knows how. Bank error perhaps.",
       "198": "[8x23] +0.06% Tributes from Cubes per level! Wow! Cubes really has a lot of manufacturing errors in your favor.",
@@ -3508,11 +3510,11 @@
       "lockedCubeAllusion": "Also buffs a type of Cube you haven't yet unlocked...",
       "chronometer": "¿Sabes qué? Las Ascensiones son un poco lentas. ¿Por qué no darte un +1,2% velocidad al contador por nivel?",
       "infiniteAscent": "Okay, for an exorbitant amount, you can obtain the 6th rune, which gives +0.2% Quarks and +1% all Cube types per level!",
-      "calculator": "El PL-AT puede sumar en un parpadeo. No mucho más tampoco. ¡+14% Quarks al usar el código 'add' por nivel, el primer nivel te da la respuesta y el último te lo hace automáticamente!",
-      "calculator2": "El PL-AT X tiene mejorada capacidad de memoria, permitiéndote guardar 2 usos adicionales de 'add' por nivel. ¡El último nivel hace que te den 25% más Quarks por 'add'!",
-      "calculator3": "El PL-AT Ω esta infundido con algo de inobtanium,el cual es épico!\nAdemas,reduce la variante de quarks del código 'add' en 10% por nivel,lo que hace mas probable de que consigas el multiplicador máximo. También tiene la habilidad de darte +60 segundos a tu tiempo de Ascencion usando ese código.",
+      "calculator": "The PL-AT can do addition in the blink of an eye. Not much else though. +20% Quarks from using code 'add' per level, the first level provides the answer and the final level does it automatically!",
+      "calculator2": "The PL-AT X has improved memory capacity, allowing you to store 30 additional minutes (1,800 seconds) to code 'add' per level. Every 3 levels makes 'add' give +25% more Quarks!",
+      "calculator3": "The PL-AT Ω is infused with some Unobtainium, which is epic! But furthermore, it reduces the variance of Quarks by code 'add' by 10% per level, which makes you more likely to get the maximum multiplier, and gives +10% Quarks from code 'add' per level. It also has the ability to give +60 seconds to Ascension Timer per level using that code.",
       "calculator4": "The PL-AT δ runs at 4,096Hz, which is a huge improvement over previous models. Reduce the interval between 'Add' code uses by 4% per level! Final level adds 32 additional capacity!",
-      "calculator5": "The PL-AT Γ model somehow performs more 'powerful' computations, whatever that means. Each use of Code 'add' increases today's Export Quark multiplier by +0.01% per level. You also store 1 extra minute per level (60 seconds) and 80 additional minutes when maxed (4,800 seconds)!",
+      "calculator5": "The PL-AT Γ model somehow performs more 'powerful' computations, whatever that means. Each use of Code 'add' increases today's Miscellaneous Quark multiplier by +0.01% per level, up to +100%. You also store 1 extra minute per level (60 seconds) and 80 additional minutes when maxed (4,800 seconds)!",
       "calculator6": "El modelo PL-AT _ fue creado por Derpsmith, antes de desaparecer del negocio para siempre. Gana 1 segundo de Octeracto por uso por nivel. ¡El último te da 24 más de capacidad!",
       "calculator7": "The PL-AT ΩΩ model was made by Derpsmith Ω, before he was banished from the industry forever. Gain 1 real-life second of Ambrosia Bar Points per usage per level. Final level grants 48 additional capacity!",
       "constantEX": "El mercader tiene un último as bajo la manga: puede aumentar marginalmente la segunda mejora de constante, ¿pero te costará un ojo de la cara! En vez de un límite de 10% (11% con logros) lo aumenta un 1% por nivel.",
@@ -3522,7 +3524,7 @@
       "seasonPassY": "Esto es aún más loco que el último, pero lo comprarás igualmente. +0,75% a TODOS los Cubos por nivel.",
       "seasonPassZ": "Este es debatiblemente muy bueno. ¡Gana +1% de TODOS los Cubos por nivel, por singularidad!",
       "challengeTome2": "Encuentras las últimas páginas del tomo perdido. Funcionalmente es lo mismo que las otras páginas, ¡pero puedes tener hasta cinco más!",
-      "instantChallenge2": "Completing an Ascension Challenge other than Challenge 15 doesn't cause a reset.",
+      "instantChallenge2": "Completing an Ascension Challenge other than Challenge 15 doesn't cause a reset, unless Auto Ascend is on and it reaches max completions.",
       "instantChallenge2Reincarnation": "Gain every T and R Challenge completion you can afford each tick.",
       "instantChallenge2Research": "Researches 3x21 to 3x25 gain every completion you can afford each tick.",
       "cubeToQuarkAll": "El primero del menú, ¿por qué no ganar +0,2% Quarks al abrir Cubos por nivel?",
@@ -3541,9 +3543,9 @@
       "improveQuarkHept2": "Want even stronger Quark Hepts? Gain +0.01 power per level to the Quark Hept Exponent!",
       "improveQuarkHept3": "You are probably asking why I would sell this to you instead of using it for myself. Well... here's +0.01 power per level!",
       "improveQuarkHept4": "+0.01 power per level... You know that 10^0.01 is about 1.023, right?",
-      "shopImprovedDaily": "Hey you. Yeah, you! Quarks make seal merchant happy. Get +15% more of them from code 'daily' per level.",
-      "shopImprovedDaily2": "Gain 1 additional free Golden Quark Upgrade and 15% more Quarks from code 'daily' per level!",
-      "shopImprovedDaily3": "Gain 1 additional free Golden Quark Upgrade and 15% more Quarks from code 'daily' per level!",
+      "shopImprovedDaily": "Hey you. Yeah, you! Quarks make seal merchant happy. Get +5% more of them from code 'daily' per level.",
+      "shopImprovedDaily2": "Gain 1 additional free Golden Quark Upgrade and 5% more Quarks from code 'daily' per level!",
+      "shopImprovedDaily3": "Gain 1 additional free Golden Quark Upgrade and 10% more Quarks from code 'daily' per level!",
       "shopImprovedDaily4": "Gain 1 additional free Golden Quark Upgrade and 15% more Quarks from code 'daily' per level!",
       "shopImprovedDaily5": "[Supplied by - Infinity CO.] Gain num:((0.02))% more free Golden Quark Upgrades and num:((0.05))% more Quarks from code 'daily' per level!",
       "offeringEX3": "[Supplied by - Infinity CO.] Gain 1.2% more Offerings per level, multiplicative! (Multiplier is 1.012^level). Every 25 levels, gain +1 Base Offering!",
@@ -3618,8 +3620,8 @@
         "hint": "Enter Stocks or a Quark budget.",
         "stocks": "Stocks to buy",
         "quarks": "Quarks to spend",
-        "summary": "Buy {{levels}} Stocks for {{cost}} Quarks.",
-        "affordable": "You can afford {{levels}} Stocks for {{cost}} Quarks.",
+        "summary": "Buy {{levels}} Stocks worth {{value}} Golden Quarks for {{cost}} Quarks.",
+        "affordable": "You can afford {{levels}} Stocks worth {{value}} Golden Quarks for {{cost}} Quarks.",
         "unavailable": "You can't purchase any Stocks with selected Stocks or budget."
       }
     },
@@ -3666,9 +3668,9 @@
       "infiniteAscent": "El primer nivel da <<cyan|+10%>> Quarks, ¡gratis!",
       "calculator": "Code 'add' provides <<cyan|{{amount1}}>> more Quarks. AutoAnswer: <<orchid|{{bool1}}>>, AutoFill: <<orchid|{{bool2}}>>",
       "calculator2": "Code 'add' has <<orchid|{{amount1}}>> more capacity. 'add' generates <<cyan|{{amount2}}>> more Quarks.",
-      "calculator3": "Code 'add' rewards are <<orchid|{{amount1}}>> less random. 'add' generates <<orchid|{{amount2}}>> seconds to Ascension Timer.",
+      "calculator3": "Code 'add' rewards are <<orchid|{{amount1}}>> less random and provide <<cyan|{{amount3}}>> more Quarks. 'add' generates <<orchid|{{amount2}}>> seconds to Ascension Timer.",
       "calculator4": "Code 'add' has a <<orchid|{{amount1}}>> shorter interval between uses. Capacity is increased by <<orchid|+{{amount2}}>>.",
-      "calculator5": "Code 'add' increases today's Export Quark multiplier by <<orchid|+{{amount1}}%>>. Capacity is increased by <<orchid|+{{amount2}}>> seconds.",
+      "calculator5": "Code 'add' increases today's Miscellaneous Quark multiplier by <<orchid|+{{amount1}}%>>, up to +100%. Capacity is increased by <<orchid|+{{amount2}}>> seconds.",
       "calculator6": "El código 'suma' genera <<orchid|{{amount1}}>> segundos de Octeractos. La capacidad aumenta <<orchid|+{{amount2}}>>.",
       "calculator7": "Code 'add' generates <<orchid|{{amount1}}>> seconds of Ambrosia Bar Points. Capacity is increased by <<orchid|+{{amount2}}>>.",
       "constantEX": "<<orange|+{{amount}}%>> max on Constant Upgrade 2",
@@ -3930,7 +3932,7 @@
         "subatomicShavings": "Subatomic Shavings: <<cyan|x{{x}}>>",
         "purpleQuarkGain": "Lab-Grown Quarks: <<cyan|x{{x}}>>",
         "highestSingularity": "Highest Singularity: <<cyan|x{{x}}>>",
-        "exportResearches": "Researches 4x24, 4x25, 5x25, 8x5 and 8x20: <<cyan|x{{x}}>>",
+        "quarkResearches": "Researches 4x24, 4x25, 5x25, 8x5 and 8x20: <<cyan|x{{x}}>>",
         "octeractExportQuarks": "Improved Download Speeds: <<cyan|x{{x}}>>",
         "calculator5": "PL-AT Γ calculator: <<cyan|x{{x}}>>",
         "shopImprovedDaily": "Improved Daily Code 1: <<cyan|x{{x}}>>",
@@ -3940,6 +3942,7 @@
         "shopImprovedDaily5": "Improved Daily Code 5: <<cyan|x{{x}}>>",
         "calculator": "PL-AT calculator: <<cyan|x{{x}}>>",
         "calculator2": "PL-AT X calculator: <<cyan|x{{x}}>>",
+        "calculator3": "PL-AT Ω calculator: <<cyan|x{{x}}>>",
         "timeCodeHighestSingularity": "Highest Singularity: <<cyan|x{{x}}>>",
         "cookieUpgrade61": "Wow! A tin of Whoopie Pies: <<cyan|x{{x}}>>",
         "reincarnationChallenges": "Reincarnation Challenge Completions: <<cyan|x{{x}}>>",
@@ -3995,7 +3998,7 @@
       "header": "The highest Singularity you've reached is the <span style=\"color: var(--gold-color)\">{{ord}} Singularity.</span><br/>",
       "treeLabel": "Singularity Perk progression tree",
       "treePerkLabel": "$t({{name}}), unlocked at Singularity {{singularity}}",
-      "usesCurrentSing": "This perk uses your current Singularity count. The level of this perk may <<crimson|decrease>> if you are in a lower Singularity.",
+      "usesCurrentSing": "This Perk uses your <<crimson|current>> Singularity, not your all-time highest Singularity.",
       "welcometoSingularity": {
         "name": "Welcome to Singularity!",
         "default": "Welcome to the Singularity! As a perk for reaching this milestone: you can now autocraft Hepteracts (when you unlock them again) and you can BuyMax Platonic Upgrades if they are affordable!"
@@ -4024,10 +4027,7 @@
       },
       "firstClearTokens": {
         "name": "First to the Slaughter",
-        "default": "Every Corruption level's First completion bonus is increased by 1 Token!"
-      },
-      "lastClearTokens": {
-        "name": "The Blessing of Finality, Campaigns",
+        "hasLevel1": "Every Corruption level's First completion bonus is increased by 2 Tokens!",
         "default": "Every Corruption level's First completion bonus is increased by 1 Token!"
       },
       "bonusTokens": {
@@ -4066,7 +4066,6 @@
       },
       "sweepomatic": {
         "name": "Automatic Sweep-o-matic Mk.2",
-        "hasLevel1": "The Auto Challenge Sweeper will now start Ascension Challenges at c10 and can now sweep through Ascension Challenges if you have Instant Challenges 2, saving you clicks!",
         "default": "The Auto Challenge Sweeper will now start Ascension Challenges at c10, saving you clicks!"
       },
       "superStart": {
@@ -4201,11 +4200,11 @@
         "name": "Immaculate Alchemy",
         "hasLevel2": "Tras la Singularidad 200, ¡El Rebobinado Hacia Delante ya no funciona! En su lugar, multiplica tus ganancia de QD y divide el costo de comprarlos por 8.",
         "hasLevel1": "Tras la Singularidad 200, ¡El Rebobinado Hacia Delante ya no funciona! En su lugar, multiplica tus ganancia de QD y divide el costo de comprarlos por 5.",
-        "default": "Multiply Golden Quark gain by {{ multiplier }}! <br><b>This perk takes into account your current, not highest Singularity!</b><br>Thresholds: s50, s90, s130, s170, s200, s217, s235, s253, s271, s289</br>"
+        "default": "Multiply Golden Quark gain by {{ multiplier }}!<br>Thresholds: s50, s90, s130, s170, s200, s217, s235, s253, s271, s289"
       },
       "skrauQ": {
         "name": "skrauQ",
-        "default": "Multiply all Quark Gain by (1 + (Singularity - 199)/20)^2. Currently: <<cyan | x{{amt}}>>... Yes, it's <<gray | that good>>.<br><b><<gold | ⚠>> This Perk takes into account your current Singularity count, and not your highest!</b>"
+        "default": "Multiply all Quark Gain by (1 + (Singularity - 199)/20)^2. Currently: <<cyan | x{{amt}}>>... Yes, it's <<gray | that good>>."
       },
       "primalPower": {
         "name": "Primal Power!",
@@ -5523,6 +5522,8 @@
       "description": "Libera a este mundo del pecado.",
       "current": "Resetea todas las Corrupciones a nivel 0 en tu Ascensión actual. No resetea tu ascensión actual.",
       "currentHighest": "Set the next Ascension to level {{level}}, your highest cleared level. This Ascension also drops to that level if it is higher. Does not reset your current Ascension.",
+      "currentKeepNext": "Set this Ascension to Corruption level 0. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
+      "currentHighestKeepNext": "Drop this Ascension to level {{level}}, your highest cleared level, if it is higher. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
       "planned": "Presiona ese gran botón 'Resetea Corrupciones' para confirmar tu decisión.",
       "multiplier": "Nota: si necesitas esto, quizá has mordido más de lo que podías masticar."
     },
@@ -5568,8 +5569,8 @@
       "heading": "This Ascension",
       "c10": "Challenge 10 Completions",
       "tokensGained": "Tokens Gained",
-      "sinceSuccessful": "Since Last Successful Ascension",
-      "sinceAttempted": "Since Last Attempted Ascension",
+      "sinceSuccessful": "Since Last Ascension with a Challenge 10 Completion",
+      "sinceAttempted": "Since Last Ascension",
       "realTime": "Show Real Time",
       "tokensValue": "{{earned}}",
       "tokensValueBonus": "{{earned}} ({{base}} +{{percent}}%)"
@@ -5651,7 +5652,7 @@
             "outsideChallenges": "Outside Challenges",
             "climbWhenFast": "Climb When Fast",
             "declimbWhenStuck": "Declimb When Stuck",
-            "ascendOnStall": "Ascend on Cube Stall",
+            "ascendOnStall": "Ascend on Stall",
             "bestLevel": "Best Recent Level"
           },
           "removeGroup": "Remove group",
@@ -5683,10 +5684,8 @@
             "cc": "Challenge Completions (Score for Challenge 15)",
             "mc": "Maxed Challenge",
             "stall": "Seconds since a Cube type per second last went up",
-            "t": "Since Last Successful Ascension, In-game (seconds)",
-            "srt": "Since Last Successful Ascension, Real (seconds)",
-            "at": "Since Last Attempted Ascension, In-game (seconds)",
-            "rt": "Since Last Attempted Ascension, Real (seconds)",
+            "at": "Since Last Ascension, In-game (seconds)",
+            "rt": "Since Last Ascension, Real (seconds)",
             "sg": "Current Singularity",
             "aag": "Antiquities of Ant God level",
             "gs": "Game Section",
@@ -5744,6 +5743,8 @@
           "ambrosiaLoadout": "Ambrosia Loadout",
           "ambrosiaLoadoutSlot": "Ambrosia Loadout {{slot}}",
           "ambrosiaLoadoutWrite": "Ambrosia Loadout {{slot}} loaded",
+          "cooldownLabel": "Cooldown (optional, real seconds)",
+          "cooldownDescription": "Cooldown: {{seconds}} real seconds",
           "modifierStates": {
             "enable": "Enable",
             "disable": "Disable"
@@ -5759,6 +5760,8 @@
             "behind": "Rule {{number}} first",
             "waiting": "Waiting",
             "excepted": "Exception",
+            "cooldown": "Cooldown {{time}}",
+            "needsC10": "Needs Challenge 10",
             "locked": "Locked",
             "explain": {
               "ready": "Its condition is met, so it runs next.",
@@ -5766,6 +5769,8 @@
               "behind": "Its condition is met, but Rule {{number}} is higher in the list and runs first.",
               "waiting": "Its condition is not met yet.",
               "excepted": "Its condition is met, but so is its exception, so it is skipped.",
+              "cooldown": "Its condition is met, but it ran less than {{seconds}} real seconds ago, so it is skipped for {{time}}.",
+              "needsC10": "Its condition is met, but it raises the Corruption level, which needs a Challenge 10 completion this Ascension, so it is skipped.",
               "locked": "It changes Corruptions, which you can't do until you complete Challenge 11, so it is skipped."
             },
             "when": "WHEN:",
@@ -5802,12 +5807,13 @@
           "invalidName": "Line {{line}}, column {{column}}: The rule name is not a valid quoted name.",
           "nameTooLong": "Line {{line}}, column {{column}}: Rule names can be at most 20 characters long.",
           "nameNotAscii": "Line {{line}}, column {{column}}: Rule names can only use English letters, numbers, spaces and standard keyboard symbols.",
-          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout) or s1 to s8 (Loadout).",
+          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown) or s1 to s8 (Loadout).",
           "invalidModifierValue": "Line {{line}}, column {{column}}: Modifiers must be set to 1 (enable) or 0 (disable).",
           "duplicateModifier": "Line {{line}}, column {{column}}: This modifier is already set for this rule.",
-          "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s8. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
+          "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s{{slots}}. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
           "duplicateLoadout": "Line {{line}}, column {{column}}: This Loadout is already changed by this rule.",
           "invalidAmbrosiaLoadout": "Line {{line}}, column {{column}}: Ambrosia Loadouts are al=1 to al=16.",
+          "invalidCooldown": "Line {{line}}, column {{column}}: Cooldowns are cd= followed by a number of real seconds of 0 or more, like cd=60.",
           "tooManyComparisons": "Line {{line}}, column {{column}}: A condition or exception can have at most 16 comparisons.",
           "ruleTooLong": "Line {{line}}: Rule is too long."
         }
@@ -5817,6 +5823,7 @@
     "toggles": {
       "autoIncrease": "Set Corruption Level to highest unlocked",
       "cleanseToHighest": "Cleanse to highest Corruption Level cleared",
+      "cleanseKeepsNext": "Cleansing keeps the next Ascension's Corruption Level",
       "manualOnly": "<<gold|⚠>> Settings only apply when you manually Ascend!"
     },
     "controls": {
@@ -5849,7 +5856,7 @@
     "constructionBonus": "These Buildings have a base Softcap of <<yellow|{{amount}}>> owned, which is multiplied by Construction",
     "hyperscaling": "Price exponents start growing <<yellow|quadratically>> past <<yellow|{{threshold}}>> owned",
     "accelMultConstruction": "Accelerators, Multipliers and Accelerator Boosts benefit from <<yellow|√Construction>> (<<yellow|×{{amount}}>>) <br> Accelerators scale <<yellow|quadratically>> past <<yellow|{{accelerators}}>> bought <br> Multipliers scale <<yellow|quadratically>> past <<yellow|{{multipliers}}>> bought <br> Accelerator Boosts scale <<yellow|cubically>> past <<yellow|{{boosts}}>> bought",
-    "coinInformation": "You hold <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>] <br> This Ascension: <<gold | {{thisAscension}}>> <br> This Singularity: <<gold | {{thisSingularity}}>> <br> Total Ever: <<gold | {{totalGenerated}}>>",
+    "coinInformation": "You hold <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>]",
     "coinFlavorTexts": {
       "1": "You have nothing but 100 coins. You can hire a worker, conveniently for exactly 100 coins!",
       "2": "Your workers sure are working hard. Let's buy some investments with our coins!",
@@ -5882,6 +5889,7 @@
     "acceleratorPower": "Poder de Aceleración: {{power}}% || Multiplicador de aceleración: {{mult}}x",
     "multiplierPower": "Poder de Multiplicador: {{power}}x || Multiplicador: {{mult}}x",
     "acceleratorBoost": "Reset Diamonds and Diamond Upgrades, but add {{amount}}% Acceleration Power and {{accelsPerBoost}} free Accelerators.",
+    "acceleratorBoostMindPalace": "Each Accelerator Boost adds {{amount}}% Acceleration Power and {{accelsPerBoost}} free Accelerators.",
     "coinsPerSecond": "Monedas/Seg: {{coins}}",
     "buy": "Buy",
     "enableAllAutomation": "Enable all autobuyers",
@@ -5889,7 +5897,9 @@
     "hideAutomated": "Automated Buildings: HIDE",
     "showAutomated": "Automated Buildings: SHOW",
     "costCoins": "Coste: {{coins}} monedas.",
+    "requiresCoins": "Requires {{coins}} coins.",
     "costDiamonds": "Coste: {{diamonds}} Diamantes.",
+    "requiresDiamonds": "Requires {{diamonds}} Diamonds.",
     "names": {
       "workers": "Trabajadores: {{amount}} [+{{gain}}]",
       "investments": "Inversiones: {{amount}} [+{{gain}}]",
@@ -5955,14 +5965,18 @@
     "mythosYouHave": "Tienes {{shards}} Fragmentos de Mythos, proporcionando {{mult}} Potenciadores de Poder Multiplicador.",
     "eachMultiplierBoost": "Each Multiplier Boost increases the base effect of Multipliers by 0.02.",
     "costMythos": "Coste: {{mythos}} Mythos",
+    "requiresMythos": "Requires {{mythos}} Mythos",
     "atomsYouHave": "You have <<white|{{atoms}}>> Atoms, providing <<gold|{{power}}>> Building Power.<br>Each Coin Producer purchased multiplies Coin Production by <<gold|{{power}}>><br>Multiplier to Coin Production: <<gold|{{mult}}>><br><<orange|Coin multiplier also increases your Tax Cap, and is further exempt from Taxation>>",
     "costParticles": "Coste: {{particles}} Partículas",
+    "requiresParticles": "Requires {{particles}} Particles",
     "autoReincarnate": "{{name}} cuando el autocronómetro sea al menos {{amount}} segundos de vida real. [Alternar número arriba]. Cronómetro actual: {{timer}}s.",
     "thanksR2x14": "Gracias a la investigación 2x14, también multiplicas la producción de Cristal por {{mult}}",
     "thanksR2x15": "Gracias a la investigación 2x15, también multiplicas la producción de Fragmentos de Mythos por {{mult}}",
     "tesseractsYouHave": "¡Tienes {{tesseracts}} Teseractos ¡Wow! Gana más batiendo el Desafío 10 en cada Ascensión.",
     "constantYouHave": "Tienes una constante matemática de {{const}}. Los impuestos de dividen por {{amount}}.",
     "costTesseracts": "Coste: {{tesseracts}} Teseractos",
+    "requiresTesseracts": "Requires {{tesseracts}} Tesseracts",
+    "mindPalaceDominion": "The MIND Palace takes dominion over your Buildings.",
     "autoTesseract": "El Autocomprador guardará al menos {{tesseracts}} teseractos. [Introduzca el número arriba].",
     "autoAscensionTesseract": "Al Ascender, el Autocomprador no gastará al menos el {{percent}}% de la cantidad actual de teseractos. [Ingrese el número arriba].",
     "excessiveWealth": "¡Debido a tu riqueza excesiva, la producción de monedas se dividida entre {{div}} para pagar impuestos! {{- warning}}",
@@ -6543,7 +6557,7 @@
     },
     "blessings": {
       "blessingName": "<b><<{{color}}|{{name}}>></b> Rune Blessing",
-      "buyUpTo": "Compra hasta <<var(--orchid-text-color);|{{amount}}>> Niveles por compra, si es asequible. [Entrada para alternar]",
+      "buyUpTo": "Buy up to <<var(--orchid-text-color);|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
       "autoRuneOn": "Auto Runa: ON",
       "autoRuneOff": "Auto Runa: OFF",
       "allIncreaseLevel": "Aumenta Nivel a TODO",
@@ -6623,7 +6637,7 @@
         "description": "I too have a theoretical degree in Physics.",
         "obtainium": "<<pink | Obtainium Gain +{{val}}>> (+1% per 10,000,000 Spirit Power)"
       },
-      "buyUpTo": "Compra hasta <<var(--orchid-text-color)|{{amount}}>> Niveles por compra, si es asequible. [Entrada para alternar]",
+      "buyUpTo": "Buy up to <<var(--orchid-text-color)|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
       "increaseLevel": "Increase Level By <<lightgoldenrodyellow|{{amount}}>> [Cost: <<lightgoldenrodyellow|{{offerings}}>> Offerings]"
     },
     "lockedRune": "LOCKED",
@@ -7749,7 +7763,7 @@
       "title": "Add Code Effects",
       "Quarks": "Base Quark Value (Average):",
       "AscensionTime": "PL-AT Ω - Ascension Time (Real-Life Seconds):",
-      "ExportQuarkMult": "PL-AT Γ - Export Quark Multiplier (%):",
+      "MiscellaneousQuarkMult": "PL-AT Γ - Miscellaneous Quark Multiplier (%):",
       "Octeracts": "PL-AT _ - Octeract Gain (Real-Life Seconds):",
       "Ambrosia": "PL-AT ΩΩ - Ambrosia Gain (Real-Life Seconds):"
     },
@@ -7779,6 +7793,12 @@
     "miscStats": {
       "title": "Misc. Statistics",
       "FirstPlayed": "First Played:",
+      "CoinsPrestige": "Coins This Prestige:",
+      "CoinsTranscension": "Coins This Transcension:",
+      "CoinsReincarnation": "Coins This Reincarnation:",
+      "CoinsAscension": "Coins This Ascension:",
+      "CoinsSingularity": "Coins This Singularity:",
+      "TotalCoins": "Total Coins Ever:",
       "PrestigeCount": "Prestige Count:",
       "FastestPrestige": "Fastest Prestige:",
       "MaxOfferings": "Maximum Offerings:",
@@ -8585,7 +8605,7 @@
       },
       "add": {
         "calculator3": "¡Gracias a PL-AT Ω, también has ganado {{x}} segundos reales en tu Cronómetro de Ascensión!",
-        "calculator5": "Thanks to PL-AT Γ, today's Export Quark multiplier increased by +{{x}}%!",
+        "calculator5": "Thanks to PL-AT Γ, today's Miscellaneous Quark multiplier is now <<cyan|x{{x}}>>!",
         "calculator6": "¡Finalmente, gracias a PL-AT _ has ganado {{x}} segundos de generación de Octeractos!",
         "calculator7": "Finally, thanks to PL-AT Ω you have gained {{x}} real-life seconds of Ambrosia Bar Points!",
         "calculatorSolution": "Por {{w}} Quarks o nada: ¿Cuánto es {{x}} + {{y}}? La respuesta es {{z}} según tu calculadora.",
@@ -8663,7 +8683,7 @@
     "singularityConfirm1": "Así que, ¿Qué dices? ¿Quieres entrar en la Singularidad?",
     "singularityConfirm2": "¿Seguro que quieres entrar en la Singularidad?",
     "singularityConfirm3": "¿Con TOTAL CERTEZA? ¡No podrás echarte atrás (sin un guardado anterior)! Confirma una última vez para sellar tu decisión.",
-    "noAntiquity": "Hmph. Por favor, regresa con una Antiguedad. Gracias. -Dios Hormiga",
+    "noAntiquity": "Hmph. Please return with an Antiquity. Level up the Antiquities of Ant God Rune in the Runes tab. -Ant God",
     "insideSingularityChallenge": "Derpsmith cree que estás en un Desafío de Singularidad. Puedes salir haciendo clic en el icono de desafío en la pestaña de Singularidad.",
     "gameBeat": "Bien. Parece que has llegado al ojo de la Singularidad. Estoy satisfecho. Esto también significa que no hay nada más que hacer aquí, al menos, no hasta que poderes superiores amplíen tu viaje.",
     "exitAscensionChallenge": "¿Estás absolutamente seguro de abandonar el Desafío de Ascensión? ¡Necesitarás completar Desafío 10 de nuevo antes de intentar otro de nuevo!",
@@ -8894,6 +8914,7 @@
       "confirmActivation": "You are about to activate a {{name}} for {{cost}} PseudoCoins. Continue?",
       "confirmFreeActivation": "You are about to activate one of your free {{name}}s. No PseudoCoins will be spent. Continue?",
       "cancelled": "Puchase has been cancelled.",
+      "ascensionTimeSkipBlocked": "Ascension Timeskips cannot be used during EXALT 7 ($t(singularityChallenge.data.limitedTime.name)) or EXALT 10 ($t(singularityChallenge.data.barDependence.name)).",
       "activate": "Activate",
       "activateFree": "Activate for Free",
       "freeBells": "<<green|You have {{x}} free Bell(s)>>",
@@ -8961,7 +8982,7 @@
     "failed": "Could not send your feedback: {{error}}"
   },
   "hotkeys": {
-    "note1": "Loadouts correspond from SHIFT + 0 to SHIFT + 8 and SHIFT + BACKQUOTE. But you can't change it!",
+    "note1": "SHIFT + 1 to SHIFT + 8 load Corruption Loadouts 1 to 8 for the next Ascension, and CTRL + SHIFT + 1 to CTRL + SHIFT + 8 load Corruption Loadouts 9 to 16 once unlocked. SHIFT + 9, SHIFT + 0 and SHIFT + BACKQUOTE set the next Ascension to Corruption level 0. You can't change these!",
     "note2": "Why don't you try clicking on one of the item's <span style=\"color:var(--gold-color);\">gold</span> text above to get started? You can always cancel!",
     "reset": "Reset Hotkeys",
     "mobile": {
