@@ -22,6 +22,8 @@ const quarkResearches = [99, 100, 125, 180, 195]
 
 export const dailyExportBaseQuarks = 360
 
+export const calculateAddCodeQuarkMultiplier = () => 1 + Math.min(1, player.dailyExportAddCodeMult)
+
 export const calculateQuarkResearchMultiplier = () => {
   let levels = 0
   for (const research of quarkResearches) {
@@ -191,7 +193,7 @@ export const quarkCategories: Record<QuarkCategoryKey, QuarkCategory> = {
     multiplier: () =>
       getShopUpgradeEffects('shopSingularitySpeedup', 'miscellaneousQuarkMult')
       * calculateQuarkResearchMultiplier()
-      * (1 + player.dailyExportAddCodeMult)
+      * calculateAddCodeQuarkMultiplier()
   }
 }
 

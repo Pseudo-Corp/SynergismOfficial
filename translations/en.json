@@ -8605,7 +8605,7 @@
       },
       "add": {
         "calculator3": "Thanks to PL-AT Ω you have also gained {{x}} real-life seconds to your Ascension Timer!",
-        "calculator5": "Thanks to PL-AT Γ, today's Miscellaneous Quark multiplier increased by +{{x}}%!",
+        "calculator5": "Thanks to PL-AT Γ, today's Miscellaneous Quark multiplier is now <<cyan|x{{x}}>>!",
         "calculator6": "Thanks to PL-AT _ you have gained {{x}} seconds of Octeract generation!",
         "calculator7": "Finally, thanks to PL-AT Ω you have gained {{x}} real-life seconds of Ambrosia Bar Points!",
         "calculatorSolution": "For {{w}} Quarks or nothing: What is {{x}} + {{y}}? The answer is {{z}} according to your calculator.",

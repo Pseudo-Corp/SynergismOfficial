@@ -15,7 +15,13 @@ import { storageGetItem, storageSetItem } from './events/storage-events'
 import { addTimers, runPurpleReactor } from './Helper'
 import { getFinalHepteractCap, hepteracts } from './Hepteracts'
 import { awardDailyOcteractFreeUpgrades } from './Octeracts'
-import { addBaseQuarks, dailyExportBaseQuarks, getQuarkSourceMultiplier, worlds } from './Quark'
+import {
+  addBaseQuarks,
+  calculateAddCodeQuarkMultiplier,
+  dailyExportBaseQuarks,
+  getQuarkSourceMultiplier,
+  worlds
+} from './Quark'
 import { Seed, seededBetween, seededRandom } from './RNG'
 import { resetRuneBlessings } from './RuneBlessings'
 import { resetRunes } from './Runes'
@@ -617,15 +623,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
       })
       : ''
 
-    const miscellaneousQuarkMult = Math.max(
-      0,
-      Math.min(realAttemptsUsed * addEffects.miscellaneousQuarkMult, 1 - player.dailyExportAddCodeMult)
-    )
-    const miscellaneousQuarkMultText = miscellaneousQuarkMult > 0
-      ? i18next.t('importexport.promocodes.add.calculator5', {
-        x: format(100 * miscellaneousQuarkMult, 2, true)
-      })
-      : ''
+    const miscellaneousQuarkMult = realAttemptsUsed * addEffects.miscellaneousQuarkMult
 
     // Calculator 6: Octeract Generation
     const octeractTime = realAttemptsUsed * addEffects.octeractTime
@@ -669,7 +667,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
               d: format(quarksAwarded, 0, true)
             }),
             ascensionTimerText,
-            miscellaneousQuarkMultText,
+            addCodeMiscellaneousQuarkText(miscellaneousQuarkMult),
             octeractTimeText,
             freeLevelsText,
             blueberryTimeText,
@@ -716,7 +714,7 @@ export const promocodes = async (input: string | null, amount?: number) => {
         [
           i18next.t('importexport.promocodes.add.rewardQuarks', { x: format(quarksAwarded, 0, true) }),
           ascensionTimerText,
-          miscellaneousQuarkMultText,
+          addCodeMiscellaneousQuarkText(miscellaneousQuarkMult),
           octeractTimeText,
           freeLevelsText,
           blueberryTimeText,
@@ -962,6 +960,13 @@ export const addCodeBonuses = () => {
     blueberryTime
   }
 }
+
+const addCodeMiscellaneousQuarkText = (gained: number) =>
+  gained > 0
+    ? i18next.t('importexport.promocodes.add.calculator5', {
+      x: format(calculateAddCodeQuarkMultiplier(), 3, true)
+    })
+    : ''
 
 // Midas' Millenium-Aged Gold perk
 const addCodeFreeLevelsText = (gained: ReturnType<typeof awardAddCodeFreeUpgrades>) =>

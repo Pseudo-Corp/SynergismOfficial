@@ -9,6 +9,7 @@ import {
   calculateTimeUntilDailyReset
 } from './Calculate'
 import {
+  calculateAddCodeQuarkMultiplier,
   calculateQuarkResearchMultiplier,
   calculateSingularityTimePrimaryMultiplier,
   getQuarkCategoryAwarded,
@@ -523,7 +524,7 @@ export const quarkSourceMultiplierHTML = (key: QuarkSourceKey) => {
         getShopUpgradeEffects('shopSingularitySpeedup', 'miscellaneousQuarkMult')
       ),
       ...ledgerMultiplierLine('quarkResearches', calculateQuarkResearchMultiplier()),
-      ...ledgerMultiplierLine('calculator5', 1 + player.dailyExportAddCodeMult)
+      ...ledgerMultiplierLine('calculator5', calculateAddCodeQuarkMultiplier())
     )
   }
   const globalMultiplier = calculateQuarkMultiplier()
