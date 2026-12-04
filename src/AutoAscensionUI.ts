@@ -28,6 +28,7 @@ import {
   getCorruptionLoadoutSlotCount,
   invalidRuleNameCharacter,
   isAmbrosiaLoadoutUnlocked,
+  isAutoAscendRuleCooldownForced,
   isAutoAscendRunning,
   isChallengeCondition,
   isCorruptionProtocolType,
@@ -49,7 +50,10 @@ import {
   protocolModifierKeys,
   type ProtocolModifiers,
   RuleParseError,
-  ruleVariableKeys
+  ruleVariableKeys,
+  type RuleWrite,
+  type RuleWriteAction,
+  ruleWriteActions
 } from './AutoAscension'
 import { getUnlockedBlueberryLoadoutCount } from './BlueberryUpgrades'
 import { DOMCacheGetOrSet } from './Cache/DOM'
@@ -71,7 +75,7 @@ type DraftNode = DraftComparison | DraftGroup
 
 type RuleStart = 'template' | 'custom'
 
-type ExtraKey = 'loadout' | 'ambrosiaLoadout' | ProtocolModifierKey
+type ExtraKey = 'loadout' | 'rule' | 'ambrosiaLoadout' | ProtocolModifierKey
 
 type RuleDraft = {
   index: number | null
@@ -81,6 +85,7 @@ type RuleDraft = {
   protocol: AutoAscendProtocol | null
   modifiers: ProtocolModifiers
   loadouts: LoadoutWrite[]
+  ruleWrites: RuleWrite[]
   ambrosiaLoadout: number | null
   cooldown: number
   disabled: boolean
@@ -166,6 +171,8 @@ const modifierStateName = (state: ModifierState) => i18next.t(`${uiKey}.modifier
 const loadoutName = (slot: number) => i18next.t(`${uiKey}.loadoutSlot`, { slot })
 const unlockedLoadoutSlots = () => corruptionLoadoutSlots.slice(0, getCorruptionLoadoutSlotCount())
 const loadoutSlotOptions = (slots: number[]) => slots.map((slot) => ({ value: slot, label: loadoutName(slot) }))
+const defaultRuleWrite = (slot: number, action: RuleWriteAction): RuleWrite =>
+  action === 'cooldown' ? { slot, action, seconds: 60 } : { slot, action }
 const ambrosiaLoadoutName = (slot: number) => i18next.t(`${uiKey}.ambrosiaLoadoutSlot`, { slot })
 const completionName = (challenge: number) =>
   `${challengeName(challenge)} ${i18next.t(`${uiKey}.${challenge === 15 ? 'challengeScore' : 'challengeCompletions'}`)}`
@@ -491,7 +498,13 @@ const describeAction = (rule: AutoAscendRule) => {
   const cooldown = rule.cooldown === 0
     ? []
     : [i18next.t(`${uiKey}.cooldownDescription`, { seconds: format(rule.cooldown, 2, true) })]
-  const extras = [...loadouts, ...modifiers, ...ambrosiaLoadout, ...cooldown].join(', ')
+  const ruleWrites = rule.ruleWrites.map((write) =>
+    i18next.t(`${uiKey}.ruleWrites.${write.action}`, {
+      slot: write.slot,
+      seconds: write.action === 'cooldown' ? format(write.seconds, 2, true) : ''
+    })
+  )
+  const extras = [...loadouts, ...ruleWrites, ...modifiers, ...ambrosiaLoadout, ...cooldown].join(', ')
   return extras === '' ? describeProtocol(rule.protocol) : `${describeProtocol(rule.protocol)} (${extras})`
 }
 
@@ -820,6 +833,45 @@ const renderProtocolEditor = () => {
     return loadoutRow
   })
 
+  const usedRuleSlots = new Set(currentDraft.ruleWrites.map((write) => write.slot))
+  const ruleWriteRows = currentDraft.ruleWrites.map((write, index) => {
+    const ruleWriteRow = createElement('div', 'autoAscendComparison')
+    ruleWriteRow.append(
+      createSelect(
+        unlockedLoadoutSlots().reduce<{ value: number; label: string }[]>((options, slot) => {
+          if (slot === write.slot || !usedRuleSlots.has(slot)) {
+            const name = autoAscendRules.list[slot - 1]?.name ?? ''
+            options.push({
+              value: slot,
+              label: name === '' ? i18next.t(`${uiKey}.namePlaceholder`, { number: slot }) : `${slot}. ${name}`
+            })
+          }
+          return options
+        }, []),
+        write.slot,
+        (slot) => {
+          write.slot = slot
+          rerenderProtocol()
+        }
+      ),
+      createSelect(
+        ruleWriteActions.map((action) => ({ value: action, label: i18next.t(`${uiKey}.ruleWriteActions.${action}`) })),
+        write.action,
+        (action) => {
+          currentDraft.ruleWrites[index] = defaultRuleWrite(write.slot, action)
+          rerenderProtocol()
+        }
+      )
+    )
+    if (write.action === 'cooldown') {
+      ruleWriteRow.append(createNumberInput(write.seconds, false, (seconds) => {
+        write.seconds = seconds
+      }))
+    }
+    ruleWriteRow.append(createRemoveButton(() => currentDraft.ruleWrites.splice(index, 1)))
+    return ruleWriteRow
+  })
+
   const modifierRows = protocolModifierKeys
     .filter((key) => currentDraft.modifiers[key] !== undefined && isProtocolModifierUnlocked(key))
     .map((key) => {
@@ -863,10 +915,14 @@ const renderProtocolEditor = () => {
   }
 
   const freeSlot = unlockedLoadoutSlots().find((slot) => !usedSlots.has(slot))
+  const freeRuleSlot = unlockedLoadoutSlots().find((slot) => !usedRuleSlots.has(slot))
   const extraOptions: { value: ExtraKey; label: string }[] = [
     ...(freeSlot === undefined || !isCorruptionUnlocked()
       ? []
       : [{ value: 'loadout' as const, label: i18next.t(`${uiKey}.extras.loadout`) }]),
+    ...(freeRuleSlot === undefined
+      ? []
+      : [{ value: 'rule' as const, label: i18next.t(`${uiKey}.extras.rule`) }]),
     ...protocolModifierKeys
       .filter((key) => currentDraft.modifiers[key] === undefined && isProtocolModifierUnlocked(key))
       .map((key) => ({ value: key, label: modifierName(key) })),
@@ -879,6 +935,10 @@ const renderProtocolEditor = () => {
       if (freeSlot !== undefined) {
         currentDraft.loadouts.push({ slot: freeSlot, op: '=', value: 0 })
       }
+    } else if (extra === 'rule') {
+      if (freeRuleSlot !== undefined) {
+        currentDraft.ruleWrites.push(defaultRuleWrite(freeRuleSlot, 'disable'))
+      }
     } else if (extra === 'ambrosiaLoadout') {
       currentDraft.ambrosiaLoadout = 1
     } else {
@@ -890,7 +950,7 @@ const renderProtocolEditor = () => {
     ? []
     : [createSelect(extraOptions, null, addExtra, i18next.t(`${uiKey}.addExtra`))]
 
-  container.replaceChildren(row, ...loadoutRows, ...modifierRows, ...addExtraMenu)
+  container.replaceChildren(row, ...loadoutRows, ...ruleWriteRows, ...modifierRows, ...addExtraMenu)
 }
 
 const buildDraftRule = (): AutoAscendRule | null => {
@@ -908,6 +968,7 @@ const buildDraftRule = (): AutoAscendRule | null => {
     protocol: draft.protocol,
     modifiers: { ...draft.modifiers },
     loadouts: draft.loadouts.map((write) => ({ ...write })),
+    ruleWrites: draft.ruleWrites.map((write) => ({ ...write })),
     ambrosiaLoadout: draft.ambrosiaLoadout,
     cooldown: draft.cooldown,
     disabled: draft.disabled
@@ -1003,6 +1064,7 @@ const draftFromRule = (index: number | null, rule: AutoAscendRule | undefined): 
   protocol: rule === undefined ? null : { ...rule.protocol },
   modifiers: rule === undefined ? {} : { ...rule.modifiers },
   loadouts: rule === undefined ? [] : rule.loadouts.map((write) => ({ ...write })),
+  ruleWrites: rule === undefined ? [] : rule.ruleWrites.map((write) => ({ ...write })),
   ambrosiaLoadout: rule?.ambrosiaLoadout ?? null,
   cooldown: rule?.cooldown ?? 0,
   disabled: rule?.disabled ?? false,
@@ -1113,7 +1175,7 @@ const moveRule = (index: number, delta: number) => {
 }
 
 const toggleRule = (index: number) => {
-  autoAscendRules.toggle(index)
+  autoAscendRules.setDisabled(index, !autoAscendRules.list[index].disabled)
   CloseModal()
   renderAutoAscendRules()
 }
@@ -1144,8 +1206,18 @@ const ruleStatusLabel = (status: RuleListStatus, first: number, rule: AutoAscend
     ? ''
     : i18next.t(`${uiKey}.ruleStatus.${status}`, { number: first + 1, time: cooldownTime(rule) })
 
+const ruleStatusExplanationKey = (status: RuleListStatus, rule: AutoAscendRule) => {
+  if (status === 'ready' && !isAutoAscendRunning()) {
+    return 'readyPaused'
+  }
+  if (status === 'cooldown' && isAutoAscendRuleCooldownForced(rule)) {
+    return 'forcedCooldown'
+  }
+  return status
+}
+
 const ruleStatusExplanation = (status: RuleListStatus, first: number, rule: AutoAscendRule) =>
-  i18next.t(`${uiKey}.ruleStatus.explain.${status === 'ready' && !isAutoAscendRunning() ? 'readyPaused' : status}`, {
+  i18next.t(`${uiKey}.ruleStatus.explain.${ruleStatusExplanationKey(status, rule)}`, {
     number: first + 1,
     seconds: format(rule.cooldown, 2, true),
     time: cooldownTime(rule)
@@ -1251,6 +1323,9 @@ const renderRuleItem = (rule: AutoAscendRule, index: number, total: number) => {
 
 export const setLastFiredAutoAscendRule = (index: number) => {
   lastFiredRule = autoAscendRules.list[index]
+  if (lastFiredRule.ruleWrites.length > 0) {
+    renderAutoAscendRules()
+  }
 }
 
 export const updateAutoAscendStatus = () => {

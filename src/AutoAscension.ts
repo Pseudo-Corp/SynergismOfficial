@@ -342,6 +342,14 @@ export const loadoutOpMinimum = (op: LoadoutOp) => loadoutOpMinimums[op]
 
 export type LoadoutWrite = { slot: number; op: LoadoutOp; value: number }
 
+export const ruleWriteActions = ['enable', 'disable', 'cooldown', 'clearCooldown'] as const
+
+export type RuleWriteAction = typeof ruleWriteActions[number]
+
+export type RuleWrite =
+  | { slot: number; action: Exclude<RuleWriteAction, 'cooldown'> }
+  | { slot: number; action: 'cooldown'; seconds: number }
+
 export type AutoAscendRule = {
   name: string
   condition: AutoAscendExpr
@@ -349,6 +357,7 @@ export type AutoAscendRule = {
   protocol: AutoAscendProtocol
   modifiers: ProtocolModifiers
   loadouts: LoadoutWrite[]
+  ruleWrites: RuleWrite[]
   ambrosiaLoadout: number | null
   cooldown: number
   disabled: boolean
@@ -371,12 +380,14 @@ export const affectsCorruptions = (rule: AutoAscendRule) =>
 
 export type AutoAscendRuleStatus = 'off' | 'locked' | 'waiting' | 'excepted' | 'cooldown' | 'needsC10' | 'ready'
 
-const ruleFiredAt = new WeakMap<AutoAscendRule, number>()
+const ruleCooldowns = new WeakMap<AutoAscendRule, { endsAt: number; forced: boolean }>()
 
 export const autoAscendRuleCooldownRemaining = (rule: AutoAscendRule) => {
-  const firedAt = ruleFiredAt.get(rule)
-  return firedAt === undefined ? 0 : Math.max(0, rule.cooldown - (PerformanceNow() - firedAt) / 1000)
+  const cooldown = ruleCooldowns.get(rule)
+  return cooldown === undefined ? 0 : Math.max(0, (cooldown.endsAt - PerformanceNow()) / 1000)
 }
+
+export const isAutoAscendRuleCooldownForced = (rule: AutoAscendRule) => ruleCooldowns.get(rule)?.forced === true
 
 export const autoAscendRuleStatus = (rule: AutoAscendRule): AutoAscendRuleStatus => {
   if (rule.disabled) {
@@ -490,6 +501,8 @@ type RuleParseErrorCode =
   | 'duplicateModifier'
   | 'invalidLoadout'
   | 'duplicateLoadout'
+  | 'invalidRuleWrite'
+  | 'duplicateRuleWrite'
   | 'invalidAmbrosiaLoadout'
   | 'invalidCooldown'
   | 'tooManyComparisons'
@@ -537,14 +550,14 @@ const isExaltId = (id: string): id is keyof typeof exaltIds => Object.hasOwn(exa
 const isAscensionChallenge = (n: number): n is AscensionChallenge =>
   (ascensionChallenges as readonly number[]).includes(n)
 
-const loadoutIdPattern = /^s(\d+)$/
+const slotIdPattern = /^([sr])(\d+)$/
 
-const parseLoadoutSlot = (id: string, slotCount: number) => {
-  const match = loadoutIdPattern.exec(id)
-  if (match === null) {
+const parseSlot = (prefix: 's' | 'r', id: string, slotCount: number) => {
+  const match = slotIdPattern.exec(id)
+  if (match === null || match[1] !== prefix) {
     return null
   }
-  const slot = Number(match[1])
+  const slot = Number(match[2])
   return slot >= 1 && slot <= slotCount ? slot : Number.NaN
 }
 
@@ -790,7 +803,7 @@ export const parseRule = (text: string, loadoutSlotCount = getCorruptionLoadoutS
       return { type: corruptionKeywordProtocols[value] }
     }
 
-    const slot = parseLoadoutSlot(value, loadoutSlotCount)
+    const slot = parseSlot('s', value, loadoutSlotCount)
     if (slot !== null) {
       if (Number.isNaN(slot)) {
         return fail('invalidLoadout')
@@ -840,6 +853,7 @@ export const parseRule = (text: string, loadoutSlotCount = getCorruptionLoadoutS
   const protocol = parseProtocol()
   const modifiers: ProtocolModifiers = {}
   const loadouts: LoadoutWrite[] = []
+  const ruleWrites: RuleWrite[] = []
   let ambrosiaLoadout: number | null = null
   let cooldown: number | null = null
   while (peek() === ',') {
@@ -879,7 +893,47 @@ export const parseRule = (text: string, loadoutSlotCount = getCorruptionLoadoutS
       ambrosiaLoadout = slot
       continue
     }
-    const slot = parseLoadoutSlot(id, loadoutSlotCount)
+    const ruleSlot = parseSlot('r', id, loadoutSlotCount)
+    if (ruleSlot !== null) {
+      if (Number.isNaN(ruleSlot)) {
+        fail('invalidRuleWrite')
+      }
+      if (ruleWrites.some((write) => write.slot === ruleSlot)) {
+        fail('duplicateRuleWrite')
+      }
+      i++
+      if (peek() !== '=') {
+        fail('unexpectedToken')
+      }
+      i++
+      const value = peek()
+      if (value === '1' || value === '0') {
+        i++
+        ruleWrites.push({ slot: ruleSlot, action: value === '1' ? 'enable' : 'disable' })
+        continue
+      }
+      if (value !== 'cd') {
+        fail('invalidRuleWrite')
+      }
+      i++
+      if (peek() !== '(') {
+        ruleWrites.push({ slot: ruleSlot, action: 'clearCooldown' })
+        continue
+      }
+      i++
+      const seconds = Number(peek())
+      if (peek() === '' || !Number.isFinite(seconds) || seconds < 0) {
+        fail('invalidRuleWrite')
+      }
+      i++
+      if (peek() !== ')') {
+        fail('unclosedParen')
+      }
+      i++
+      ruleWrites.push({ slot: ruleSlot, action: 'cooldown', seconds })
+      continue
+    }
+    const slot = parseSlot('s', id, loadoutSlotCount)
     if (slot !== null) {
       if (Number.isNaN(slot)) {
         fail('invalidLoadout')
@@ -929,6 +983,7 @@ export const parseRule = (text: string, loadoutSlotCount = getCorruptionLoadoutS
     protocol,
     modifiers,
     loadouts,
+    ruleWrites,
     ambrosiaLoadout,
     cooldown: cooldown ?? 0,
     disabled
@@ -1043,6 +1098,23 @@ const printProtocol = (protocol: AutoAscendProtocol): string => {
   }
 }
 
+const printRuleWrite = (write: RuleWrite) => {
+  switch (write.action) {
+    case 'enable':
+      return `,r${write.slot}=1`
+    case 'disable':
+      return `,r${write.slot}=0`
+    case 'cooldown':
+      return `,r${write.slot}=cd(${write.seconds})`
+    case 'clearCooldown':
+      return `,r${write.slot}=cd`
+    default: {
+      const unreachable: never = write
+      return unreachable
+    }
+  }
+}
+
 export const printRule = (rule: AutoAscendRule) => {
   const disabled = rule.disabled ? '#' : ''
   const name = rule.name === '' ? '' : `${JSON.stringify(rule.name)} `
@@ -1052,11 +1124,12 @@ export const printRule = (rule: AutoAscendRule) => {
     .map((key) => `,${protocolModifierShortIds[key]}=${rule.modifiers[key] ? 1 : 0}`)
     .join('')
   const loadouts = rule.loadouts.map(({ slot, op, value }) => `,s${slot}${op}${value}`).join('')
+  const ruleWrites = rule.ruleWrites.map(printRuleWrite).join('')
   const ambrosiaLoadout = rule.ambrosiaLoadout === null ? '' : `,al=${rule.ambrosiaLoadout}`
   const cooldown = rule.cooldown === 0 ? '' : `,cd=${rule.cooldown}`
   return `${disabled}${name}${printExpr(rule.condition)}${exception}:${
     printProtocol(rule.protocol)
-  }${loadouts}${modifiers}${ambrosiaLoadout}${cooldown}`
+  }${loadouts}${ruleWrites}${modifiers}${ambrosiaLoadout}${cooldown}`
 }
 
 export const printRules = (rules: AutoAscendRule[]) => rules.map(printRule).join('\n')
@@ -1088,8 +1161,8 @@ export const autoAscendRules = {
     player.autoAscendRules = printRules(autoAscendRules.list)
   },
 
-  toggle (index: number) {
-    autoAscendRules.list[index].disabled = !autoAscendRules.list[index].disabled
+  setDisabled (index: number, disabled: boolean) {
+    autoAscendRules.list[index].disabled = disabled
     player.autoAscendRules = printRules(autoAscendRules.list)
   },
 
@@ -1253,6 +1326,30 @@ const applyProtocolModifiers = (modifiers: ProtocolModifiers) => {
   }
 }
 
+const applyRuleWrites = (writes: RuleWrite[]) => {
+  for (const write of writes) {
+    const index = write.slot - 1
+    const rule = autoAscendRules.list[index]
+    if (rule === undefined) {
+      continue
+    }
+    switch (write.action) {
+      case 'enable':
+        autoAscendRules.setDisabled(index, false)
+        break
+      case 'disable':
+        autoAscendRules.setDisabled(index, true)
+        break
+      case 'cooldown':
+        ruleCooldowns.set(rule, { endsAt: PerformanceNow() + write.seconds * 1000, forced: true })
+        break
+      case 'clearCooldown':
+        ruleCooldowns.delete(rule)
+        break
+    }
+  }
+}
+
 export const runAutoAscendRules = () => {
   sampleCubeRates()
   const index = autoAscendRules.list.findIndex(isRuleActive)
@@ -1260,9 +1357,10 @@ export const runAutoAscendRules = () => {
     return index
   }
   const firedRule = autoAscendRules.list[index]
-  ruleFiredAt.set(firedRule, PerformanceNow())
+  ruleCooldowns.set(firedRule, { endsAt: PerformanceNow() + firedRule.cooldown * 1000, forced: false })
   runAutoAscendProtocol(firedRule.protocol)
   applyLoadoutWrites(firedRule.loadouts)
+  applyRuleWrites(firedRule.ruleWrites)
   applyProtocolModifiers(firedRule.modifiers)
   if (firedRule.ambrosiaLoadout !== null && isAmbrosiaLoadoutUnlocked()) {
     autoLoadBlueberryLoadout(firedRule.ambrosiaLoadout)

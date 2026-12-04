@@ -5645,7 +5645,8 @@
           "addException": "+ Exception (optional)",
           "addExtra": "+ Also change after Ascending",
           "extras": {
-            "loadout": "Corruption Loadout"
+            "loadout": "Corruption Loadout",
+            "rule": "Auto Ascension Rule"
           },
           "startHeading": "How do you want to start?",
           "start": {
@@ -5749,6 +5750,18 @@
           "ambrosiaLoadout": "Ambrosia Loadout",
           "ambrosiaLoadoutSlot": "Ambrosia Loadout {{slot}}",
           "ambrosiaLoadoutWrite": "Ambrosia Loadout {{slot}} loaded",
+          "ruleWriteActions": {
+            "enable": "Turn on",
+            "disable": "Turn off",
+            "cooldown": "Cooldown (real seconds)",
+            "clearCooldown": "Clear cooldown"
+          },
+          "ruleWrites": {
+            "enable": "Rule {{slot}} turned on",
+            "disable": "Rule {{slot}} turned off",
+            "cooldown": "Rule {{slot}} on cooldown for {{seconds}} real seconds",
+            "clearCooldown": "Rule {{slot}} cooldown cleared"
+          },
           "cooldownLabel": "Cooldown (optional, real seconds)",
           "cooldownDescription": "Cooldown: {{seconds}} real seconds",
           "modifierStates": {
@@ -5776,6 +5789,7 @@
               "waiting": "Its condition is not met yet.",
               "excepted": "Its condition is met, but so is its exception, so it is skipped.",
               "cooldown": "Its condition is met, but it ran less than {{seconds}} real seconds ago, so it is skipped for {{time}}.",
+              "forcedCooldown": "Its condition is met, but a rule put it on cooldown, so it is skipped for {{time}}.",
               "needsC10": "Its condition is met, but it raises the Corruption level, which needs a Challenge 10 completion this Ascension, so it is skipped.",
               "locked": "It changes Corruptions, which you can't do until you complete Challenge 11, so it is skipped."
             },
@@ -5813,11 +5827,13 @@
           "invalidName": "Line {{line}}, column {{column}}: The rule name is not a valid quoted name.",
           "nameTooLong": "Line {{line}}, column {{column}}: Rule names can be at most 20 characters long.",
           "nameNotAscii": "Line {{line}}, column {{column}}: Rule names can only use English letters, numbers, spaces and standard keyboard symbols.",
-          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown) or s1 to s8 (Loadout).",
+          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown), s1 to s8 (Loadout) or r1 to r8 (Rule).",
           "invalidModifierValue": "Line {{line}}, column {{column}}: Modifiers must be set to 1 (enable) or 0 (disable).",
           "duplicateModifier": "Line {{line}}, column {{column}}: This modifier is already set for this rule.",
           "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s{{slots}}. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
           "duplicateLoadout": "Line {{line}}, column {{column}}: This Loadout is already changed by this rule.",
+          "invalidRuleWrite": "Line {{line}}, column {{column}}: Rules are r1 to r{{slots}}. Turn a rule on (r3=1) or off (r3=0), put it on cooldown for a number of real seconds of 0 or more (r3=cd(60)), or clear its cooldown (r3=cd).",
+          "duplicateRuleWrite": "Line {{line}}, column {{column}}: This rule already changes that rule slot.",
           "invalidAmbrosiaLoadout": "Line {{line}}, column {{column}}: Ambrosia Loadouts are al=1 to al=16.",
           "invalidCooldown": "Line {{line}}, column {{column}}: Cooldowns are cd= followed by a number of real seconds of 0 or more, like cd=60.",
           "tooManyComparisons": "Line {{line}}, column {{column}}: A condition or exception can have at most 16 comparisons.",
@@ -6678,6 +6694,7 @@
     "offeringText": "+{{exp}} EXP per Offering - {{offeringReq}} Offerings for +{{levels}}.",
     "maxLevel": "Maxed Level!",
     "TNL": "+{{levelAmount}} in <<orange | {{offerings}} Offerings>>",
+    "nextLevelAt": "Next at <<orange | {{offerings}} Offerings>>",
     "salvageModal": {
       "global": "Global Salvage: <<lightgreen|{{amount}}>>",
       "modifiers": "Salvage Modifiers ({{name}}): {{amount}}",

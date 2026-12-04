@@ -323,10 +323,13 @@ export const updateWebRuneBlessingHTML = (bless: BlessingRuneType) => {
 
   const { levels, offerings } = maxBlessingLevelPurchaseInformation(bless, player.offerings)
 
-  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingTNL`).innerHTML = i18next.t('runes.TNL', {
-    levelAmount: levels,
-    offerings: format(offerings, 2, false)
-  })
+  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingTNL`).innerHTML = i18next.t(
+    getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels') ? 'runes.nextLevelAt' : 'runes.TNL',
+    {
+      levelAmount: levels,
+      offerings: format(offerings, 2, false)
+    }
+  )
 }
 
 export const updateMobileRuneBlessingHTML = (bless: BlessingRuneType) => {
@@ -359,10 +362,13 @@ export const updateMobileRuneBlessingHTML = (bless: BlessingRuneType) => {
   )
 
   const { levels, offerings } = maxBlessingLevelPurchaseInformation(bless, player.offerings)
-  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingCost`).innerHTML = i18next.t('runes.TNL', {
-    levelAmount: format(levels, 0, true),
-    offerings: format(offerings, 0, true)
-  })
+  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingCost`).innerHTML = i18next.t(
+    getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels') ? 'runes.nextLevelAt' : 'runes.TNL',
+    {
+      levelAmount: format(levels, 0, true),
+      offerings: format(offerings, 0, true)
+    }
+  )
 }
 
 export const updateRuneBlessingHTML = (bless: BlessingRuneType) => {
