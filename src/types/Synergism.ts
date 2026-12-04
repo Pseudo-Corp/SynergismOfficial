@@ -255,12 +255,9 @@ export interface Player {
   autoResearchMode: 'cheapest' | 'manual'
   autoResearch: number
   autoSacrificeRune: RuneType | null
-  autoRuneOfferingPercentage: number
-  autoRuneOfferingPool: Decimal
   autoRuneTargets: boolean[]
   autoBlessingTargets: boolean[]
   autoSpiritTargets: boolean[]
-  autoRuneUseOfferingBalance: boolean
   sacrificeTimer: number
 
   antSacrificeTimer: number

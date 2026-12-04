@@ -10,6 +10,7 @@ import { DOMCacheGetOrSet } from './Cache/DOM'
 import { calculateSalvageRuneEXPMultiplier } from './Calculate'
 import { resetTiers } from './Reset'
 import { type AutoRuneTarget, createAutoTargetToggle, getRuneTotalLevel, runes, RuneType } from './Runes'
+import { getShopUpgradeEffects } from './Shop'
 import { spritePlaceholder } from './SpriteSheets'
 import { format, formatAsPercentIncrease, player } from './Synergism'
 import { Tabs } from './Tabs'
@@ -203,7 +204,7 @@ const computeOfferingsToLevel = (bless: BlessingRuneType, level: number, runeEXP
 }
 
 export const buyBlessingLevels = (blessing: BlessingRuneType, budget: Decimal) => {
-  if (!player.unlocks.blessings) {
+  if (!player.unlocks.blessings || getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
     return
   }
 
@@ -279,6 +280,10 @@ const maxBlessingLevelPurchaseInformation = (bless: BlessingRuneType, budget: De
   }
 
   const runeEXPPerOffering = getRuneBlessingEXPPerOffering(bless)
+  if (getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
+    const expRequired = computeEXPToLevel(bless, player.blessingLevels[bless] + 1)
+    return { levels: 1, expRequired, offerings: Decimal.max(1, expRequired.div(runeEXPPerOffering).ceil()) }
+  }
   const totalEXPAvailable = budget.times(runeEXPPerOffering).add(player.blessingEXP[bless])
   const levelsPerOOM = runeBlessings[bless].levelsPerOOM
   const costCoeff = runeBlessings[bless].costCoefficient

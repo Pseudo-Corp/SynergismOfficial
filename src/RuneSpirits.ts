@@ -7,6 +7,7 @@ import { challenge15CorruptionEffect } from './Corruptions'
 import { resetTiers } from './Reset'
 import { type BlessingRuneType, blessingRuneTypes, runeBlessings } from './RuneBlessings'
 import { type AutoRuneTarget, createAutoTargetToggle, getRuneTotalLevel, runes, RuneType } from './Runes'
+import { getShopUpgradeEffects } from './Shop'
 import { spritePlaceholder } from './SpriteSheets'
 import { format, formatAsPercentIncrease, player } from './Synergism'
 import { Tabs } from './Tabs'
@@ -179,7 +180,7 @@ const computeOfferingsToLevel = (spirit: BlessingRuneType, level: number, runeEX
 }
 
 export const buySpiritLevels = (spirit: BlessingRuneType, budget: Decimal) => {
-  if (!player.unlocks.spirits) {
+  if (!player.unlocks.spirits || getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
     return
   }
 
@@ -253,6 +254,10 @@ const maxSpiritLevelPurchaseInformation = (spirit: BlessingRuneType, budget: Dec
   }
 
   const runeEXPPerOffering = getRuneSpiritEXPPerOffering(spirit)
+  if (getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
+    const expRequired = computeEXPToLevel(spirit, player.spiritLevels[spirit] + 1)
+    return { levels: 1, expRequired, offerings: Decimal.max(1, expRequired.div(runeEXPPerOffering).ceil()) }
+  }
   const totalEXPAvailable = budget.times(runeEXPPerOffering).add(player.spiritEXP[spirit])
   const levelsPerOOM = runeSpirits[spirit].levelsPerOOM
   const costCoeff = runeSpirits[spirit].costCoefficient

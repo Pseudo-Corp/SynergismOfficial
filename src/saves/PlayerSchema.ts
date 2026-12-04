@@ -764,8 +764,6 @@ export const playerSchema = z.object({
   autoSacrificeRune: z.number().nullable()
     .transform((rune) => rune !== null && rune in runes ? rune : null)
     .default(() => blankSave.autoSacrificeRune),
-  autoRuneOfferingPercentage: z.number().default(() => blankSave.autoRuneOfferingPercentage),
-  autoRuneOfferingPool: decimalSchema.prefault(() => blankSave.autoRuneOfferingPool),
   autoRuneTargets: z.boolean().array()
     .transform((array) => arrayExtendGeneral(array, blankSave.autoRuneTargets))
     .default(() => [...blankSave.autoRuneTargets]),
@@ -775,7 +773,6 @@ export const playerSchema = z.object({
   autoSpiritTargets: z.boolean().array()
     .transform((array) => arrayExtendGeneral(array, blankSave.autoSpiritTargets))
     .default(() => [...blankSave.autoSpiritTargets]),
-  autoRuneUseOfferingBalance: z.boolean().default(() => blankSave.autoRuneUseOfferingBalance),
   sacrificeTimer: z.number().default(() => blankSave.sacrificeTimer),
 
   antSacrificeTimer: z.number().default(() => blankSave.antSacrificeTimer),

@@ -36,12 +36,12 @@ import { getRedAmbrosiaUpgradeEffects } from './RedAmbrosiaUpgrades'
 import { Seed, seededRandom } from './RNG'
 import { blessingAutoTarget, blessingRuneTypes } from './RuneBlessings'
 import {
-  addOfferings,
+  allRuneTypes,
+  type AutoRuneTarget,
   buyCheapestRuneLevels,
-  getAutoRuneTypes,
-  isAutoBlessingsActive,
-  isAutoSpiritsActive,
-  runeAutoTarget
+  canAutoSacrificeRune,
+  runeAutoTarget,
+  runes
 } from './Runes'
 import { spiritAutoTarget } from './RuneSpirits'
 import { getShopUpgradeEffects, useConsumable } from './Shop'
@@ -524,7 +524,7 @@ export const automaticTools = (input: AutoToolInput, time: number, globalSpeedMu
       // As well as cube upgrade 1x2 (2).
       G.autoOfferingCounter += time
       // Any time this exceeds 1 it adds an offering
-      addOfferings(Math.floor(G.autoOfferingCounter))
+      player.offerings = player.offerings.add(Math.floor(G.autoOfferingCounter))
       G.autoOfferingCounter %= 1
       break
     case 'runeSacrifice':
@@ -532,28 +532,57 @@ export const automaticTools = (input: AutoToolInput, time: number, globalSpeedMu
       player.sacrificeTimer += time
       if (
         player.sacrificeTimer >= calculateAutoSacrificeInterval()
-        && (player.offerings.gt(new Decimal()) || player.autoRuneOfferingPool.gt(new Decimal()))
+        && player.offerings.gt(new Decimal())
       ) {
         if (player.autoBuyFragment && player.highestSingularityCount >= 40) {
           buyAllTalismanResources()
         }
 
-        const spent = buyCheapestRuneLevels(
-          [
-            ...(isAutoBlessingsActive()
-              ? blessingRuneTypes.filter((rune) => player.autoBlessingTargets[rune]).map(blessingAutoTarget)
-              : []),
-            ...(isAutoSpiritsActive()
-              ? blessingRuneTypes.filter((rune) => player.autoSpiritTargets[rune]).map(spiritAutoTarget)
-              : []),
-            ...getAutoRuneTypes().map(runeAutoTarget)
-          ],
-          player.autoRuneUseOfferingBalance ? player.offerings : player.autoRuneOfferingPool
-        )
-        if (player.autoRuneUseOfferingBalance) {
-          player.offerings = Decimal.max(0, player.offerings.sub(spent))
+        if (getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
+          const targets: AutoRuneTarget[] = []
+          for (const rune of allRuneTypes) {
+            if (runes[rune].isUnlocked()) {
+              targets.push(runeAutoTarget(rune))
+            }
+          }
+          for (const rune of blessingRuneTypes) {
+            if (player.unlocks.blessings) {
+              targets.push(blessingAutoTarget(rune))
+            }
+            if (player.unlocks.spirits) {
+              targets.push(spiritAutoTarget(rune))
+            }
+          }
+          for (const target of targets) {
+            const exp = player.offerings.times(target.expPerOffering)
+            if (exp.gt(target.exp)) {
+              target.setEXP(exp)
+            }
+          }
         } else {
-          player.autoRuneOfferingPool = Decimal.max(0, player.autoRuneOfferingPool.sub(spent))
+          const autoBlessings = player.highestSingularityCount >= 15 && player.toggles[36] && player.unlocks.blessings
+          const autoSpirits = player.highestSingularityCount >= 15 && player.toggles[37] && player.unlocks.spirits
+          const targets: AutoRuneTarget[] = []
+          for (const rune of blessingRuneTypes) {
+            if (autoBlessings && player.autoBlessingTargets[rune]) {
+              targets.push(blessingAutoTarget(rune))
+            }
+            if (autoSpirits && player.autoSpiritTargets[rune]) {
+              targets.push(spiritAutoTarget(rune))
+            }
+          }
+          if (player.toggles[44]) {
+            if (player.cubeUpgrades[20] === 1) {
+              for (const rune of allRuneTypes) {
+                if (canAutoSacrificeRune(rune) && player.autoRuneTargets[rune]) {
+                  targets.push(runeAutoTarget(rune))
+                }
+              }
+            } else if (player.autoSacrificeRune !== null && canAutoSacrificeRune(player.autoSacrificeRune)) {
+              targets.push(runeAutoTarget(player.autoSacrificeRune))
+            }
+          }
+          player.offerings = Decimal.max(0, player.offerings.sub(buyCheapestRuneLevels(targets, player.offerings)))
         }
         player.sacrificeTimer = 0
       }

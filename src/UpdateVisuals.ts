@@ -1098,7 +1098,6 @@ const updateOfferingAndSalvageText = () => {
       offerings: format(player.offerings, 0, true, false)
     }
   )
-  DOMCacheGetOrSet('autoRuneOfferingPool').textContent = format(player.autoRuneOfferingPool, 0, true, false)
 
   const calculateSalvage = calculateTotalSalvage()
   const calculateRecycle = calculateSalvageRuneEXPMultiplier()

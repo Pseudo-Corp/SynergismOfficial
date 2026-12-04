@@ -873,6 +873,10 @@ const maxRuneLevelPurchaseInformation = (rune: RuneType, budget: Decimal) => {
   }
 
   const runeEXPPerOffering = getRuneEXPPerOffering(rune)
+  if (getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
+    const expRequired = computeEXPToLevel(rune, player.runeLevels[rune] + 1)
+    return { levels: 1, expRequired, offerings: Decimal.max(1, expRequired.div(runeEXPPerOffering).ceil()) }
+  }
   const totalEXPAvailable = budget.times(runeEXPPerOffering).add(player.runeEXP[rune])
   const levelsPerOOM = getLevelsPerOOM(rune)
   const costCoeff = runes[rune].costCoefficient
@@ -1144,11 +1148,12 @@ export const buyCheapestRuneLevels = (targets: AutoRuneTarget[], budget: Decimal
     target.level = level
   }
 
-  levelsAtLogPrice(low).forEach((level, i) => {
-    if (level > targets[i].level) {
-      buyLevel(targets[i], level)
+  const levelsAtLowestPrice = levelsAtLogPrice(low)
+  for (let i = 0; i < targets.length; i++) {
+    if (levelsAtLowestPrice[i] > targets[i].level) {
+      buyLevel(targets[i], levelsAtLowestPrice[i])
     }
-  })
+  }
 
   const cheapestAffordableTarget = () => {
     let cheapest: AutoRuneTarget | undefined
@@ -1167,56 +1172,20 @@ export const buyCheapestRuneLevels = (targets: AutoRuneTarget[], budget: Decimal
     buyLevel(target, target.level + 1)
   }
 
-  targets.forEach((target, i) => {
-    if (target.level > startingLevels[i]) {
-      target.setEXP(target.exp)
+  for (let i = 0; i < targets.length; i++) {
+    if (targets[i].level > startingLevels[i]) {
+      targets[i].setEXP(targets[i].exp)
     }
-  })
+  }
   return budget.sub(remaining)
 }
 
-export const getAutoRuneTypes = () => {
-  if (!player.toggles[44]) {
-    return []
-  }
-  if (player.cubeUpgrades[20] === 1) {
-    return allRuneTypes.filter((rune) => canAutoSacrificeRune(rune) && player.autoRuneTargets[rune])
-  }
-  return player.autoSacrificeRune !== null && canAutoSacrificeRune(player.autoSacrificeRune)
-    ? [player.autoSacrificeRune]
-    : []
-}
-
-export const isAutoBlessingsActive = () => {
-  return player.highestSingularityCount >= 15 && player.toggles[36] && player.unlocks.blessings
-}
-
-export const isAutoSpiritsActive = () => {
-  return player.highestSingularityCount >= 15 && player.toggles[37] && player.unlocks.spirits
-}
-
-export const getOwnedOfferings = () => {
-  return player.offerings.add(player.autoRuneOfferingPool)
-}
-
-export const addOfferings = (amount: Decimal | number) => {
-  const reserved = !player.autoRuneUseOfferingBalance
-      && getShopUpgradeEffects('offeringAuto', 'autoRune')
-      && (getAutoRuneTypes().length > 0
-        || (isAutoBlessingsActive() && player.autoBlessingTargets.includes(true))
-        || (isAutoSpiritsActive() && player.autoSpiritTargets.includes(true)))
-    ? Decimal.floor(new Decimal(amount).times(player.autoRuneOfferingPercentage / 100))
-    : new Decimal()
-  player.autoRuneOfferingPool = player.autoRuneOfferingPool.add(reserved)
-  player.offerings = player.offerings.add(new Decimal(amount).sub(reserved))
-}
-
 export const resetOfferings = () => {
-  addOfferings(calculateOfferings())
+  player.offerings = player.offerings.add(calculateOfferings())
 }
 
 export const sacrificeOfferings = (rune: RuneType, budget: Decimal) => {
-  if (!runes[rune].isUnlocked()) {
+  if (!runes[rune].isUnlocked() || getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
     return
   }
 

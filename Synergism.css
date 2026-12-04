@@ -2882,52 +2882,6 @@ p#prestigehotkeys {
     margin: 0;
 }
 
-.labeledBorder {
-    padding: 4px 8px 8px;
-    border: 2px solid var(--silver-color);
-}
-
-.labeledBorder > legend {
-    padding: 0 4px;
-    text-align: left;
-    color: var(--white-color);
-}
-
-#autoRuneSettings {
-    width: fit-content;
-    margin: 5px auto 0;
-}
-
-#autoRuneSettings > button {
-    min-width: 200px;
-    padding: 0 10px;
-    border: 2px solid var(--yellow-color);
-}
-
-#autoRuneOfferingReserve {
-    display: grid;
-    grid-template-columns: 24px 8em auto;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    margin: 6px auto 0;
-}
-
-#autoRuneOfferingReserve > img {
-    width: 24px;
-    height: 24px;
-}
-
-#autoRuneOfferingPool {
-    text-align: left;
-    font-variant-numeric: tabular-nums;
-}
-
-#autoRuneWithdrawOfferings {
-    padding: 0 10px;
-    border: 2px solid var(--yellow-color);
-}
-
 #runeDetails,
 #runeBlessings,
 #runeSpirits {
@@ -12826,6 +12780,17 @@ html[data-offering-auto="false"] .offeringAuto {
 html[data-auto-rune-targets="true"] .autoRuneTargetToggle,
 html[data-auto-divinity-targets="true"] .autoDivinityTargetToggle {
     display: block;
+}
+
+html[data-mind-altar="true"] #buyamountoffering,
+html[data-mind-altar="true"] #runeContainer3 .runeBlessingPurchaseSettings,
+html[data-mind-altar="true"] #runeHotkeys,
+html[data-mind-altar="true"] [id$="RuneSacrifice"],
+html[data-mind-altar="true"] [id$="RuneBlessingPurchase"],
+html[data-mind-altar="true"] [id$="RuneSpiritPurchase"],
+html[data-mind-altar="true"] .autoRuneTargetToggle,
+html[data-mind-altar="true"] .autoDivinityTargetToggle {
+    display: none;
 }
 
 .runeTypeElementMobile.autoRuneTargetToggle,

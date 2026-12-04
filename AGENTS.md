@@ -8,6 +8,8 @@
 - Match existing TypeScript/import/naming patterns. Hoist constant objects and arrays to module scope when practical.
 - i18next: Do NOT use applyPostProcessor or enforce a 'lng'.
 - Do NOT use a MutationObserver.
+- Do NOT use `.filter().map()`. Please use `.reduce()` or a for loop instead.
+- Do NOT use a `.forEach()`, just use a for loop. 
 
 ## Platform-Specific Code
 

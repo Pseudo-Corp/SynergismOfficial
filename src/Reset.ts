@@ -653,7 +653,6 @@ export const reset = (
     }
     player.particleBuildings = [0, 0, 0, 0, 0]
     player.offerings = new Decimal()
-    player.autoRuneOfferingPool = new Decimal()
     player.crystalUpgrades = [0, 0, 0, 0, 0, 0, 0, 0]
 
     resetRunes('ascension')
@@ -1162,11 +1161,9 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.tesseractbuyamount = player.tesseractbuyamount
   hold.shoptoggles = player.shoptoggles
   hold.autoSacrificeRune = player.autoSacrificeRune
-  hold.autoRuneOfferingPercentage = player.autoRuneOfferingPercentage
   hold.autoRuneTargets = [...player.autoRuneTargets]
   hold.autoBlessingTargets = [...player.autoBlessingTargets]
   hold.autoSpiritTargets = [...player.autoSpiritTargets]
-  hold.autoRuneUseOfferingBalance = player.autoRuneUseOfferingBalance
   hold.autoBuyFragment = player.autoBuyFragment
   hold.autoFortifyToggle = player.autoFortifyToggle
   hold.autoResearchToggle = player.autoResearchToggle

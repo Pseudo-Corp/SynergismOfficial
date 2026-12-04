@@ -192,7 +192,6 @@ import {
   autoCubeUpgradesToggle,
   autoPlatonicUpgradesToggle,
   buyAmountTypes,
-  setAutoRuneOfferingPercentage,
   toggleAscStatPerSecond,
   toggleauto,
   toggleAutoAscendResetActive,
@@ -205,7 +204,6 @@ import {
   toggleAutoReincarnateMode,
   toggleAutoResearch,
   toggleAutoResearchMode,
-  toggleAutoRuneOfferingBalance,
   toggleAutoTesseracts,
   toggleAutoTranscendMode,
   toggleBlueberryLoadoutmode,
@@ -221,8 +219,7 @@ import {
   toggleSettings,
   toggleShopConfirmation,
   toggleStatSymbol,
-  updateAutoChallenge,
-  withdrawAutoRuneOfferings
+  updateAutoChallenge
 } from './Toggles'
 import type { OneToFive, resetNames, ZeroToFour } from './types/Synergism'
 import {
@@ -1255,9 +1252,6 @@ export const generateEventHandlers = () => {
   // RUNES TAB [And all corresponding subtabs]
   // Part 0: Upper UI portion
   // Auto sacrifice toggle button
-  DOMCacheGetOrSet('toggleAutoRuneOfferingBalance').addEventListener('click', () => toggleAutoRuneOfferingBalance())
-  DOMCacheGetOrSet('autoRuneOfferingPercentageButton').addEventListener('click', () => setAutoRuneOfferingPercentage())
-  DOMCacheGetOrSet('autoRuneWithdrawOfferings').addEventListener('click', () => withdrawAutoRuneOfferings())
 
   // RUNES TAB
 

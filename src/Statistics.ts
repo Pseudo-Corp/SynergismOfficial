@@ -180,13 +180,7 @@ import { getPurpleAmbrosiaUpgradeEffects } from './PurpleAmbrosiaUpgrades'
 import { getGlobalBonus, getPersonalBonus, getQuarkSourceMultiplier } from './Quark'
 import { getRedAmbrosiaUpgradeEffects } from './RedAmbrosiaUpgrades'
 import { getRuneBlessingEffect } from './RuneBlessings'
-import {
-  firstFiveEffectiveRuneLevelMult,
-  getOwnedOfferings,
-  getRuneEffects,
-  RuneType,
-  SIEffectiveRuneLevelMult
-} from './Runes'
+import { firstFiveEffectiveRuneLevelMult, getRuneEffects, RuneType, SIEffectiveRuneLevelMult } from './Runes'
 import { getRuneSpiritEffect } from './RuneSpirits'
 import { getShopUpgradeEffects } from './Shop'
 import {
@@ -2415,7 +2409,7 @@ export const allObtainiumStats: DecimalStatLineCategory = {
         if (!player.singularityChallenges.taxmanLastStand.enabled) {
           return 1
         }
-        const offeringDigits = digitCount(getOwnedOfferings())
+        const offeringDigits = digitCount(player.offerings)
         return Math.pow(2.5, -Math.min(500, offeringDigits)) // Taxman Debuff
       },
       color: 'var(--red-color)'
@@ -2474,7 +2468,7 @@ export const allObtainiumStatsProduct = () =>
     .mul(1 / calculateSingularityDebuff('Obtainium'))
     .mul(
       player.singularityChallenges.taxmanLastStand.enabled
-        ? Math.pow(2.5, -Math.min(500, digitCount(getOwnedOfferings())))
+        ? Math.pow(2.5, -Math.min(500, digitCount(player.offerings)))
         : 1
     )
 

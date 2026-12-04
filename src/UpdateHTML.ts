@@ -408,6 +408,10 @@ export const revealStuff = () => {
   document.documentElement.dataset.offeringAuto = // Auto Offering Shop Purchase
     getShopUpgradeEffects('offeringAuto', 'autoRune') ? 'true' : 'false'
 
+  document.documentElement.dataset.mindAltar = getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')
+    ? 'true'
+    : 'false'
+
   document.documentElement.dataset.autoRuneTargets =
     getShopUpgradeEffects('offeringAuto', 'autoRune') && player.cubeUpgrades[20] === 1 ? 'true' : 'false'
 

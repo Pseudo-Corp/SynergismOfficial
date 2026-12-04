@@ -1,4 +1,3 @@
-import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
 import {
   awardUngroupedAchievement,
@@ -36,7 +35,6 @@ import { updateTalismanInventory } from './Talismans'
 import { settingSymbols } from './Themes'
 import type { BuildingBuyAmount, BuildingSubtab, Player } from './types/Synergism'
 import { Alert, challengeExit, Confirm, createFitties, Prompt, updateChallengeDisplay } from './UpdateHTML'
-import { visualUpdateRunes } from './UpdateVisuals'
 import { Globals as G } from './Variables'
 
 export const buyAmountPlayerKeys = {
@@ -405,7 +403,7 @@ export const toggleAutoSacrificeRune = (rune: RuneType) => {
   updateAutoSacrificeRuneHighlight()
 }
 
-export const updateAutoRuneSettingsButtons = () => {
+export const updateAutoTargetToggles = () => {
   for (const rune of allRuneTypes) {
     updateAutoTargetToggle(`${runes[rune].key}RuneAuto`, player.autoRuneTargets[rune])
   }
@@ -413,48 +411,6 @@ export const updateAutoRuneSettingsButtons = () => {
     updateAutoTargetToggle(`${runes[rune].key}RuneBlessingAuto`, player.autoBlessingTargets[rune])
     updateAutoTargetToggle(`${runes[rune].key}RuneSpiritAuto`, player.autoSpiritTargets[rune])
   }
-  DOMCacheGetOrSet('toggleAutoRuneOfferingBalance').textContent = i18next.t(
-    player.autoRuneUseOfferingBalance ? 'runes.autoSpendAllOfferings' : 'runes.autoOnlyReservedOfferings'
-  )
-  const percentageButton = DOMCacheGetOrSet('autoRuneOfferingPercentageButton')
-  percentageButton.textContent = i18next.t('runes.autoOfferingPercentage', {
-    x: player.autoRuneOfferingPercentage
-  })
-  percentageButton.style.display = player.autoRuneUseOfferingBalance ? 'none' : ''
-  DOMCacheGetOrSet('autoRuneOfferingReserve').style.display = player.autoRuneUseOfferingBalance ? 'none' : ''
-}
-
-export const withdrawAutoRuneOfferings = () => {
-  player.offerings = player.offerings.add(player.autoRuneOfferingPool)
-  player.autoRuneOfferingPool = new Decimal()
-  visualUpdateRunes()
-}
-
-export const toggleAutoRuneOfferingBalance = () => {
-  player.autoRuneUseOfferingBalance = !player.autoRuneUseOfferingBalance
-  if (player.autoRuneUseOfferingBalance) {
-    withdrawAutoRuneOfferings()
-  }
-  updateAutoRuneSettingsButtons()
-}
-
-export const setAutoRuneOfferingPercentage = async (): Promise<void> => {
-  const amount = await Prompt(i18next.t('runes.autoOfferingPercentagePrompt'))
-
-  if (amount === null) {
-    return
-  }
-
-  const rawPercentage = Number(amount.endsWith('%') ? amount.slice(0, -1) : amount)
-
-  if (!Number.isInteger(rawPercentage)) {
-    return Alert(i18next.t('general.validation.finiteInt'))
-  } else if (rawPercentage < 0 || rawPercentage > 100) {
-    return Alert(i18next.t('toggles.percentBetweenInclusive', { x: 0, y: 100 }))
-  }
-
-  player.autoRuneOfferingPercentage = rawPercentage
-  updateAutoRuneSettingsButtons()
 }
 
 export const toggleAutoBuyFragment = () => {

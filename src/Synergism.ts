@@ -122,7 +122,6 @@ import {
 import {
   allRuneTypes,
   generateRunesHTML,
-  getOwnedOfferings,
   getRuneEffects,
   runes,
   RuneType,
@@ -158,7 +157,7 @@ import {
   toggleChallenges,
   toggleShops,
   updateAutoChallenge,
-  updateAutoRuneSettingsButtons
+  updateAutoTargetToggles
 } from './Toggles'
 import { type OneToFive, type Player, type resetNames, type ZeroToFour } from './types/Synergism'
 import {
@@ -550,6 +549,7 @@ export const player: Player = {
     cashGrab: 0,
     shopTalisman: 0,
     shopMindPalace: 0,
+    shopFreeRuneLevels: 0,
     seasonPass: 0,
     challengeExtension: 0,
     challengeTome: 0,
@@ -659,12 +659,9 @@ export const player: Player = {
   autoResearchMode: 'manual',
   autoResearch: 0,
   autoSacrificeRune: null,
-  autoRuneOfferingPercentage: 100,
-  autoRuneOfferingPool: new Decimal(),
   autoRuneTargets: [true, true, true, true, true, true, true, true, true, true],
   autoBlessingTargets: [true, true, true, true, true],
   autoSpiritTargets: [true, true, true, true, true],
-  autoRuneUseOfferingBalance: false,
   sacrificeTimer: 0,
 
   antSacrificeTimer: 0,
@@ -3568,9 +3565,8 @@ export const updateAll = (): void => {
     )
   }
 
-  const ownedOfferings = getOwnedOfferings()
-  if (ownedOfferings.greaterThan(player.maxOfferings)) {
-    player.maxOfferings = ownedOfferings
+  if (player.offerings.greaterThan(player.maxOfferings)) {
+    player.maxOfferings = new Decimal(player.offerings)
   }
   if (player.obtainium.greaterThan(player.maxObtainium)) {
     player.maxObtainium = new Decimal(player.obtainium)
@@ -3789,7 +3785,9 @@ const tack = (dt: number) => {
     addTimers('purpleReactor', dt)
 
     // Triggers automatic rune sacrifice (adds milliseconds to payload timer)
-    if (getShopUpgradeEffects('offeringAuto', 'autoRune')) {
+    if (
+      getShopUpgradeEffects('offeringAuto', 'autoRune') || getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')
+    ) {
       automaticTools('runeSacrifice', dt)
     }
 
@@ -4201,7 +4199,7 @@ export const reloadShit = async (ignoreOfflineProgress = false, saveOverride?: s
   player.corruptions.ascensionLevel = Math.min(player.corruptions.ascensionLevel, player.corruptions.used)
   corruptionStatsUpdate()
   renderAutoAscendRules()
-  updateAutoRuneSettingsButtons()
+  updateAutoTargetToggles()
 
   updateTokens()
   refundOvercapResearches()
