@@ -349,6 +349,10 @@ const shopSections = [
         tiers: [{ key: 'shopMindPalace', icon: 'Pictures/Default/ShopMindPalace.png' }]
       },
       {
+        id: 'shopFreeRuneLevels',
+        tiers: [{ key: 'shopFreeRuneLevels', icon: 'Pictures/Default/ShopMindAltar.png' }]
+      },
+      {
         id: 'shopCorruptionScalingReduction',
         tiers: [{ key: 'shopCorruptionScalingReduction', icon: 'Pictures/Default/ShopCorruptionScalingReduction.png' }]
       },

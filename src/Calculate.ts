@@ -981,7 +981,9 @@ const runOfflineProgress = async (forceTime: number, fromTips: boolean, generati
     // Auto Offerings
     automaticTools('addOfferings', timeTick)
     // Auto Rune Sacrifice Stuff
-    if (player.autoSacrificeToggle && getShopUpgradeEffects('offeringAuto', 'autoRune')) {
+    if (
+      getShopUpgradeEffects('offeringAuto', 'autoRune') || getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')
+    ) {
       automaticTools('runeSacrifice', timeTick)
     }
 

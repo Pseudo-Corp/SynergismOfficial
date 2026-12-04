@@ -862,10 +862,8 @@ const computeOfferingsToLevel = (rune: RuneType, level: number, runeEXPPerOfferi
   return Decimal.max(1, computeEXPLeftToLevel(rune, level).div(runeEXPPerOffering).ceil())
 }
 
-// For some dumb reason that old Platonic might be able to explain, 'MAX' was defined to
-// be 100,000 levels. This retroactively corrects the display logic.
 const getRuneBuyLimit = () => {
-  return player.offeringbuyamount === 100000 ? Number.POSITIVE_INFINITY : player.offeringbuyamount
+  return player.offeringbuyamount === 'max' ? Number.POSITIVE_INFINITY : 1
 }
 
 // Gives levels to buy, total EXP to that level, and offerings required to reach that level
@@ -875,6 +873,10 @@ const maxRuneLevelPurchaseInformation = (rune: RuneType, budget: Decimal) => {
   }
 
   const runeEXPPerOffering = getRuneEXPPerOffering(rune)
+  if (getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
+    const expRequired = computeEXPToLevel(rune, player.runeLevels[rune] + 1)
+    return { levels: 1, expRequired, offerings: Decimal.max(1, expRequired.div(runeEXPPerOffering).ceil()) }
+  }
   const totalEXPAvailable = budget.times(runeEXPPerOffering).add(player.runeEXP[rune])
   const levelsPerOOM = getLevelsPerOOM(rune)
   const costCoeff = runes[rune].costCoefficient
@@ -960,10 +962,13 @@ export const updateWebRuneHTML = (rune: RuneType) => {
   })
 
   const { levels, offerings } = maxRuneLevelPurchaseInformation(rune, player.offerings)
-  DOMCacheGetOrSet(`${runes[rune].key}RuneTNL`).innerHTML = i18next.t('runes.TNL', {
-    levelAmount: format(levels, 0, true),
-    offerings: format(offerings, 2, false)
-  })
+  DOMCacheGetOrSet(`${runes[rune].key}RuneTNL`).innerHTML = i18next.t(
+    getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels') ? 'runes.nextLevelAt' : 'runes.TNL',
+    {
+      levelAmount: format(levels, 0, true),
+      offerings: format(offerings, 2, false)
+    }
+  )
 }
 
 export const updateMobileRuneHTML = (rune: RuneType) => {
@@ -990,10 +995,13 @@ export const updateMobileRuneHTML = (rune: RuneType) => {
   DOMCacheGetOrSet(`${runes[rune].key}RuneEffects`).innerHTML = runes[rune].effectsDescription()
 
   const { levels, offerings } = maxRuneLevelPurchaseInformation(rune, player.offerings)
-  DOMCacheGetOrSet(`${runes[rune].key}RuneCost`).innerHTML = i18next.t('runes.TNL', {
-    levelAmount: format(levels, 0, true),
-    offerings: format(offerings, 0, true)
-  })
+  DOMCacheGetOrSet(`${runes[rune].key}RuneCost`).innerHTML = i18next.t(
+    getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels') ? 'runes.nextLevelAt' : 'runes.TNL',
+    {
+      levelAmount: format(levels, 0, true),
+      offerings: format(offerings, 0, true)
+    }
+  )
 }
 
 export const updateRuneHTML = (rune: RuneType) => {
@@ -1081,17 +1089,114 @@ export function resetRunes (tier: keyof typeof resetTiers) {
   }
 }
 
+export interface AutoRuneTarget {
+  levelsPerOOM: number
+  costCoefficient: Decimal
+  expPerOffering: Decimal
+  level: number
+  exp: Decimal
+  setEXP: (exp: Decimal) => void
+}
+
+export const runeAutoTarget = (rune: RuneType): AutoRuneTarget => ({
+  levelsPerOOM: getLevelsPerOOM(rune),
+  costCoefficient: runes[rune].costCoefficient,
+  expPerOffering: getRuneEXPPerOffering(rune),
+  level: player.runeLevels[rune],
+  exp: player.runeEXP[rune],
+  setEXP: (exp) => {
+    player.runeEXP[rune] = exp
+    updateLevelsFromEXP(rune)
+    updateRuneLevelAchievementProgress()
+  }
+})
+
+const autoTargetEXPToLevel = (target: AutoRuneTarget, level: number) => {
+  return target.costCoefficient.times(Decimal.pow(10, level / target.levelsPerOOM).minus(1))
+}
+
+const autoTargetOfferingsToLevel = (target: AutoRuneTarget, level: number) => {
+  return Decimal.max(1, autoTargetEXPToLevel(target, level).sub(target.exp).div(target.expPerOffering).ceil())
+}
+
+export const buyCheapestRuneLevels = (targets: AutoRuneTarget[], budget: Decimal) => {
+  const startingLevels = targets.map((target) => target.level)
+  const logPriceOffsets = targets.map((target) =>
+    Decimal.log10(target.expPerOffering)
+    - Decimal.log10(target.costCoefficient)
+    - Math.log10(1 - Math.pow(10, -1 / target.levelsPerOOM))
+  )
+  const levelsAtLogPrice = (logPrice: number) =>
+    targets.map((target, i) =>
+      Math.max(target.level, Math.floor(target.levelsPerOOM * (logPrice + logPriceOffsets[i])))
+    )
+  const costOfLevels = (levels: number[]) =>
+    targets.reduce(
+      (cost, target, i) => levels[i] > target.level ? cost.add(autoTargetOfferingsToLevel(target, levels[i])) : cost,
+      new Decimal()
+    )
+
+  let low = Math.min(...targets.map((target, i) => target.level / target.levelsPerOOM - logPriceOffsets[i]))
+  let high = Decimal.log10(budget)
+  for (let i = 0; i < 50 && high > low; i++) {
+    const mid = (low + high) / 2
+    if (costOfLevels(levelsAtLogPrice(mid)).lte(budget)) {
+      low = mid
+    } else {
+      high = mid
+    }
+  }
+
+  let remaining = budget
+  const buyLevel = (target: AutoRuneTarget, level: number) => {
+    remaining = remaining.sub(autoTargetOfferingsToLevel(target, level))
+    target.exp = Decimal.max(target.exp, autoTargetEXPToLevel(target, level))
+    target.level = level
+  }
+
+  const levelsAtLowestPrice = levelsAtLogPrice(low)
+  for (let i = 0; i < targets.length; i++) {
+    if (levelsAtLowestPrice[i] > targets[i].level) {
+      buyLevel(targets[i], levelsAtLowestPrice[i])
+    }
+  }
+
+  const cheapestAffordableTarget = () => {
+    let cheapest: AutoRuneTarget | undefined
+    let cheapestCost = remaining
+    for (const target of targets) {
+      const cost = autoTargetOfferingsToLevel(target, target.level + 1)
+      if (cost.lte(cheapestCost)) {
+        cheapest = target
+        cheapestCost = cost
+      }
+    }
+    return cheapest
+  }
+
+  for (let target = cheapestAffordableTarget(); target !== undefined; target = cheapestAffordableTarget()) {
+    buyLevel(target, target.level + 1)
+  }
+
+  for (let i = 0; i < targets.length; i++) {
+    if (targets[i].level > startingLevels[i]) {
+      targets[i].setEXP(targets[i].exp)
+    }
+  }
+  return budget.sub(remaining)
+}
+
 export const resetOfferings = () => {
   player.offerings = player.offerings.add(calculateOfferings())
 }
 
-export const sacrificeOfferings = (rune: RuneType, budget: Decimal, auto = false) => {
-  if (!runes[rune].isUnlocked()) {
+export const sacrificeOfferings = (rune: RuneType, budget: Decimal) => {
+  if (!runes[rune].isUnlocked() || getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
     return
   }
 
   const { expRequired, offerings } = maxRuneLevelPurchaseInformation(rune, budget)
-  if (!auto && offerings.lte(budget)) {
+  if (offerings.lte(budget)) {
     player.runeEXP[rune] = expRequired
     player.offerings = player.offerings.sub(offerings)
   } else {
@@ -1105,6 +1210,36 @@ export const sacrificeOfferings = (rune: RuneType, budget: Decimal, auto = false
   updateLevelsFromEXP(rune)
   updateRuneLevelAchievementProgress()
   player.offerings = Decimal.max(0, player.offerings)
+}
+
+export const updateAutoTargetToggle = (id: string, enabled: boolean) => {
+  const button = DOMCacheGetOrSet(id)
+  button.textContent = i18next.t(enabled ? 'general.autoOnColon' : 'general.autoOffColon')
+  button.style.border = `2px solid ${enabled ? 'var(--green-color)' : 'var(--red-color)'}`
+}
+
+export const createAutoTargetToggle = (
+  id: string,
+  className: string,
+  key: 'autoRuneTargets' | 'autoBlessingTargets' | 'autoSpiritTargets',
+  index: number
+) => {
+  const button = document.createElement('button')
+  button.id = id
+  button.className = className
+  button.addEventListener('click', () => {
+    player[key][index] = !player[key][index]
+    updateAutoTargetToggle(id, player[key][index])
+  })
+  return button
+}
+
+export const buyAllRuneLevels = (budget: Decimal) => {
+  const runesToBuy = allRuneTypes.filter(canAutoSacrificeRune)
+  const budgetPerRune = Decimal.floor(budget.div(runesToBuy.length))
+  for (const rune of runesToBuy) {
+    sacrificeOfferings(rune, budgetPerRune)
+  }
 }
 
 export const generateWebRunesHTML = () => {
@@ -1183,9 +1318,12 @@ export const generateWebRunesHTML = () => {
     sacrificeButton.id = `${key}RuneSacrifice`
     sacrificeButton.setAttribute('i18n', 'general.sacrificeCapital')
     sacrificeButton.textContent = i18next.t('general.sacrificeCapital')
-    sacrificeButton.addEventListener('click', () => sacrificeOfferings(rune, player.offerings, false))
+    sacrificeButton.addEventListener('click', () => sacrificeOfferings(rune, player.offerings))
 
     runesDiv.appendChild(sacrificeButton)
+    runesDiv.appendChild(
+      createAutoTargetToggle(`${key}RuneAuto`, 'runeTypeElement autoRuneTargetToggle', 'autoRuneTargets', rune)
+    )
 
     runeContainer.appendChild(runesDiv)
 
@@ -1316,8 +1454,11 @@ export const generateMobileRunesHTML = () => {
     sacrificeButton.id = `${key}RuneSacrifice`
     sacrificeButton.setAttribute('i18n', 'general.sacrificeCapital')
     sacrificeButton.textContent = i18next.t('general.sacrificeCapital')
-    sacrificeButton.addEventListener('click', () => sacrificeOfferings(rune, player.offerings, false))
+    sacrificeButton.addEventListener('click', () => sacrificeOfferings(rune, player.offerings))
     runesDiv.appendChild(sacrificeButton)
+    runesDiv.appendChild(
+      createAutoTargetToggle(`${key}RuneAuto`, 'runeTypeElementMobile autoRuneTargetToggle', 'autoRuneTargets', rune)
+    )
 
     runeContainer.appendChild(runesDiv)
 

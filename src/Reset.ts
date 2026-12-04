@@ -1160,8 +1160,10 @@ export const singularity = (setSingNumber = -1, exalt?: ResetHistorySingularityE
   hold.offeringbuyamount = player.offeringbuyamount
   hold.tesseractbuyamount = player.tesseractbuyamount
   hold.shoptoggles = player.shoptoggles
-  hold.autoSacrificeToggle = player.autoSacrificeToggle
   hold.autoSacrificeRune = player.autoSacrificeRune
+  hold.autoRuneTargets = [...player.autoRuneTargets]
+  hold.autoBlessingTargets = [...player.autoBlessingTargets]
+  hold.autoSpiritTargets = [...player.autoSpiritTargets]
   hold.autoBuyFragment = player.autoBuyFragment
   hold.autoFortifyToggle = player.autoFortifyToggle
   hold.autoResearchToggle = player.autoResearchToggle

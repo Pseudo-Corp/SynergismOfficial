@@ -582,6 +582,18 @@ const migrations: Migration[] = [
 
       void Alert(i18next.t('versionChangeAnnouncements.v4-4-2-Quarks'))
     }
+  }),
+
+  migration({
+    requires: { autoSacrificeToggle: z.boolean() },
+    migrate: (player, { autoSacrificeToggle }) => {
+      if (!autoSacrificeToggle) {
+        player.toggles[36] = false
+        player.toggles[37] = false
+        player.toggles[44] = false
+        player.autoBuyFragment = false
+      }
+    }
   })
 ]
 

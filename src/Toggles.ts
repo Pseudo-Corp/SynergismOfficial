@@ -32,13 +32,22 @@ import { subTabsInMainTab, Tabs } from './Tabs'
 import { updateBuildingAutomationButtons } from './tabs/buildings'
 import { updateTalismanInventory } from './Talismans'
 import { settingSymbols } from './Themes'
-import type { BuildingBuyAmount, BuildingSubtab, BuyAmount, Player } from './types/Synergism'
+import type { BuildingBuyAmount, BuildingSubtab, Player } from './types/Synergism'
 import { Alert, challengeExit, Confirm, createFitties, Prompt, updateChallengeDisplay } from './UpdateHTML'
 import { Globals as G } from './Variables'
 
-export const buildingBuyAmountTypes = ['coin', 'crystal', 'mythos', 'particle', 'tesseract'] as const
+export const buyAmountPlayerKeys = {
+  coin: 'coinbuyamount',
+  crystal: 'crystalbuyamount',
+  mythos: 'mythosbuyamount',
+  particle: 'particlebuyamount',
+  tesseract: 'tesseractbuyamount',
+  offering: 'offeringbuyamount',
+  blessing: 'runeBlessingBuyAmount',
+  spirit: 'runeSpiritBuyAmount'
+} as const
 
-const buyAmountNames = ['one', 'ten', 'hundred', 'thousand', '10k', '100k']
+export const buyAmountTypes = Object.keys(buyAmountPlayerKeys) as (keyof typeof buyAmountPlayerKeys)[]
 const MONOSPACE_FONT_STORAGE_KEY = 'monospaceFont'
 
 const applyMonospaceFont = (enabled: boolean) => {
@@ -179,36 +188,8 @@ export const toggleChallenges = (
   }
 }
 
-export const toggleOfferingBuyAmount = (quantity: BuyAmount) => {
-  player.offeringbuyamount = quantity
-  const a = buyAmountNames[quantity.toString().length - 1]
-
-  DOMCacheGetOrSet(`offering${a}`).style.backgroundColor = 'var(--green-background-color)'
-  if (quantity !== 1) {
-    DOMCacheGetOrSet('offeringone').style.backgroundColor = ''
-  }
-  if (quantity !== 10) {
-    DOMCacheGetOrSet('offeringten').style.backgroundColor = ''
-  }
-  if (quantity !== 100) {
-    DOMCacheGetOrSet('offeringhundred').style.backgroundColor = ''
-  }
-  if (quantity !== 1000) {
-    DOMCacheGetOrSet('offeringthousand').style.backgroundColor = ''
-  }
-  if (quantity !== 10000) {
-    DOMCacheGetOrSet('offering10k').style.backgroundColor = ''
-  }
-  if (quantity !== 100000) {
-    DOMCacheGetOrSet('offering100k').style.backgroundColor = ''
-  }
-}
-
-export const toggleBuildingBuyAmount = (
-  quantity: BuildingBuyAmount,
-  type: typeof buildingBuyAmountTypes[number]
-) => {
-  player[`${type}buyamount` as const] = quantity
+export const toggleBuyAmount = (quantity: BuildingBuyAmount, type: typeof buyAmountTypes[number]) => {
+  player[buyAmountPlayerKeys[type]] = quantity
   DOMCacheGetOrSet(`${type}one`).style.backgroundColor = quantity === 1 ? 'var(--green-background-color)' : ''
   DOMCacheGetOrSet(`${type}max`).style.backgroundColor = quantity === 'max' ? 'var(--green-background-color)' : ''
 }
@@ -414,26 +395,8 @@ const updateAutoSacrificeRuneHighlight = () => {
   }
 }
 
-export const toggleAutoSacrifice = () => {
-  const el = DOMCacheGetOrSet('toggleautosacrifice')
-  const label = DOMCacheGetOrSet('toggleAutoSacrificeText')
-  if (player.autoSacrificeToggle) {
-    player.autoSacrificeToggle = false
-    label.setAttribute('i18n', 'runes.blessings.autoRuneOff')
-    label.textContent = i18next.t('runes.blessings.autoRuneOff')
-    el.style.border = '2px solid var(--red-color)'
-    player.autoSacrificeRune = null
-  } else {
-    player.autoSacrificeToggle = true
-    label.setAttribute('i18n', 'runes.blessings.autoRuneOn')
-    label.textContent = i18next.t('runes.blessings.autoRuneOn')
-    el.style.border = '2px solid var(--green-color)'
-  }
-  updateAutoSacrificeRuneHighlight()
-}
-
 export const toggleAutoSacrificeRune = (rune: RuneType) => {
-  if (player.autoSacrificeToggle && getShopUpgradeEffects('offeringAuto', 'autoRune')) {
+  if (player.toggles[44] && getShopUpgradeEffects('offeringAuto', 'autoRune')) {
     player.autoSacrificeRune = player.autoSacrificeRune === rune ? null : rune
   }
   updateAutoSacrificeRuneHighlight()
@@ -926,27 +889,6 @@ export const toggleautoopensCubes = (i: number) => {
       }
 
       player.autoOpenPlatonicsCubes = !player.autoOpenPlatonicsCubes
-    }
-  }
-}
-
-export const updateRuneBlessingBuyAmount = (i: number) => {
-  switch (i) {
-    case 1: {
-      const t = Math.floor(Number.parseFloat((DOMCacheGetOrSet('buyRuneBlessingInput') as HTMLInputElement).value)) || 1
-      player.runeBlessingBuyAmount = Math.max(t, 1)
-      DOMCacheGetOrSet('buyRuneBlessingToggle').innerHTML = i18next.t('runes.blessings.buyUpTo', {
-        amount: format(player.runeBlessingBuyAmount)
-      })
-      return
-    }
-    case 2: {
-      const u = Math.floor(Number.parseFloat((DOMCacheGetOrSet('buyRuneSpiritInput') as HTMLInputElement).value)) || 1
-      player.runeSpiritBuyAmount = Math.max(u, 1)
-      DOMCacheGetOrSet('buyRuneSpiritToggleValue').innerHTML = i18next.t('runes.spirits.buyUpTo', {
-        amount: format(player.runeSpiritBuyAmount)
-      })
-      return
     }
   }
 }

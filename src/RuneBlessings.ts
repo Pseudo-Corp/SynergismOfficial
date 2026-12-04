@@ -9,7 +9,8 @@ import {
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import { calculateSalvageRuneEXPMultiplier } from './Calculate'
 import { resetTiers } from './Reset'
-import { getRuneTotalLevel, runes, RuneType } from './Runes'
+import { type AutoRuneTarget, createAutoTargetToggle, getRuneTotalLevel, runes, RuneType } from './Runes'
+import { getShopUpgradeEffects } from './Shop'
 import { spritePlaceholder } from './SpriteSheets'
 import { format, formatAsPercentIncrease, player } from './Synergism'
 import { Tabs } from './Tabs'
@@ -202,13 +203,13 @@ const computeOfferingsToLevel = (bless: BlessingRuneType, level: number, runeEXP
   return Decimal.max(1, computeEXPLeftToLevel(bless, level).div(runeEXPPerOffering).ceil())
 }
 
-export const buyBlessingLevels = (blessing: BlessingRuneType, budget: Decimal, auto = false) => {
-  if (!player.unlocks.blessings) {
+export const buyBlessingLevels = (blessing: BlessingRuneType, budget: Decimal) => {
+  if (!player.unlocks.blessings || getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
     return
   }
 
   const { expRequired, offerings } = maxBlessingLevelPurchaseInformation(blessing, budget)
-  if (!auto && offerings.lte(budget)) {
+  if (offerings.lte(budget)) {
     player.blessingEXP[blessing] = expRequired
     player.offerings = player.offerings.sub(offerings)
   } else {
@@ -221,6 +222,18 @@ export const buyBlessingLevels = (blessing: BlessingRuneType, budget: Decimal, a
 
   updateLevelsFromEXP(blessing)
 }
+
+export const blessingAutoTarget = (blessing: BlessingRuneType): AutoRuneTarget => ({
+  levelsPerOOM: runeBlessings[blessing].levelsPerOOM,
+  costCoefficient: runeBlessings[blessing].costCoefficient,
+  expPerOffering: getRuneBlessingEXPPerOffering(blessing),
+  level: player.blessingLevels[blessing],
+  exp: player.blessingEXP[blessing],
+  setEXP: (exp) => {
+    player.blessingEXP[blessing] = exp
+    updateLevelsFromEXP(blessing)
+  }
+})
 
 export const buyAllBlessingLevels = (budget: Decimal) => {
   const ratio = blessingRuneTypes.length
@@ -267,6 +280,10 @@ const maxBlessingLevelPurchaseInformation = (bless: BlessingRuneType, budget: De
   }
 
   const runeEXPPerOffering = getRuneBlessingEXPPerOffering(bless)
+  if (getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')) {
+    const expRequired = computeEXPToLevel(bless, player.blessingLevels[bless] + 1)
+    return { levels: 1, expRequired, offerings: Decimal.max(1, expRequired.div(runeEXPPerOffering).ceil()) }
+  }
   const totalEXPAvailable = budget.times(runeEXPPerOffering).add(player.blessingEXP[bless])
   const levelsPerOOM = runeBlessings[bless].levelsPerOOM
   const costCoeff = runeBlessings[bless].costCoefficient
@@ -276,7 +293,7 @@ const maxBlessingLevelPurchaseInformation = (bless: BlessingRuneType, budget: De
   // Solving for level: level = levelsPerOOM * log10((EXP/costCoeff) + 1)
   // Unlike Runes, we always call this function, BUT we have a set cap on levels we can buy at once
   // (chosen by the player)
-  const upperLimit = player.runeBlessingBuyAmount
+  const upperLimit = player.runeBlessingBuyAmount === 'max' ? Number.POSITIVE_INFINITY : 1
   const maxLevel = Math.floor(levelsPerOOM * Decimal.log10(totalEXPAvailable.div(costCoeff).plus(1)))
   const levelsGained = Math.min(upperLimit, Math.max(0, maxLevel - player.blessingLevels[bless]))
 
@@ -306,10 +323,13 @@ export const updateWebRuneBlessingHTML = (bless: BlessingRuneType) => {
 
   const { levels, offerings } = maxBlessingLevelPurchaseInformation(bless, player.offerings)
 
-  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingTNL`).innerHTML = i18next.t('runes.TNL', {
-    levelAmount: levels,
-    offerings: format(offerings, 2, false)
-  })
+  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingTNL`).innerHTML = i18next.t(
+    getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels') ? 'runes.nextLevelAt' : 'runes.TNL',
+    {
+      levelAmount: levels,
+      offerings: format(offerings, 2, false)
+    }
+  )
 }
 
 export const updateMobileRuneBlessingHTML = (bless: BlessingRuneType) => {
@@ -342,10 +362,13 @@ export const updateMobileRuneBlessingHTML = (bless: BlessingRuneType) => {
   )
 
   const { levels, offerings } = maxBlessingLevelPurchaseInformation(bless, player.offerings)
-  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingCost`).innerHTML = i18next.t('runes.TNL', {
-    levelAmount: format(levels, 0, true),
-    offerings: format(offerings, 0, true)
-  })
+  DOMCacheGetOrSet(`${runes[bless].key}RuneBlessingCost`).innerHTML = i18next.t(
+    getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels') ? 'runes.nextLevelAt' : 'runes.TNL',
+    {
+      levelAmount: format(levels, 0, true),
+      offerings: format(offerings, 0, true)
+    }
+  )
 }
 
 export const updateRuneBlessingHTML = (bless: BlessingRuneType) => {
@@ -487,6 +510,14 @@ export const generateWebRuneBlessingsHTML = () => {
     )
 
     runesDiv.appendChild(sacrificeButton)
+    runesDiv.appendChild(
+      createAutoTargetToggle(
+        `${key}RuneBlessingAuto`,
+        'runeTypeElement autoDivinityTargetToggle',
+        'autoBlessingTargets',
+        rune
+      )
+    )
 
     blessingRow.appendChild(runesDiv)
   }
@@ -580,6 +611,14 @@ export const generateMobileRuneBlessingsHTML = () => {
     )
 
     runesDiv.appendChild(sacrificeButton)
+    runesDiv.appendChild(
+      createAutoTargetToggle(
+        `${key}RuneBlessingAuto`,
+        'runeTypeElementMobile autoDivinityTargetToggle',
+        'autoBlessingTargets',
+        rune
+      )
+    )
 
     blessingRow.appendChild(runesDiv)
   }

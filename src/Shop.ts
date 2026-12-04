@@ -52,6 +52,7 @@ type QuarkShopUpgradeRewards = {
   cashGrab2: { obtainiumMult: number; offeringMult: number }
   shopTalisman: { talismanUnlocked: boolean }
   shopMindPalace: { freeBuildings: boolean }
+  shopFreeRuneLevels: { freeRuneLevels: boolean }
   infiniteAscent: { runeUnlocked: boolean }
   shopSadisticRune: { runeUnlocked: boolean }
   antSpeed: { antELO: number }
@@ -507,6 +508,24 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
     },
     isUnlocked: () => getGQUpgradeEffect('wowPass2', 'unlocked'),
     price: 1.2625e11,
+    priceIncrease: 0,
+    maxLevel: 1,
+    type: shopUpgradeTypes.UPGRADE,
+    upgradeTypes: [ShopUpgradeGroups.Utility]
+  },
+  shopFreeRuneLevels: {
+    name: () => i18next.t('shop.names.shopFreeRuneLevels'),
+    description: () => i18next.t('shop.upgradeDescriptions.shopFreeRuneLevels'),
+    effects: (n) => n > 0 && !player.singularityChallenges.taxmanLastStand.enabled, // freeRuneLevels
+    effectDescription () {
+      return i18next.t(
+        getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')
+          ? 'shop.upgradeEffects.shopFreeRuneLevels.effectHave'
+          : 'shop.upgradeEffects.shopFreeRuneLevels.effectHaveNot'
+      )
+    },
+    isUnlocked: () => getGQUpgradeEffect('wowPass3', 'unlocked'),
+    price: 5e14,
     priceIncrease: 0,
     maxLevel: 1,
     type: shopUpgradeTypes.UPGRADE,

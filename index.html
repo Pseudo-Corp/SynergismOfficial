@@ -812,9 +812,6 @@
 
         <div id="runes" class="tab">
             <div id="runesToggle" class="subTabWrapper">
-                <button class="offeringAuto" id="toggleautosacrifice" style="border: 2px solid var(--orangered-color)">
-                    <span id="toggleAutoSacrificeText" class="subTabButtonText fitText"></span>
-                </button>
                 <button id="toggleRuneSubTab1" class="active-subtab" style="border: 2px solid var(--gold-color)"><span class="subTabButtonText fitText" i18n="tabs.runes.runes"></span></button>
                 <button class="chal9" id="toggleRuneSubTab2" style="border: 2px solid var(--silver-color)"><span class="subTabButtonText fitText" i18n="tabs.runes.talismans"></span></button>
                 <button class="chal9" id="toggleRuneSubTab3" style="border: 2px solid var(--silver-color)"><span class="subTabButtonText fitText" i18n="tabs.runes.divinity"></span></button>
@@ -826,15 +823,13 @@
                 </div>
             </div>
             <div id="runeContainer1">
-                <div id="buyamountoffering">
+                <div id="buyamountoffering" class="runeBlessingPurchaseSettings">
+                    <button class="auto" id="toggle44" toggleid="44" format="Auto: $"></button>
+                    <button id="buyAllRunes" class="runeButtons runeButtonsBuyAll" i18n="runes.buyAll"></button>
                     <table id="offeringbuyamount" title="Toggle the number of levels to buy per sacrifice" style="font-size: 0;">
                         <tr>
                         <td><img id="offeringone" alt="One Rune Level" class="buyAmountBtn" src="Pictures/Default/OfferingOne.png" style="background-color: var(--green-background-color);" loading="lazy"></td>
-                        <td><img id="offeringten" alt="Ten Rune Levels" class="buyAmountBtn" src="Pictures/Default/OfferingTen.png" loading="lazy"></td>
-                        <td><img id="offeringhundred" alt="100 Rune Levels" class="buyAmountBtn" src="Pictures/Default/OfferingHundred.png" loading="lazy"></td>
-                        <td><img id="offeringthousand" alt="1000 Rune Levels" class="buyAmountBtn" src="Pictures/Default/OfferingThousand.png" loading="lazy"></td>
-                        <td><img id="offering10k" alt="10k Rune Levels" class="buyAmountBtn" src="Pictures/Default/OfferingTenThousand.png" loading="lazy"></td>
-                        <td><img id="offering100k" alt="100k Rune Levels" class="buyAmountBtn" src="Pictures/Default/OfferingHundredThousand.png" loading="lazy"></td>
+                        <td><img id="offeringmax" alt="Max Rune Levels" class="buyAmountBtn" src="Pictures/Default/OfferingMax.png" loading="lazy"></td>
                         </tr>
                     </table>
                 </div>
@@ -856,9 +851,13 @@
                     <h2 i18n="tabs.runes.blessings"></h2>
                     <div class="runeBlessingPurchaseSettings">
                         <button class="auto" id="toggle36" toggleid="36" format="Auto: $"></button>
-                        <button id="buyAllBlessings" class="runeButtons runeButtonsBuyAll" i18n="runes.blessings.allIncreaseLevel"></button>
-                        <input type="number" id="buyRuneBlessingInput" min="1" max="999999999" defaultValue="1">
-                        <span id="buyRuneBlessingToggle" style="color: var(--yellow-color)"></span>
+                        <button id="buyAllBlessings" class="runeButtons runeButtonsBuyAll" i18n="runes.blessings.buyAll"></button>
+                        <table id="blessingbuyamount">
+                            <tr>
+                            <td><img id="blessingone" i18n="runes.blessings.buyAmountOne" class="buyAmountBtn" src="Pictures/Default/BlessingOne.png" style="background-color: var(--green-background-color);" loading="lazy"></td>
+                            <td><img id="blessingmax" i18n="runes.blessings.buyAmountMax" class="buyAmountBtn" src="Pictures/Default/BlessingMax.png" loading="lazy"></td>
+                            </tr>
+                        </table>
                     </div>
 
                     <div id="runeBlessings">
@@ -870,9 +869,13 @@
                     <h2 i18n="tabs.runes.spirits"></h2>
                     <div class="runeBlessingPurchaseSettings">
                         <button class="auto" id="toggle37" toggleid="37" format="Auto: $"></button>
-                        <button id="buyAllSpirits" class="runeButtons runeButtonsBuyAll" i18n="runes.blessings.allIncreaseLevel"></button>
-                        <input type="number" id="buyRuneSpiritInput" min="1" max="999999999" defaultValue="1">
-                        <span id="buyRuneSpiritToggleValue" style="color: var(--yellow-color)"></span>
+                        <button id="buyAllSpirits" class="runeButtons runeButtonsBuyAll" i18n="runes.spirits.buyAll"></button>
+                        <table id="spiritbuyamount">
+                            <tr>
+                            <td><img id="spiritone" i18n="runes.spirits.buyAmountOne" class="buyAmountBtn" src="Pictures/Default/SpiritOne.png" style="background-color: var(--green-background-color);" loading="lazy"></td>
+                            <td><img id="spiritmax" i18n="runes.spirits.buyAmountMax" class="buyAmountBtn" src="Pictures/Default/SpiritMax.png" loading="lazy"></td>
+                            </tr>
+                        </table>
                     </div>
 
                     <div id="runeSpirits">

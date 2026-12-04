@@ -144,7 +144,7 @@ import {
 } from './Research'
 import { getResetDetails, updateAutoCubesOpens, updateAutoReset, updateTesseractAutoBuyAmount } from './Reset'
 import { buyAllBlessingLevels } from './RuneBlessings'
-import { RuneType } from './Runes'
+import { buyAllRuneLevels, RuneType } from './Runes'
 import { buyAllSpiritLevels } from './RuneSpirits'
 import { buyShopUpgrades, shopUpgrades, useConsumablePrompt } from './Shop'
 import {
@@ -191,7 +191,7 @@ import { IconSets, imgErrorHandler, themeValues, toggleAnnotation, toggleIconSet
 import {
   autoCubeUpgradesToggle,
   autoPlatonicUpgradesToggle,
-  buildingBuyAmountTypes,
+  buyAmountTypes,
   toggleAscStatPerSecond,
   toggleauto,
   toggleAutoAscendResetActive,
@@ -204,11 +204,10 @@ import {
   toggleAutoReincarnateMode,
   toggleAutoResearch,
   toggleAutoResearchMode,
-  toggleAutoSacrifice,
   toggleAutoTesseracts,
   toggleAutoTranscendMode,
   toggleBlueberryLoadoutmode,
-  toggleBuildingBuyAmount,
+  toggleBuyAmount,
   toggleBuyMaxShop,
   toggleChallenges,
   toggleHepteractAutoPercentage,
@@ -216,13 +215,11 @@ import {
   toggleMaxBuyCube,
   toggleMaxPlat,
   toggleMonospaceFont,
-  toggleOfferingBuyAmount,
   toggleResearchBuy,
   toggleSettings,
   toggleShopConfirmation,
   toggleStatSymbol,
-  updateAutoChallenge,
-  updateRuneBlessingBuyAmount
+  updateAutoChallenge
 } from './Toggles'
 import type { OneToFive, resetNames, ZeroToFour } from './types/Synergism'
 import {
@@ -1109,17 +1106,9 @@ export const generateEventHandlers = () => {
 
   // BUILDINGS TAB
   // Part 2: Building Amount Toggles
-  for (const type of buildingBuyAmountTypes) {
-    DOMCacheGetOrSet(`${type}one`).addEventListener('click', () => toggleBuildingBuyAmount(1, type))
-    DOMCacheGetOrSet(`${type}max`).addEventListener('click', () => toggleBuildingBuyAmount('max', type))
-  }
-  const offeringOrds = ['one', 'ten', 'hundred', 'thousand', '10k', '100k']
-  const offeringOrdsToNum = [1, 10, 100, 1000, 10000, 100000] as const
-  for (let index = 0; index < offeringOrds.length; index++) {
-    DOMCacheGetOrSet(`offering${offeringOrds[index]}`).addEventListener(
-      'click',
-      () => toggleOfferingBuyAmount(offeringOrdsToNum[index])
-    )
+  for (const type of buyAmountTypes) {
+    DOMCacheGetOrSet(`${type}one`).addEventListener('click', () => toggleBuyAmount(1, type))
+    DOMCacheGetOrSet(`${type}max`).addEventListener('click', () => toggleBuyAmount('max', type))
   }
   // Part 3: Building Purchasers + Upgrades
   // Accelerator, Multiplier, Accelerator Boost
@@ -1261,15 +1250,10 @@ export const generateEventHandlers = () => {
   }
 
   // RUNES TAB [And all corresponding subtabs]
-  // Part 0: Upper UI portion
-  // Auto sacrifice toggle button
-  DOMCacheGetOrSet('toggleautosacrifice').addEventListener('click', () => toggleAutoSacrifice())
 
   // RUNES TAB
 
-  DOMCacheGetOrSet('buyRuneBlessingInput').addEventListener('blur', () => updateRuneBlessingBuyAmount(1))
-  DOMCacheGetOrSet('buyRuneSpiritInput').addEventListener('blur', () => updateRuneBlessingBuyAmount(2))
-
+  DOMCacheGetOrSet('buyAllRunes').addEventListener('click', () => buyAllRuneLevels(player.offerings))
   DOMCacheGetOrSet('buyAllBlessings').addEventListener('click', () => buyAllBlessingLevels(player.offerings))
   DOMCacheGetOrSet('buyAllSpirits').addEventListener('click', () => buyAllSpiritLevels(player.offerings))
 

@@ -1,4 +1,4 @@
-export const version = '4.4.3 November 25, 2026: The Quarks Update'
+export const version = '4.4.3-2 December 3, 2026: The Quarks Update'
 
 export const isSynergismCC = location.hostname === 'synergism.cc'
 
