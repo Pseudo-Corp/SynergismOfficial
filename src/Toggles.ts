@@ -19,8 +19,7 @@ import { initializeMessages } from './Messages'
 import { initializeOcteractUpgradeMap } from './Octeracts'
 import { researchOrderByCost, roombaResearchEnabled, setResearchRoombaHighlight } from './Research'
 import { applyChallengeInitialModifiers, reset } from './Reset'
-import { blessingRuneTypes } from './RuneBlessings'
-import { allRuneTypes, runes, type RuneType, updateAutoTargetToggle } from './Runes'
+import { allRuneTypes, runes, type RuneType } from './Runes'
 import { getShopUpgradeEffects } from './Shop'
 import {
   updateSingularityElevator,
@@ -401,16 +400,6 @@ export const toggleAutoSacrificeRune = (rune: RuneType) => {
     player.autoSacrificeRune = player.autoSacrificeRune === rune ? null : rune
   }
   updateAutoSacrificeRuneHighlight()
-}
-
-export const updateAutoTargetToggles = () => {
-  for (const rune of allRuneTypes) {
-    updateAutoTargetToggle(`${runes[rune].key}RuneAuto`, player.autoRuneTargets[rune])
-  }
-  for (const rune of blessingRuneTypes) {
-    updateAutoTargetToggle(`${runes[rune].key}RuneBlessingAuto`, player.autoBlessingTargets[rune])
-    updateAutoTargetToggle(`${runes[rune].key}RuneSpiritAuto`, player.autoSpiritTargets[rune])
-  }
 }
 
 export const toggleAutoBuyFragment = () => {

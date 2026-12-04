@@ -1250,8 +1250,6 @@ export const generateEventHandlers = () => {
   }
 
   // RUNES TAB [And all corresponding subtabs]
-  // Part 0: Upper UI portion
-  // Auto sacrifice toggle button
 
   // RUNES TAB
 

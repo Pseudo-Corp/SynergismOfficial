@@ -126,7 +126,8 @@ import {
   runes,
   RuneType,
   sacrificeOfferings,
-  updateAllRuneLevelsFromEXP
+  updateAllRuneLevelsFromEXP,
+  updateAutoTargetToggle
 } from './Runes'
 import { allCoinExponentStatsProduct, allCoinMultiplierStatsProduct, c15RewardUpdate } from './Statistics'
 import {
@@ -156,8 +157,7 @@ import {
   toggleBuyAmount,
   toggleChallenges,
   toggleShops,
-  updateAutoChallenge,
-  updateAutoTargetToggles
+  updateAutoChallenge
 } from './Toggles'
 import { type OneToFive, type Player, type resetNames, type ZeroToFour } from './types/Synergism'
 import {
@@ -4199,7 +4199,13 @@ export const reloadShit = async (ignoreOfflineProgress = false, saveOverride?: s
   player.corruptions.ascensionLevel = Math.min(player.corruptions.ascensionLevel, player.corruptions.used)
   corruptionStatsUpdate()
   renderAutoAscendRules()
-  updateAutoTargetToggles()
+  for (const rune of allRuneTypes) {
+    updateAutoTargetToggle(`${runes[rune].key}RuneAuto`, player.autoRuneTargets[rune])
+  }
+  for (const rune of blessingRuneTypes) {
+    updateAutoTargetToggle(`${runes[rune].key}RuneBlessingAuto`, player.autoBlessingTargets[rune])
+    updateAutoTargetToggle(`${runes[rune].key}RuneSpiritAuto`, player.autoSpiritTargets[rune])
+  }
 
   updateTokens()
   refundOvercapResearches()
