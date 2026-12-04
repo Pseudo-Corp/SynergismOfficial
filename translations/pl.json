@@ -3498,6 +3498,7 @@
       "cashGrab": "This is a cash grab but it gives a couple cool stats. +1% production per level to Offerings and Obtainium.",
       "shopTalisman": "Odblokuj na stałe talizman Sklepu!",
       "shopMindPalace": "There are buildings everywhere for those with the MIND to see! When you purchase any type of building, it no longer deducts resources from you.",
+      "shopFreeRuneLevels": "Your MIND is a miraculous instrument. It contains the information you use to protect your sanity.",
       "seasonPass": "Wow! Cubes is giving you a deal: Buy this totally fair Season Pass and gain +2.25% Cubes and Tesseracts per level when you Ascend!",
       "challengeExtension": "Using some amazing trick, you manage to increase your Reincarnation Challenge cap by 2 for each level!",
       "challengeTome": "Rozszerzona wersja: ta piąta zapomniana księga daje dodatkowe 20 milionów wykładników w wymogu Wyzwania 10 na poziom. Po ukończeniu 60 Wyzwań 9 lub 10 współczynnik skalowania zmniejszy się również o 1% na poziom.",
@@ -3655,6 +3656,10 @@
         "effectHave": "Buildings <<green|DON'T>> cost their nominal resource cost.",
         "effectHaveNot": "Buildings <<red|DO>> cost their nominal resource cost."
       },
+      "shopFreeRuneLevels": {
+        "effectHave": "Runes, Blessings and Spirits <<green|DON'T>> spend Offerings, and always level up automatically.",
+        "effectHaveNot": "Runes, Blessings and Spirits <<red|DO>> spend Offerings."
+      },
       "seasonPass": "Ascensions give <<lightgoldenrodyellow|{{amount}}>> more Wow! Cubes and Tesseracts.",
       "challengeExtension": "Reincarnation Challenges may be completed an additional <<lime|{{amount}}>> times.",
       "challengeTome": "Challenge 10 Exponent Requirement reduced by <<lightgoldenrodyellow|{{amount1}}>>. Past 60 completions of C9 or C10 the scaling multiplier is [completions * <<lightgoldenrodyellow|{{amount2}}>>]",
@@ -3771,6 +3776,7 @@
       "cashGrab": "Cash Grab",
       "shopTalisman": "The Plastic talisman",
       "shopMindPalace": "The MIND Palace",
+      "shopFreeRuneLevels": "The MIND Altar",
       "seasonPass": "Season Pass",
       "challengeExtension": "Reincarnation Challenge EX",
       "challengeTome": "Challenge 10 Requirement Reduce",
@@ -5639,7 +5645,8 @@
           "addException": "+ Exception (optional)",
           "addExtra": "+ Also change after Ascending",
           "extras": {
-            "loadout": "Corruption Loadout"
+            "loadout": "Corruption Loadout",
+            "rule": "Auto Ascension Rule"
           },
           "startHeading": "How do you want to start?",
           "start": {
@@ -5743,6 +5750,18 @@
           "ambrosiaLoadout": "Ambrosia Loadout",
           "ambrosiaLoadoutSlot": "Ambrosia Loadout {{slot}}",
           "ambrosiaLoadoutWrite": "Ambrosia Loadout {{slot}} loaded",
+          "ruleWriteActions": {
+            "enable": "Turn on",
+            "disable": "Turn off",
+            "cooldown": "Cooldown (real seconds)",
+            "clearCooldown": "Clear cooldown"
+          },
+          "ruleWrites": {
+            "enable": "Rule {{slot}} turned on",
+            "disable": "Rule {{slot}} turned off",
+            "cooldown": "Rule {{slot}} on cooldown for {{seconds}} real seconds",
+            "clearCooldown": "Rule {{slot}} cooldown cleared"
+          },
           "cooldownLabel": "Cooldown (optional, real seconds)",
           "cooldownDescription": "Cooldown: {{seconds}} real seconds",
           "modifierStates": {
@@ -5770,6 +5789,7 @@
               "waiting": "Its condition is not met yet.",
               "excepted": "Its condition is met, but so is its exception, so it is skipped.",
               "cooldown": "Its condition is met, but it ran less than {{seconds}} real seconds ago, so it is skipped for {{time}}.",
+              "forcedCooldown": "Its condition is met, but a rule put it on cooldown, so it is skipped for {{time}}.",
               "needsC10": "Its condition is met, but it raises the Corruption level, which needs a Challenge 10 completion this Ascension, so it is skipped.",
               "locked": "It changes Corruptions, which you can't do until you complete Challenge 11, so it is skipped."
             },
@@ -5807,11 +5827,13 @@
           "invalidName": "Line {{line}}, column {{column}}: The rule name is not a valid quoted name.",
           "nameTooLong": "Line {{line}}, column {{column}}: Rule names can be at most 20 characters long.",
           "nameNotAscii": "Line {{line}}, column {{column}}: Rule names can only use English letters, numbers, spaces and standard keyboard symbols.",
-          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown) or s1 to s8 (Loadout).",
+          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown), s1 to s8 (Loadout) or r1 to r8 (Rule).",
           "invalidModifierValue": "Line {{line}}, column {{column}}: Modifiers must be set to 1 (enable) or 0 (disable).",
           "duplicateModifier": "Line {{line}}, column {{column}}: This modifier is already set for this rule.",
           "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s{{slots}}. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
           "duplicateLoadout": "Line {{line}}, column {{column}}: This Loadout is already changed by this rule.",
+          "invalidRuleWrite": "Line {{line}}, column {{column}}: Rules are r1 to r{{slots}}. Turn a rule on (r3=1) or off (r3=0), put it on cooldown for a number of real seconds of 0 or more (r3=cd(60)), or clear its cooldown (r3=cd).",
+          "duplicateRuleWrite": "Line {{line}}, column {{column}}: This rule already changes that rule slot.",
           "invalidAmbrosiaLoadout": "Line {{line}}, column {{column}}: Ambrosia Loadouts are al=1 to al=16.",
           "invalidCooldown": "Line {{line}}, column {{column}}: Cooldowns are cd= followed by a number of real seconds of 0 or more, like cd=60.",
           "tooManyComparisons": "Line {{line}}, column {{column}}: A condition or exception can have at most 16 comparisons.",
@@ -6272,6 +6294,7 @@
   "runes": {
     "runeName": "<b><<{{color}}|{{name}}>></b> Rune",
     "offeringsYouHave": "You have {{offerings}} Offerings.",
+    "buyAll": "Buy ALL Rune",
     "gainExp": "Gain {{amount}}x EXP per Offering sacrificed.",
     "recycleChance": "You have {{amount}} Salvage. The amount of Offerings needed to level up Runes, Blessings, and Spirits is divided by {{mult}}!",
     "recycleChanceDividedBy": "You have {{amount}} Salvage. The amount of Offerings needed to level up Runes, Blessings, and Spirits is multiplied by {{div}}.",
@@ -6557,10 +6580,9 @@
     },
     "blessings": {
       "blessingName": "<b><<{{color}}|{{name}}>></b> Rune Blessing",
-      "buyUpTo": "Buy up to <<var(--orchid-text-color);|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
-      "autoRuneOn": "Auto Rune: ON",
-      "autoRuneOff": "Auto Rune: OFF",
-      "allIncreaseLevel": "ALL Increase Level",
+      "buyAmountOne": "One Blessing Level",
+      "buyAmountMax": "Max Blessing Levels",
+      "buyAll": "Buy ALL Blessing",
       "blessingLevel": "Blessing level <<orchid | {{amount}}>>",
       "blessingPower": "Blessing Power: <<turquoise|{{value}}>> =-=-= Effect: {{desc}}",
       "rewards": {
@@ -6637,7 +6659,9 @@
         "description": "I too have a theoretical degree in Physics.",
         "obtainium": "<<pink | Obtainium Gain +{{val}}>> (+1% per 10,000,000 Spirit Power)"
       },
-      "buyUpTo": "Buy up to <<var(--orchid-text-color)|{{amount}}>> Levels per purchase, investing all Offerings if unaffordable. [Input to toggle]",
+      "buyAll": "Buy ALL Spirit",
+      "buyAmountOne": "One Spirit Level",
+      "buyAmountMax": "Max Spirit Levels",
       "increaseLevel": "Increase Level By <<lightgoldenrodyellow|{{amount}}>> [Cost: <<lightgoldenrodyellow|{{offerings}}>> Offerings]"
     },
     "lockedRune": "LOCKED",
@@ -6670,6 +6694,7 @@
     "offeringText": "+{{exp}} EXP per Offering - {{offeringReq}} Offerings for +{{levels}}.",
     "maxLevel": "Maxed Level!",
     "TNL": "+{{levelAmount}} in <<orange | {{offerings}} ☤>>",
+    "nextLevelAt": "Next at <<orange | {{offerings}} Offerings>>",
     "salvageModal": {
       "global": "Global Salvage: <<lightgreen|{{amount}}>>",
       "modifiers": "Salvage Modifiers ({{name}}): {{amount}}",
@@ -6797,6 +6822,7 @@
         "salvageMod": "<<lime|♽ Positive Salvage past 100 is vastly reduced (Divide by ln(1 + Positive Salvage))>>",
         "offeringMod": "<<orange|☼ Each digit in your Offering Count divides your Obtainium gain by 2.5>>",
         "obtainiumMod": "<<pink|☢ Each digit in your Obtainium Count divides your Offering gain by 2.5>>",
+        "altarMod": "<<cyan|Ψ The MIND Altar is disabled, so Runes, Blessings and Spirits spend Offerings>>",
         "taxMod": "¢ Gain <<orange|4x>> the taxes when you've beaten Challenge 10, and <<red|5x>> more taxes when you've beaten Challenge 14",
         "capMod": "<<white | ▼ You cannot gain more than (100x + 1) your current Obtainium or Offerings from any source>>",
         "tributeMod": "<<gold | ε When you open Wow! Cubes, the amount of Tributes you get is divided by (ln^3(X + 1)), where X is the total number of Tributes plus Tributes you would otherwise gain>>",
