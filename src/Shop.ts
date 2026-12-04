@@ -516,7 +516,7 @@ export const shopUpgrades: { [K in ShopUpgradeNames]: IShopData<K, keyof QuarkSh
   shopFreeRuneLevels: {
     name: () => i18next.t('shop.names.shopFreeRuneLevels'),
     description: () => i18next.t('shop.upgradeDescriptions.shopFreeRuneLevels'),
-    effects: (n) => n > 0, // freeRuneLevels
+    effects: (n) => n > 0 && !player.singularityChallenges.taxmanLastStand.enabled, // freeRuneLevels
     effectDescription () {
       return i18next.t(
         getShopUpgradeEffects('shopFreeRuneLevels', 'freeRuneLevels')

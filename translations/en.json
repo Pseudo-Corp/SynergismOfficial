@@ -6822,6 +6822,7 @@
         "salvageMod": "<<lime|♽ Positive Salvage past 100 is vastly reduced (Divide by ln(1 + Positive Salvage))>>",
         "offeringMod": "<<orange|☼ Each digit in your Offering Count divides your Obtainium gain by num:((2.5))>>",
         "obtainiumMod": "<<pink|☢ Each digit in your Obtainium Count divides your Offering gain by num:((2.5))>>",
+        "altarMod": "<<cyan|Ψ The MIND Altar is disabled, so Runes, Blessings and Spirits spend Offerings>>",
         "taxMod": "¢ Gain <<orange|4x>> the taxes when you've beaten Challenge 10, and <<red|5x>> more taxes when you've beaten Challenge 14",
         "capMod": "<<white | ▼ You cannot gain more than (100x + 1) your current Obtainium or Offerings from any source>>",
         "tributeMod": "<<gold | ε When you open Wow! Cubes, the amount of Tributes you get is divided by (ln^3(X + 1)), where X is the total number of Tributes plus Tributes you would otherwise gain>>",

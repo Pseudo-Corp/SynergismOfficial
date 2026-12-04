@@ -711,7 +711,8 @@ export const singularityChallengeData: {
       const taxText = i18next.t('singularityChallenge.data.taxmanLastStand.taxMod')
       const offText = i18next.t('singularityChallenge.data.taxmanLastStand.offeringMod')
       const obtText = i18next.t('singularityChallenge.data.taxmanLastStand.obtainiumMod')
-      let stringText = `${baseDesc}<br>${salvText}<br>${taxText}<br>${offText}<br>${obtText}`
+      const altarText = i18next.t('singularityChallenge.data.taxmanLastStand.altarMod')
+      let stringText = `${baseDesc}<br>${salvText}<br>${taxText}<br>${offText}<br>${obtText}<br>${altarText}`
 
       if (completions >= 2) {
         const capMod = i18next.t('singularityChallenge.data.taxmanLastStand.capMod')
