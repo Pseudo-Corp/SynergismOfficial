@@ -5853,12 +5853,12 @@
     }
   },
   "footnotes": {
-    "buildings": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the corresponding tier starting from the top. Press [A] to buy Accelerator, [M] to buy Multiplier, or [B] to buy Accelerator Boost.",
+    "buildings": "Нажмите [1], [2], [3], [4], или [5] на вашей клавиатуре, чтобы купить соответствующий уровень начиная с верхней части. Нажмите [A] для покупки Ускорителя, [M] для покупки Множителя или [B] для покупки Усилителя Ускорителя.",
     "buildings2": "Press [Left arrow] or [Right arrow] on your keyboard to switch tabs. Enjoy!",
-    "crystals": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the respective tiered producer. Press [6], [7], [8], [9] or [0] to buy the corresponding Crystal upgrade starting on the left.",
-    "mythos": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the respective tiered producer.",
-    "particle": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the respective tiered producer.",
-    "upgrade": "Press [1], [2], [3], [4], [5], or [6] on your keyboard to use resources for each upgrades.",
+    "crystals": "Нажмите [1], [2], [3], [4], или [5] чтобы купить производство соответствующего ранга. Нажмите [6], [7], [8], [9], или [0] чтобы купить соответствующие улучшения Кристаллов, начиная слева.",
+    "mythos": "Нажмите [1], [2], [3], [4] или [5] на клавиатуре, чтобы купить производство соответствующего ранга.",
+    "particle": "Нажмите [1], [2], [3], [4] или [5] на клавиатуре, чтобы купить производство соответствующего ранга.",
+    "upgrade": "Нажмите [1], [2], [3], [4], [5] или [6] на клавиатуре, чтобы использовать ресурсы для каждого улучшения.",
     "achievements": {
       "green": "Зелёный фон: Разблокированный.",
       "purple": "Пурпурный фон: Не разблокированный. Даёт бонусный множитель.",
@@ -5916,8 +5916,8 @@
     "buy": "Купить",
     "enableAllAutomation": "Включить все автопокупщики",
     "disableAllAutomation": "Выключить все автопокупщики",
-    "hideAutomated": "Automated Buildings: HIDE",
-    "showAutomated": "Automated Buildings: SHOW",
+    "hideAutomated": "Автоматизированные Строения: СКРЫТЬ",
+    "showAutomated": "Автоматизированные Строения: ПОКАЗАТЬ",
     "costCoins": "Стоимость: {{coins}} монет.",
     "requiresCoins": "Requires {{coins}} coins.",
     "costDiamonds": "Стоимость: {{diamonds}} Алмазов.",
