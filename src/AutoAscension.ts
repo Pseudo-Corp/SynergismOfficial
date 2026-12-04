@@ -1134,6 +1134,18 @@ export const printRule = (rule: AutoAscendRule) => {
 
 export const printRules = (rules: AutoAscendRule[]) => rules.map(printRule).join('\n')
 
+const remapRuleWrites = (rules: AutoAscendRule[], newIndex: (index: number) => number | null) => {
+  for (const rule of rules) {
+    rule.ruleWrites = rule.ruleWrites.reduce<RuleWrite[]>((writes, write) => {
+      const index = newIndex(write.slot - 1)
+      if (index !== null) {
+        writes.push({ ...write, slot: index + 1 })
+      }
+      return writes
+    }, [])
+  }
+}
+
 export const autoAscendRules = {
   list: new Array<AutoAscendRule>(),
 
@@ -1158,6 +1170,18 @@ export const autoAscendRules = {
 
   move (index: number, target: number) {
     autoAscendRules.list.splice(target, 0, ...autoAscendRules.list.splice(index, 1))
+    remapRuleWrites(autoAscendRules.list, (i) => {
+      if (i === index) {
+        return target
+      }
+      if (index < i && i <= target) {
+        return i - 1
+      }
+      if (target <= i && i < index) {
+        return i + 1
+      }
+      return i
+    })
     player.autoAscendRules = printRules(autoAscendRules.list)
   },
 
@@ -1168,6 +1192,7 @@ export const autoAscendRules = {
 
   remove (index: number) {
     autoAscendRules.list.splice(index, 1)
+    remapRuleWrites(autoAscendRules.list, (i) => i === index ? null : i > index ? i - 1 : i)
     player.autoAscendRules = printRules(autoAscendRules.list)
   }
 }
