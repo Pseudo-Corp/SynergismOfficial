@@ -3498,6 +3498,7 @@
       "cashGrab": "这玩意非常贵，但是效果拔群。每级使祭品和难得素的获取数量增加1.66%。",
       "shopTalisman": "永久解锁一个商店护身符！",
       "shopMindPalace": "只要有 心，建筑就无处不在！购买建筑不再花费资源。",
+      "shopFreeRuneLevels": "Your MIND is a miraculous instrument. It contains the information you use to protect your sanity.",
       "seasonPass": "惊奇方盒提出交易：购买这个完全公平的季票以后，每级使您飞升的方盒和超立方获取数量增加num:((3.75))%！",
       "challengeExtension": "耍点漂亮的小把戏，每级使转世挑战次数上限增加2次！",
       "challengeTome": "后传来了：第五部后传虽然有点被遗忘了，但每级还是可以使挑战10的基础目标再次减少1e20M。如果挑战9或挑战10的完成次数超过了25次，则每级还可以使目标增长速度减慢1%。",
@@ -3655,6 +3656,10 @@
         "effectHave": "购买建筑<<green|不会>>花费资源。",
         "effectHaveNot": "购买建筑 <<red|会>>花费资源。"
       },
+      "shopFreeRuneLevels": {
+        "effectHave": "Runes, Blessings and Spirits <<green|DON'T>> spend Offerings, and always level up automatically.",
+        "effectHaveNot": "Runes, Blessings and Spirits <<red|DO>> spend Offerings."
+      },
       "seasonPass": "飞升的方盒和超立方获取数量增加<<lightgoldenrodyellow|{{amount}}>>。",
       "challengeExtension": "转世挑战完成次数上限额外增加<<lime|{{amount}}>>次。",
       "challengeTome": "挑战10的基础目标减少<<lightgoldenrodyellow|1e{{amount1}}>>。超过25次以后的挑战9或挑战10的挑战目标增长速度减慢<<lightgoldenrodyellow|{{amount2}}%>>",
@@ -3771,6 +3776,7 @@
       "cashGrab": "昂贵物品",
       "shopTalisman": "氪金信用卡​​护身符",
       "shopMindPalace": "心之宫殿",
+      "shopFreeRuneLevels": "The MIND Altar",
       "seasonPass": "季票",
       "challengeExtension": "额外转世挑战",
       "challengeTome": "减少挑战10的目标",
@@ -5639,7 +5645,8 @@
           "addException": "+ 例外情况(可选)",
           "addExtra": "+ 飞升后也改变",
           "extras": {
-            "loadout": "腐化预设"
+            "loadout": "腐化预设",
+            "rule": "Auto Ascension Rule"
           },
           "startHeading": "您想如何开始？",
           "start": {
@@ -5743,6 +5750,18 @@
           "ambrosiaLoadout": "切换神肴预设",
           "ambrosiaLoadoutSlot": "神肴预设{{slot}}",
           "ambrosiaLoadoutWrite": "载入神肴预设{{slot}}",
+          "ruleWriteActions": {
+            "enable": "Turn on",
+            "disable": "Turn off",
+            "cooldown": "Cooldown (real seconds)",
+            "clearCooldown": "Clear cooldown"
+          },
+          "ruleWrites": {
+            "enable": "Rule {{slot}} turned on",
+            "disable": "Rule {{slot}} turned off",
+            "cooldown": "Rule {{slot}} on cooldown for {{seconds}} real seconds",
+            "clearCooldown": "Rule {{slot}} cooldown cleared"
+          },
           "cooldownLabel": "冷却时间(可选，现实时间)",
           "cooldownDescription": "冷却时间：现实时间{{seconds}}秒",
           "modifierStates": {
@@ -5770,6 +5789,7 @@
               "waiting": "条件未满足。",
               "excepted": "条件已满足，但例外情况也满足，所以跳过了。",
               "cooldown": "条件已满足，但{{seconds}}秒前刚触发过，所以在{{time}}内跳过。",
+              "forcedCooldown": "Its condition is met, but a rule put it on cooldown, so it is skipped for {{time}}.",
               "needsC10": "条件已满足，但它会增加腐化等级，而这需要本次飞升中完成过挑战10，所以跳过了。",
               "locked": "它会改变腐化等级，而您还未完成过挑战11，所以跳过了。"
             },
@@ -5807,11 +5827,13 @@
           "invalidName": "行{{line}}，列{{column}}：规则名不是有效的带引号名称。",
           "nameTooLong": "行{{line}}，列{{column}}：规则名称至多可以有20个字符。",
           "nameNotAscii": "行{{line}}，列{{column}}：规则名称只能使用英文字母、数字、空格和标准键盘符号。",
-          "unknownModifier": "行{{line}}，列{{column}}：未知的设置。请使用as(蚂蚁自动献祭)，cs(自动扫荡挑战)，co(自动开启方盒)，tb(自动超立方建筑)，cu(自动方盒升级)，pu(自动PLATONIC方盒升级)，ha(自动锻造七阶立方)，al(切换神肴预设)，cd(冷却时间)，或者s1至s8(腐化预设)。",
+          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown), s1 to s8 (Loadout) or r1 to r8 (Rule).",
           "invalidModifierValue": "行{{line}}，列{{column}}：设置应设为1(启用)或者0(禁用)。",
           "duplicateModifier": "行{{line}}，列{{column}}：此设置已被此规则更改。",
           "invalidLoadout": "行{{line}}，列{{column}}：腐化预设为s1至s{{slots}}。请将预设等级设为0或者更高的自然数 (s3=25)，抑或是，增加或降低预设等级时为自然数，且至少为1 (s3+2, s3-2)。",
           "duplicateLoadout": "行{{line}}，列{{column}}：此预设已被此规则更改。",
+          "invalidRuleWrite": "Line {{line}}, column {{column}}: Rules are r1 to r{{slots}}. Turn a rule on (r3=1) or off (r3=0), put it on cooldown for a number of real seconds of 0 or more (r3=cd(60)), or clear its cooldown (r3=cd).",
+          "duplicateRuleWrite": "Line {{line}}, column {{column}}: This rule already changes that rule slot.",
           "invalidAmbrosiaLoadout": "行{{line}}，列{{column}}：神肴预设为al=1至al=16。",
           "invalidCooldown": "行{{line}}，列{{column}}：冷却时间为cd=后面跟着不小于0的现实时间秒数，例如cd=60。",
           "tooManyComparisons": "行{{line}}，列{{column}}：飞升条件或者例外情况至多有16个比较条件。",
@@ -6272,6 +6294,7 @@
   "runes": {
     "runeName": "<b><<{{color}}|{{name}}>></b>符文",
     "offeringsYouHave": "您有{{offerings}}祭品。",
+    "buyAll": "Buy ALL Rune",
     "gainExp": "献祭每个祭品可以获得{{amount}}倍经验值。",
     "recycleChance": "您有{{amount}}回收。升级符文、祝福和魂灵需要的祭品数量将除以{{mult}}！",
     "recycleChanceDividedBy": "您有{{amount}}回收。升级符文、祝福和魂灵需要的祭品数量将乘以{{div}}。",
@@ -6557,10 +6580,9 @@
     },
     "blessings": {
       "blessingName": "<b><<{{color}}|{{name}}>></b>符文祝福",
-      "buyUpTo": "最多一次购买<<var(--orchid-text-color);|{{amount}}>>级，如果祭品不足，则花费所有祭品。[输入数字来控制]",
-      "autoRuneOn": "自动符文：开",
-      "autoRuneOff": "自动符文：关",
-      "allIncreaseLevel": "提升所有等级",
+      "buyAmountOne": "One Blessing Level",
+      "buyAmountMax": "Max Blessing Levels",
+      "buyAll": "Buy ALL Blessing",
       "blessingLevel": "祝福等级<<orchid|{{amount}}>>",
       "blessingPower": "祝福强度：<<turquoise|{{value}}>> =-=-= 效果：{{desc}}",
       "rewards": {
@@ -6637,7 +6659,9 @@
         "description": "我也有理论物理学学位。",
         "obtainium": "<<pink|使难得素获取数量增加{{val}}>> (每有num:((777777))魂灵强度就增加1%)"
       },
-      "buyUpTo": "最多一次购买<<var(--orchid-text-color)|{{amount}}>>级，如果祭品不足，则花费所有祭品。[输入数字来控制]",
+      "buyAll": "Buy ALL Spirit",
+      "buyAmountOne": "One Spirit Level",
+      "buyAmountMax": "Max Spirit Levels",
       "increaseLevel": "提升<<lightgoldenrodyellow|{{amount}}>>级[花费：<<lightgoldenrodyellow|{{offerings}}>>祭品]"
     },
     "lockedRune": "未解锁",
@@ -6670,6 +6694,7 @@
     "offeringText": "每个祭品增加{{exp}}经验值 - 增加{{levels}}级需要{{offeringReq}}祭品。",
     "maxLevel": "已满级！",
     "TNL": "<<orange|{{offerings}}祭品>>升{{levelAmount}}级",
+    "nextLevelAt": "Next at <<orange | {{offerings}} Offerings>>",
     "salvageModal": {
       "global": "全局回收：<<lightgreen|{{amount}}>>",
       "modifiers": "回收倍率({{name}}符文)：{{amount}}",
@@ -6797,6 +6822,7 @@
         "salvageMod": "<<lime|♽ 正数回收超过100时，将大幅度减少(除以 ln(1 + 正数回收))>>",
         "offeringMod": "<<orange|☼ 祭品数量每有一个数量级，就使难得素获取数量除以num:((2.5))>>",
         "obtainiumMod": "<<pink|☢ 难得素数量每有一个数量级，就使祭品获取数量除以num:((2.5))>>",
+        "altarMod": "<<cyan|Ψ The MIND Altar is disabled, so Runes, Blessings and Spirits spend Offerings>>",
         "taxMod": "¢ 通过挑战10以后，税收变为原来的<<orange|4倍>>，通过挑战14以后，税收再度变为原来的<<red|5倍>>",
         "capMod": "<<white| ▼ 您无法通过任何方式获得超过当前难得素或祭品数量 (100倍 + 1) 的难得素或祭品。>>",
         "tributeMod": "<<gold| ε 打开惊奇方盒时，获得的贡品数量除以 (ln^3(X + 1))，X是贡品总数加上贡品的原始获得数量>>",
