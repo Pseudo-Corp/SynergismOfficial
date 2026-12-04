@@ -4858,7 +4858,7 @@
     "off": "ВЫКЛ",
     "buyOne": "Купить x1",
     "buyMax": "Купить МАКС",
-    "buyCustom": "Buy: {{amount}}",
+    "buyCustom": "Купить: {{amount}}",
     "buyPercentage": "Buy Percentage:",
     "languageChange": "Смена языка требует перезагрузки! Хотите перезагрузить сейчас?",
     "resources": {
@@ -5151,7 +5151,7 @@
       "automation": "Магазин Автоматизации",
       "particles": "Улучшения Частиц"
     },
-    "buyAll": "Buy All",
+    "buyAll": "Купить Все",
     "showPurchased": "Purchased Upgrades: SHOW",
     "hidePurchased": "Purchased Upgrades: HIDE",
     "hover": "Наведите на иконку улучшения, чтобы посмотреть детали!",
@@ -5913,9 +5913,9 @@
     "acceleratorBoost": "Reset Diamonds and Diamond Upgrades, but add {{amount}}% Acceleration Power and {{accelsPerBoost}} free Accelerators.",
     "acceleratorBoostMindPalace": "Each Accelerator Boost adds {{amount}}% Acceleration Power and {{accelsPerBoost}} free Accelerators.",
     "coinsPerSecond": "Монеты/Сек: {{coins}}",
-    "buy": "Buy",
-    "enableAllAutomation": "Enable all autobuyers",
-    "disableAllAutomation": "Disable all autobuyers",
+    "buy": "Купить",
+    "enableAllAutomation": "Включить все автопокупщики",
+    "disableAllAutomation": "Выключить все автопокупщики",
     "hideAutomated": "Automated Buildings: HIDE",
     "showAutomated": "Automated Buildings: SHOW",
     "costCoins": "Стоимость: {{coins}} монет.",
@@ -6294,7 +6294,7 @@
   "runes": {
     "runeName": "<b><<{{color}}|{{name}}>></b> Rune",
     "offeringsYouHave": "У вас {{offerings}} подношений.",
-    "buyAll": "Buy ALL Rune",
+    "buyAll": "Купить ВСЕ Руны",
     "gainExp": "Gain {{amount}}x EXP per Offering sacrificed.",
     "recycleChance": "У вас {{amount}} Утилизации. Количество Подношений, необходимых для улучшений Рун, Благословений и Духов уменьшается в {{mult}} раз!",
     "recycleChanceDividedBy": "У вас {{amount}} Утилизации. Количество Подношений, необходимых для улучшений Рун, Благословений и Духов увеличивается в {{div}} раз.",
@@ -8949,11 +8949,11 @@
       "currentAmountSome": "Current Amount: <<#8f8|{{amount}}>>",
       "currentTimersNone": "Ends At: <<#8f8|--:--:-->>",
       "currentTimersSome": "Ends At: <<#8f8|{{timers}}>>",
-      "globalEvent": "Global Event",
-      "globalEventActive": "Global Event: {{events}}",
-      "globalEventNone": "Timer Remaining: <<#8f8|--:--:-->>",
-      "globalEventPage": "Open {{name}}",
-      "globalEventSome": "Timer Remaining: <<#8f8|{{time}}>>"
+      "globalEvent": "Глобальное Событие",
+      "globalEventActive": "Глобальное Событие: {{events}}",
+      "globalEventNone": "Оставшееся время: <#8f8|--:--:-->>",
+      "globalEventPage": "Открыть {{name}}",
+      "globalEventSome": "Оставшееся время: <<#8f8|{{time}}>>"
     },
     "timeSkips": {
       "ASCENSION": {
