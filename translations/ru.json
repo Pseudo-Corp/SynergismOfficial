@@ -5015,7 +5015,7 @@
     },
     "crystalEffects": {
       "1": "Производство Построений Алмазов x{{x}}",
-      "2": "Производство Построений Алмазов x{{x}}",
+      "2": "Производство Алмазных строений x{{x}}",
       "3": "Bonus: +{{base}}<br>Diamond Building Production x{{x}}",
       "4": "Crystal --> Coin Exponent +{{x}}",
       "5": "Diamond Building Production x{{x}}"
@@ -5959,7 +5959,7 @@
     "autoPrestige": "{{action}}, когда ваши {{name}} могут увеличиться на {{factor}} [Измените число выше]. Текущий Множитель: {{mult}}.",
     "per": {
       "crystal": "Кристаллы/сек: {{amount}}",
-      "ref": "Пер./сек:{{amount}}",
+      "ref": "Пер./сек: {{amount}}",
       "plants": "Генераторы/сек: {{amount}}",
       "rigs": "Карьеры/сек: {{amount}}",
       "pickaxes": "Кирки/сек: {{amount}}",
