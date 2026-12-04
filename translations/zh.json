@@ -5754,13 +5754,13 @@
             "enable": "开启",
             "disable": "关闭",
             "cooldown": "冷却时间(现实时间秒数)",
-            "clearCooldown": "Clear cooldown"
+            "clearCooldown": "清除冷却时间"
           },
           "ruleWrites": {
-            "enable": "Rule {{slot}} turned on",
-            "disable": "Rule {{slot}} turned off",
-            "cooldown": "Rule {{slot}} on cooldown for {{seconds}} real seconds",
-            "clearCooldown": "Rule {{slot}} cooldown cleared"
+            "enable": "规则{{slot}}开启",
+            "disable": "规则{{slot}}关闭",
+            "cooldown": "规则{{slot}}需要冷却现实时间{{seconds}}秒",
+            "clearCooldown": "规则{{slot}}冷却时间已清除"
           },
           "cooldownLabel": "冷却时间(可选，现实时间)",
           "cooldownDescription": "冷却时间：现实时间{{seconds}}秒",
@@ -5789,7 +5789,7 @@
               "waiting": "条件未满足。",
               "excepted": "条件已满足，但例外情况也满足，所以跳过了。",
               "cooldown": "条件已满足，但{{seconds}}秒前刚触发过，所以在{{time}}内跳过。",
-              "forcedCooldown": "Its condition is met, but a rule put it on cooldown, so it is skipped for {{time}}.",
+              "forcedCooldown": "条件已满足，但因为其他规则进入冷却时间，所以在{{time}}内跳过。",
               "needsC10": "条件已满足，但它会增加腐化等级，而这需要本次飞升中完成过挑战10，所以跳过了。",
               "locked": "它会改变腐化等级，而您还未完成过挑战11，所以跳过了。"
             },
@@ -5827,13 +5827,13 @@
           "invalidName": "行{{line}}，列{{column}}：规则名不是有效的带引号名称。",
           "nameTooLong": "行{{line}}，列{{column}}：规则名称至多可以有20个字符。",
           "nameNotAscii": "行{{line}}，列{{column}}：规则名称只能使用英文字母、数字、空格和标准键盘符号。",
-          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown), s1 to s8 (Loadout) or r1 to r8 (Rule).",
+          "unknownModifier": "行{{line}}，列{{column}}：未知的设置。请使用as(蚂蚁自动献祭)，cs(自动扫荡挑战)，co(自动开启方盒)，tb(自动超立方建筑)，cu(自动方盒升级)，pu(自动PLATONIC方盒升级)，ha(自动锻造七阶立方)，al(切换神肴预设)，cd(冷却时间)，s1至s8(腐化预设)，或者r1至r8(规则)。",
           "invalidModifierValue": "行{{line}}，列{{column}}：设置应设为1(启用)或者0(禁用)。",
-          "duplicateModifier": "行{{line}}，列{{column}}：此设置已被此规则更改。",
+          "duplicateModifier": "行{{line}}，列{{column}}：该设置已被此规则更改。",
           "invalidLoadout": "行{{line}}，列{{column}}：腐化预设为s1至s{{slots}}。请将预设等级设为0或者更高的自然数 (s3=25)，抑或是，增加或降低预设等级时为自然数，且至少为1 (s3+2, s3-2)。",
-          "duplicateLoadout": "行{{line}}，列{{column}}：此预设已被此规则更改。",
-          "invalidRuleWrite": "Line {{line}}, column {{column}}: Rules are r1 to r{{slots}}. Turn a rule on (r3=1) or off (r3=0), put it on cooldown for a number of real seconds of 0 or more (r3=cd(60)), or clear its cooldown (r3=cd).",
-          "duplicateRuleWrite": "Line {{line}}, column {{column}}: This rule already changes that rule slot.",
+          "duplicateLoadout": "行{{line}}，列{{column}}：该预设已被此规则更改。",
+          "invalidRuleWrite": "行{{line}}，列{{column}}：规则为r1至r{{slots}}。您可以开启规则(r3=1)或关闭规则(r3=0)，也可以让规则进入现实时间0秒或更多秒的冷却时间(如r3=cd(60))，或者清除它的冷却时间(r3=cd)。",
+          "duplicateRuleWrite": "行{{line}}，列{{column}}：该规则槽位已被此规则更改。",
           "invalidAmbrosiaLoadout": "行{{line}}，列{{column}}：神肴预设为al=1至al=16。",
           "invalidCooldown": "行{{line}}，列{{column}}：冷却时间为cd=后面跟着不小于0的现实时间秒数，例如cd=60。",
           "tooManyComparisons": "行{{line}}，列{{column}}：飞升条件或者例外情况至多有16个比较条件。",
@@ -6294,7 +6294,7 @@
   "runes": {
     "runeName": "<b><<{{color}}|{{name}}>></b>符文",
     "offeringsYouHave": "您有{{offerings}}祭品。",
-    "buyAll": "Buy ALL Rune",
+    "buyAll": "购买所有符文",
     "gainExp": "献祭每个祭品可以获得{{amount}}倍经验值。",
     "recycleChance": "您有{{amount}}回收。升级符文、祝福和魂灵需要的祭品数量将除以{{mult}}！",
     "recycleChanceDividedBy": "您有{{amount}}回收。升级符文、祝福和魂灵需要的祭品数量将乘以{{div}}。",
@@ -6580,9 +6580,9 @@
     },
     "blessings": {
       "blessingName": "<b><<{{color}}|{{name}}>></b>符文祝福",
-      "buyAmountOne": "One Blessing Level",
-      "buyAmountMax": "Max Blessing Levels",
-      "buyAll": "Buy ALL Blessing",
+      "buyAmountOne": "一级祝福",
+      "buyAmountMax": "最大化购买祝福等级",
+      "buyAll": "购买所有祝福",
       "blessingLevel": "祝福等级<<orchid|{{amount}}>>",
       "blessingPower": "祝福强度：<<turquoise|{{value}}>> =-=-= 效果：{{desc}}",
       "rewards": {
@@ -6659,9 +6659,9 @@
         "description": "我也有理论物理学学位。",
         "obtainium": "<<pink|使难得素获取数量增加{{val}}>> (每有num:((777777))魂灵强度就增加1%)"
       },
-      "buyAll": "Buy ALL Spirit",
-      "buyAmountOne": "One Spirit Level",
-      "buyAmountMax": "Max Spirit Levels",
+      "buyAll": "购买所有魂灵",
+      "buyAmountOne": "一级魂灵",
+      "buyAmountMax": "最大化购买魂灵等级",
       "increaseLevel": "提升<<lightgoldenrodyellow|{{amount}}>>级[花费：<<lightgoldenrodyellow|{{offerings}}>>祭品]"
     },
     "lockedRune": "未解锁",
@@ -6694,7 +6694,7 @@
     "offeringText": "每个祭品增加{{exp}}经验值 - 增加{{levels}}级需要{{offeringReq}}祭品。",
     "maxLevel": "已满级！",
     "TNL": "<<orange|{{offerings}}祭品>>升{{levelAmount}}级",
-    "nextLevelAt": "Next at <<orange | {{offerings}} Offerings>>",
+    "nextLevelAt": "下一级需要<<orange|{{offerings}}祭品>>",
     "salvageModal": {
       "global": "全局回收：<<lightgreen|{{amount}}>>",
       "modifiers": "回收倍率({{name}}符文)：{{amount}}",
@@ -6822,7 +6822,7 @@
         "salvageMod": "<<lime|♽ 正数回收超过100时，将大幅度减少(除以 ln(1 + 正数回收))>>",
         "offeringMod": "<<orange|☼ 祭品数量每有一个数量级，就使难得素获取数量除以num:((2.5))>>",
         "obtainiumMod": "<<pink|☢ 难得素数量每有一个数量级，就使祭品获取数量除以num:((2.5))>>",
-        "altarMod": "<<cyan|Ψ The MIND Altar is disabled, so Runes, Blessings and Spirits spend Offerings>>",
+        "altarMod": "<<cyan|Ψ 心灵祭坛失效了，购买符文、祝福和魂灵会花费祭品>>",
         "taxMod": "¢ 通过挑战10以后，税收变为原来的<<orange|4倍>>，通过挑战14以后，税收再度变为原来的<<red|5倍>>",
         "capMod": "<<white| ▼ 您无法通过任何方式获得超过当前难得素或祭品数量 (100倍 + 1) 的难得素或祭品。>>",
         "tributeMod": "<<gold| ε 打开惊奇方盒时，获得的贡品数量除以 (ln^3(X + 1))，X是贡品总数加上贡品的原始获得数量>>",
