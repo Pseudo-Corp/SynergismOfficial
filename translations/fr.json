@@ -5921,7 +5921,7 @@
     "costCoins": "Coût : {{coins}} Pièces.",
     "requiresCoins": "Nécessite {{coins}} pièces.",
     "costDiamonds": "Coût : {{diamonds}} Diamants.",
-    "requiresDiamonds": "Requires {{diamonds}} Diamonds.",
+    "requiresDiamonds": "Nécessite {{diamonds}} Diamants.",
     "names": {
       "workers": "Ouvriers : {{amount}} [+{{gain}}]",
       "investments": "Investissements : {{amount}} [+{{gain}}]",
@@ -5987,18 +5987,18 @@
     "mythosYouHave": "Vous avez {{shards}} Éclats de Mythos, qui vous donnent {{mult}} renforts de puissance de Multiplicateur.",
     "eachMultiplierBoost": "Chaque Renfort de Multiplicateurs augmente l'effet de base des Multiplicateurs de num:((0.02)).",
     "costMythos": "Coût : {{mythos}} Mythos",
-    "requiresMythos": "Requires {{mythos}} Mythos",
+    "requiresMythos": "Nécessite {{mythos}} Mythos",
     "atomsYouHave": "Vous avez <<white|{{atoms}}>> Atomes, qui donnent <<gold|{{power}}>> de Puissance des Bâtiments.<br>Chaque Producteur de Pièces acheté multiplie la production de Pièces par <<gold|{{power}}>><br>Multiplicateur de production de Pièces : <<gold|{{mult}}>><br><<orange|Le multiplicateur de Pièces augmente aussi votre plafond d'impôts, et est en plus exonéré d'impôts>>",
     "costParticles": "Coût : {{particles}} particules",
-    "requiresParticles": "Requires {{particles}} Particles",
+    "requiresParticles": "Nécessite {{particles}} Particules",
     "autoReincarnate": "{{name}} quand le chronomètre est supérieur à {{amount}} secondes réelles. [Changez la valeur ci-dessus]. Chronomètre actuel : {{timer}}s.",
     "thanksR2x14": "Grâce à la Recherche 2x14, vous multipliez également la production de Cristaux par {{mult}}",
     "thanksR2x15": "Grâce à la Recherche 2x15, vous multipliez également la production d'Éclats de Mythos par {{mult}}",
     "tesseractsYouHave": "Vous avez {{tesseracts}} Tesseracts Wow!. Obtenez en plus en complétant le Défi 10 à chaque Ascension.",
     "constantYouHave": "Vous avez une constante mathématique de {{const}}. Les impôts sont divisés par {{amount}}.",
     "costTesseracts": "Coût : {{tesseracts}} Tesseracts",
-    "requiresTesseracts": "Requires {{tesseracts}} Tesseracts",
-    "mindPalaceDominion": "The MIND Palace takes dominion over your Buildings.",
+    "requiresTesseracts": "Nécessite {{tesseracts}} Tesseracts",
+    "mindPalaceDominion": "Le Palais de l'ESPRIT domine vos Bâtiments.",
     "autoTesseract": "L'auto-acheteur économisera au moins {{tesseracts}} Tesseracts. [Changez la valeur ci-dessus].",
     "autoAscensionTesseract": "Lors de l'Ascension, l'auto-acheteur gardera au moins {{percent}}% de vos Tesseracts. [Changez la valeur ci-dessus].",
     "excessiveWealth": "À cause de votre richesse excessive, la production de Pièces est divisée par {{div}} pour payer les impôts ! {{- warning}}",
@@ -6294,7 +6294,7 @@
   "runes": {
     "runeName": "Rune <b><<{{color}}|{{name}}>></b>",
     "offeringsYouHave": "Vous avez {{offerings}} Offrandes.",
-    "buyAll": "Buy ALL Rune",
+    "buyAll": "Achetez TOUTES les Runes",
     "gainExp": "Gagnez {{amount}}x EXP par Offrande sacrifiée.",
     "recycleChance": "Vous avez {{amount}} de Recyclage. Le nombre d'Offrandes nécessaires pour monter de niveau les Runes, Bénédictions et Esprits est divisé par {{mult}} !",
     "recycleChanceDividedBy": "Vous avez {{amount}} de Recyclage. Le nombre d'Offrandes nécessaires pour monter de niveau les Runes, Bénédictions et Esprits est multiplié par {{div}}.",
@@ -6580,9 +6580,9 @@
     },
     "blessings": {
       "blessingName": "Bénédiction de la Rune <b><<{{color}}|{{name}}>></b>",
-      "buyAmountOne": "One Blessing Level",
-      "buyAmountMax": "Max Blessing Levels",
-      "buyAll": "Buy ALL Blessing",
+      "buyAmountOne": "Un Niveau de Bénédiction",
+      "buyAmountMax": "Niveau de Bénédiction Maximum",
+      "buyAll": "Achetez TOUTES les Bénédictions",
       "blessingLevel": "Niveau de Bénédiction <<orchid | {{amount}}>>",
       "blessingPower": "Puissance de Bénédiction : <<turquoise|{{value}}>> =-=-= Effet : {{desc}}",
       "rewards": {
@@ -6659,9 +6659,9 @@
         "description": "Moi aussi, j'ai un diplôme théorique en Physique.",
         "obtainium": "<<pink | Gain d'Obtainium +{{val}}>> (+1% par tranche de num:((777777)) de Puissance d'Esprit)"
       },
-      "buyAll": "Buy ALL Spirit",
-      "buyAmountOne": "One Spirit Level",
-      "buyAmountMax": "Max Spirit Levels",
+      "buyAll": "Achetez TOUS les Esprits",
+      "buyAmountOne": "Un Niveau d'Esprit",
+      "buyAmountMax": "Niveaux d'Esprit Maximum",
       "increaseLevel": "Augmenter le niveau de <<lightgoldenrodyellow|{{amount}}>> [Coût : <<lightgoldenrodyellow|{{offerings}}>> Offrandes]"
     },
     "lockedRune": "VERROUILLÉE",
@@ -6694,7 +6694,7 @@
     "offeringText": "+{{exp}} EXP par Offrande - {{offeringReq}} Offrandes pour +{{levels}}.",
     "maxLevel": "Niveau maximum !",
     "TNL": "+{{levelAmount}} in <<orange | {{offerings}} ☤>>",
-    "nextLevelAt": "Next at <<orange | {{offerings}} Offerings>>",
+    "nextLevelAt": "Prochain à <<orange | {{offerings}} Offerings>>",
     "salvageModal": {
       "global": "Recyclage global : <<lightgreen|{{amount}}>>",
       "modifiers": "Modificateurs de Recyclage ({{name}}) : {{amount}}",
@@ -7789,7 +7789,7 @@
       "title": "Effets du code Add",
       "Quarks": "Valeur de Quarks de base (moyenne) :",
       "AscensionTime": "PL-AT Ω - Temps d'Ascension (secondes réelles) :",
-      "MiscellaneousQuarkMult": "PL-AT Γ - Miscellaneous Quark Multiplier (%):",
+      "MiscellaneousQuarkMult": "PL-AT Γ - Multiplicateur de Quarks Divers (%) :",
       "Octeracts": "PL-AT _ - Gain d'Octeracts (secondes réelles) :",
       "Ambrosia": "PL-AT ΩΩ - Gain d'Ambroisie (secondes réelles) :"
     },
@@ -7819,12 +7819,12 @@
     "miscStats": {
       "title": "Statistiques diverses",
       "FirstPlayed": "Première partie :",
-      "CoinsPrestige": "Coins This Prestige:",
-      "CoinsTranscension": "Coins This Transcension:",
-      "CoinsReincarnation": "Coins This Reincarnation:",
-      "CoinsAscension": "Coins This Ascension:",
-      "CoinsSingularity": "Coins This Singularity:",
-      "TotalCoins": "Total Coins Ever:",
+      "CoinsPrestige": "Pièces Ce Prestige :",
+      "CoinsTranscension": "Pièces Cette Transcendance :",
+      "CoinsReincarnation": "Pièces Cette Réincarnation :",
+      "CoinsAscension": "Pièces Cette Ascension :",
+      "CoinsSingularity": "Pièces Cette Singularité :",
+      "TotalCoins": "Nombre Total de Pièces :",
       "PrestigeCount": "Nombre de Prestiges :",
       "FastestPrestige": "Prestige le plus rapide :",
       "MaxOfferings": "Offrandes maximum :",
@@ -8631,7 +8631,7 @@
       },
       "add": {
         "calculator3": "Grâce à la PL-AT Ω vous avez également obtenu {{x}} secondes réelles sur votre chronomètre d'ascension !",
-        "calculator5": "Thanks to PL-AT Γ, today's Miscellaneous Quark multiplier is now <<cyan|x{{x}}>>!",
+        "calculator5": "Grâce au PL-AT Γ, le multiplicateur de Quarks Divers d'aujourd'hui est désormais <<cyan|x{{x}}>> !",
         "calculator6": "Enfin, grâce à la PL-AT _ vous avez obtenu {{x}} secondes de génération d'Octeract !",
         "calculator7": "Enfin, grâce à la PL-AT Ω, vous avez obtenu {{x}} secondes réelles de points de la barre d'Ambroisie !",
         "calculatorSolution": "Pour {{w}} Quarks ou rien : que font {{x}} + {{y}} ? La réponse est {{z}} selon votre calculatrice.",
@@ -8709,7 +8709,7 @@
     "singularityConfirm1": "Alors, qu'en dites-vous ? Voulez-vous entrer dans la Singularité ?",
     "singularityConfirm2": "Êtes-vous sûr·e de vouloir entrer dans la Singularité ?",
     "singularityConfirm3": "Êtes-vous VRAIMENT SÛR·E ? Vous ne pourrez pas retourner en arrière (sans une ancienne sauvegarde) ! Confirmez une dernière fois pour valider votre décision.",
-    "noAntiquity": "Hmph. Please return with an Antiquity. Level up the Antiquities of Ant God Rune in the Runes tab. -Ant God",
+    "noAntiquity": "Hmph. Veuillez revenir avec une Antiquité. Améliorez la Rune des Antiquités du Dieu Fourmi dans l'onglet des Runes. - Dieu Fourmi",
     "insideSingularityChallenge": "Derpsmith pense que vous êtes dans un Défi de Singularité. Vous pouvez en sortir en cliquant sur l'icône de Défi dans l'onglet des EXALTs.",
     "gameBeat": "Bien. Il semble que vous avez atteint l'œil de la Singularité. J'en suis satisfait. Cela signifie également qu'il n'y a nulle part ailleurs où aller. Du moins, pas tant que de plus grandes puissances n'allongent votre voyage.",
     "exitAscensionChallenge": "Êtes-vous absolument certain·e que vous souhaitez quitter le défi d'Ascension ? Vous aurez besoin de compléter le défi 10 à nouveau avant de pouvoir de faire une nouvelle tentative !",
@@ -8862,8 +8862,8 @@
       "steam": "Lier Steam"
     },
     "unlink": {
-      "discord": "Unlink Discord",
-      "patreon": "Unlink Patreon"
+      "discord": "Délier Discord",
+      "patreon": "Délier Patreon"
     },
     "unlinkConfirm": {
       "discord": "Are you sure you want to unlink your Discord account? You will lose your Discord role bonuses and any active Discord subscription benefits.",
