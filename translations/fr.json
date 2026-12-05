@@ -654,7 +654,7 @@
     "purpleHoneyLuck": "Chance du Miel Violet : <<var(--purple-text-color)|{{luck}}>>",
     "purpleHoneyLuckTwoMind": "Chance du Miel Violet pour le Miel Violet : <<var(--purple-text-color)|{{luck}}>> [<<var(--purple-text-color)|{{unmodifiedLuck}}>> pour tout le reste]",
     "purpleHoneyExtractionMultiplier": "Multiplicateur d'extraction : <<gold|{{multiplier}}>> [<<gold|{{chance}}%>> de chances d'avoir +1]",
-    "percentageOption0": "0%",
+    "percentageOption0": "0 %",
     "percentageOption50": "50%",
     "percentageOption100": "100%",
     "ambrosiaBarPointPercentageAriaLabel": "Pourcentage de la production de points de la Barre d'Ambroisie redirigé vers l'Encabulateur",
