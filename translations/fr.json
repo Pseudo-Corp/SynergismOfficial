@@ -323,7 +323,7 @@
       "quickSave": "ENREGISTRER DANS LA CONFIGURATION {{n}}",
       "quickSaveEmpty": "ENREGISTRER DANS LA CONFIGURATION : -",
       "quickSaveNone": "Chargez ou enregistrez d'abord un emplacement de configuration : ce bouton écrasera ensuite ce même emplacement !",
-      "invalidCleared": "Loadout {{n}} is invalid and has been cleared."
+      "invalidCleared": "La configuration {{n}} est invalide et a été effacée."
     },
     "edit": {
       "enter": "MODIFIER LES NIVEAUX",
@@ -654,7 +654,7 @@
     "purpleHoneyLuck": "Chance du Miel Violet : <<var(--purple-text-color)|{{luck}}>>",
     "purpleHoneyLuckTwoMind": "Chance du Miel Violet pour le Miel Violet : <<var(--purple-text-color)|{{luck}}>> [<<var(--purple-text-color)|{{unmodifiedLuck}}>> pour tout le reste]",
     "purpleHoneyExtractionMultiplier": "Multiplicateur d'extraction : <<gold|{{multiplier}}>> [<<gold|{{chance}}%>> de chances d'avoir +1]",
-    "percentageOption0": "0 %",
+    "percentageOption0": "0%",
     "percentageOption50": "50%",
     "percentageOption100": "100%",
     "ambrosiaBarPointPercentageAriaLabel": "Pourcentage de la production de points de la Barre d'Ambroisie redirigé vers l'Encabulateur",
@@ -3511,9 +3511,9 @@
       "lockedCubeAllusion": "Renforce aussi un type de Cube que vous n'avez pas encore débloqué...",
       "chronometer": "Ces Ascensions sont plutôt lentes, non ? Tu prendras bien +1.2% de temps d'Ascension supplémentaire par niveau ?",
       "infiniteAscent": "Bon, pour une somme exorbitante, vous pouvez obtenir la 6e rune, qui donne +num:((0.2))% de Quarks et +1% de tous les types de Cubes par niveau !",
-      "calculator": "Le PL-AT peut faire des additions en une fraction de seconde. C'est à peu près tout par contre. +20% de Quarks de l'utilisation du code \"add\" par niveau, le premier niveau donne la réponse et le dernier le fait automatiquement !",
-      "calculator2": "Le PL-AT X a une capacité de mémoire agrandie, vous permettant de stocker 30 minutes supplémentaires (1800 secondes) au code \"add\" par niveau. \"Add\" donne +25% de Quarks en plus tout les 3 niveaux !",
-      "calculator3": "Le PL-AT Ω est infusé avec de L'Unobtainium, ce qui est franchement épique ! Mais en outre, il réduit la variance des Quarks par code \"add\" de 10% par niveau, ce qui vous donne plus de chances d'avoir le multiplicateur maximal, et donne +10% de Quarks venants du code \"add\" par niveau. Il a également la capacité d'ajouter +60 secondes au Compteur d'Ascension par niveau en utilisant ce code.",
+      "calculator": "La PL-AT peut faire des additions en une fraction de seconde. C'est à peu près tout par contre. +20% de Quarks de l'utilisation du code \"add\" par niveau, le premier niveau donne la réponse et le dernier le fait automatiquement !",
+      "calculator2": "La PL-AT X a une capacité de mémoire agrandie, vous permettant de stocker 30 minutes supplémentaires (1800 secondes) au code \"add\" par niveau. \"Add\" donne +25% de Quarks en plus tout les 3 niveaux !",
+      "calculator3": "La PL-AT Ω est infusé avec de L'Unobtainium, ce qui est franchement épique ! Mais en outre, il réduit la variance des Quarks par code \"add\" de 10% par niveau, ce qui vous donne plus de chances d'avoir le multiplicateur maximal, et donne +10% de Quarks venants du code \"add\" par niveau. Il a également la capacité d'ajouter +60 secondes au Compteur d'Ascension par niveau en utilisant ce code.",
       "calculator4": "La PL-AT δ tourne à num:((4096)) Hz, une énorme amélioration par rapport aux modèles précédents. Réduit l'intervalle entre les utilisations du code 'Add' de 4% par niveau ! Le dernier niveau permet de stocker 3 heures de plus (10,800 secondes) !",
       "calculator5": "Le model PL-AT Γ permet, par miracle, des calculs toujours plus 'puissants', quoi que ça puisse vouloir dire. Chaque utilisation du Code \"add\" augmente le multiplicateur de Quarks Divers d'aujourd'hui par +0,01% par niveau, jusqu'à +100%. Vous stockez également 1 minute bonus par niveau (60 secondes) et 80 minutes supplémentaires quand au maximum (4800 secondes) !",
       "calculator6": "Le modèle PL-AT _ a été créé par Derpsmith, avant qu'il ne se soit fait bannir de l'industrie pour toujours. Gagnez une seconde d'Octeracts par utilisation par niveau. Le dernier niveau donne 24 de capacité supplémentaire !",
@@ -3846,7 +3846,7 @@
       "shopPurpleHoneyLuck": "Amplificateur de Chance du Miel Violet",
       "shopPurpleHoneyLuckFreeLevels": "Amplificateur d'Amplificateur de Chance du Miel Violet",
       "shopFreeQuarkUpgrades": "Tambour dans la Terre",
-      "shopCorruptionScalingReduction": "Aveuglé par la Lumière",
+      "shopCorruptionScalingReduction": "Blinded by the Light",
       "shopPrestigeCount": "Compteur de Prestiges",
       "shopTranscensionCount": "Compteur de Transcendances",
       "shopReincarnationCount": "Compteur de Réincarnations",
@@ -3968,7 +3968,7 @@
         "export": "Exportation de la partie",
         "dailyCode": "Code 'daily'",
         "addCode": "Code 'add'",
-        "timeCode": "Code 'heure'",
+        "timeCode": "Code 'time'",
         "promoCodes": "Codes promotionnels à usage unique",
         "challenges": "Complétions de Défis",
         "synthesis": "Synthèse d'Ambroisie Violette",
@@ -6581,7 +6581,7 @@
     "blessings": {
       "blessingName": "Bénédiction de la Rune <b><<{{color}}|{{name}}>></b>",
       "buyAmountOne": "Un Niveau de Bénédiction",
-      "buyAmountMax": "Niveau de Bénédiction Maximum",
+      "buyAmountMax": "Niveaux de Bénédiction Maximum",
       "buyAll": "Achetez TOUTES les Bénédictions",
       "blessingLevel": "Niveau de Bénédiction <<orchid | {{amount}}>>",
       "blessingPower": "Puissance de Bénédiction : <<turquoise|{{value}}>> =-=-= Effet : {{desc}}",
@@ -6660,7 +6660,7 @@
         "obtainium": "<<pink | Gain d'Obtainium +{{val}}>> (+1% par tranche de num:((777777)) de Puissance d'Esprit)"
       },
       "buyAll": "Achetez TOUS les Esprits",
-      "buyAmountOne": "Un Niveau d'Esprit",
+      "buyAmountOne": "Un seul Niveau d'Esprit",
       "buyAmountMax": "Niveaux d'Esprit Maximum",
       "increaseLevel": "Augmenter le niveau de <<lightgoldenrodyellow|{{amount}}>> [Coût : <<lightgoldenrodyellow|{{offerings}}>> Offrandes]"
     },
