@@ -3507,7 +3507,7 @@
       "hypercubeToQuark": "Vos gains de Quarks via les Hypercubes sont faiblards ? Achetez ceci pour +50% de Quarks à l'ouverture des Hypercubes Wow!, pour toujours ! Les niveaux suivants donnent jusqu'à +50% de plus, avec une décroissance exponentielle.",
       "seasonPass2": "Cinq fois plus cher, deux fois plus de fun ! +num:((1.5))% d'Hypercubes Wow! et de Cubes Platonics par niveau.",
       "seasonPass3": "Bon, là c'est juste abusé. +num:((1.5))% d'Hepteracts Wow! et d'Octeracts par niveau !",
-      "seasonPass3Locked": "Bon, là, ça devient ridicule. +num:((1.5))% d'Hepteracts Wow! par niveau !",
+      "seasonPass3Locked": "Bon, là, c'est juste abusé. +num:((1.5))% d'Hepteracts Wow! par niveau !",
       "lockedCubeAllusion": "Renforce aussi un type de Cube que vous n'avez pas encore débloqué...",
       "chronometer": "Ces Ascensions sont plutôt lentes, non ? Tu prendras bien +1.2% de temps d'Ascension supplémentaire par niveau ?",
       "infiniteAscent": "Bon, pour une somme exorbitante, vous pouvez obtenir la 6e rune, qui donne +num:((0.2))% de Quarks et +1% de tous les types de Cubes par niveau !",
@@ -5528,8 +5528,8 @@
       "description": "Libérez ce monde du péché.",
       "current": "Remise à 0 de toutes les Corruptions pour votre Ascension actuelle. Ne réinitialise pas votre Ascension.",
       "currentHighest": "Règle la prochaine Ascension au niveau {{level}}, votre plus haut niveau terminé. Cette Ascension descend aussi à ce niveau si elle est plus haute. Ne réinitialise pas votre Ascension en cours.",
-      "currentKeepNext": "Set this Ascension to Corruption level 0. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
-      "currentHighestKeepNext": "Drop this Ascension to level {{level}}, your highest cleared level, if it is higher. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
+      "currentKeepNext": "Remise à 0 de toutes les Corruptions pour votre Ascension actuelle. Le Niveau de Corruption de la prochaine Ascension reste inchangé. Ne réinitialise pas votre ascension actuelle.",
+      "currentHighestKeepNext": "Abaisse cette Ascension au niveau {{level}}, votre plus haut niveau réussi, s'il est plus élevé. Le Niveau de Corruption de votre prochaine Ascension reste inchangé. Ne réinitialise pas votre Ascension actuelle.",
       "planned": "Appuyez sur ce gros bouton 'Réinitialiser les Corruptions' pour confirmer votre décision.",
       "multiplier": "Remarque : si vous avez besoin d'utiliser ceci, vous avez peut-être eu les yeux plus gros que le ventre."
     },
@@ -5575,8 +5575,8 @@
       "heading": "Cette Ascension",
       "c10": "Complétions du Défi 10",
       "tokensGained": "Jetons gagnés",
-      "sinceSuccessful": "Since Last Ascension with a Challenge 10 Completion",
-      "sinceAttempted": "Since Last Ascension",
+      "sinceSuccessful": "Depuis la Dernière Ascension avec une Complétion du Défi 10",
+      "sinceAttempted": "Depuis la Dernière Ascension",
       "realTime": "Afficher le temps réel",
       "tokensValue": "{{earned}}",
       "tokensValueBonus": "{{earned}} ({{base}} +{{percent}}%)"
@@ -5646,7 +5646,7 @@
           "addExtra": "+ Modifier aussi après l'Ascension",
           "extras": {
             "loadout": "Configuration de Corruption",
-            "rule": "Auto Ascension Rule"
+            "rule": "Règle d'Auto Ascension"
           },
           "startHeading": "Comment voulez-vous commencer ?",
           "start": {
@@ -5659,7 +5659,7 @@
             "outsideChallenges": "Hors des Défis",
             "climbWhenFast": "Monter si c'est rapide",
             "declimbWhenStuck": "Descendre si c'est bloqué",
-            "ascendOnStall": "Ascend on Stall",
+            "ascendOnStall": "Ascension si ça stagne",
             "bestLevel": "Meilleur niveau récent"
           },
           "removeGroup": "Supprimer le groupe",
@@ -5691,8 +5691,8 @@
             "cc": "Complétions de Défi (Score pour le Défi 15)",
             "mc": "Défi au maximum",
             "stall": "Secondes depuis la dernière hausse d'un type de Cube par seconde",
-            "at": "Since Last Ascension, In-game (seconds)",
-            "rt": "Since Last Ascension, Real (seconds)",
+            "at": "Depuis la Dernière Ascension, en jeu (en secondes)",
+            "rt": "Depuis la Dernière Ascension, en temps Réel (en secondes)",
             "sg": "Singularité actuelle",
             "aag": "Niveau des Antiquités du Dieu Fourmi",
             "gs": "Section du jeu",
@@ -5751,18 +5751,18 @@
           "ambrosiaLoadoutSlot": "Configuration d'Ambroisie {{slot}}",
           "ambrosiaLoadoutWrite": "Configuration d'Ambroisie {{slot}} chargée",
           "ruleWriteActions": {
-            "enable": "Turn on",
-            "disable": "Turn off",
-            "cooldown": "Cooldown (real seconds)",
-            "clearCooldown": "Clear cooldown"
+            "enable": "Activer",
+            "disable": "Désactiver",
+            "cooldown": "Refroidissement (secondes réelles)",
+            "clearCooldown": "Effacer le refroidissement"
           },
           "ruleWrites": {
-            "enable": "Rule {{slot}} turned on",
-            "disable": "Rule {{slot}} turned off",
-            "cooldown": "Rule {{slot}} on cooldown for {{seconds}} real seconds",
-            "clearCooldown": "Rule {{slot}} cooldown cleared"
+            "enable": "La règle {{slot}} a été activée",
+            "disable": "La règle {{slot}} a été désactivée",
+            "cooldown": "Règle {{slot}} en refroidissement pour {{seconds}} secondes réelles",
+            "clearCooldown": "Refroidissement pour la règle {{slot}} effacé"
           },
-          "cooldownLabel": "Cooldown (optional, real seconds)",
+          "cooldownLabel": "Refroidissement (optionnel, réelles secondes)",
           "cooldownDescription": "Temps de rechargement : {{seconds}} secondes réelles",
           "modifierStates": {
             "enable": "Activer",
@@ -5830,12 +5830,12 @@
           "unknownModifier": "Ligne {{line}}, colonne {{column}} : modificateur inconnu. Utilisez en tant que (Sacrifice de Fourmis auto), cs (Balayage des Défis), co (Ouverture auto des Cubes), tb (Bâtiments de Tesseracts automatiques), cu (Améliorations de Cubes automatiques), pu (Améliorations Platoniques automatiques), ha (Fabrication d'Hepteracts automatiques), al (Configuration d'Ambroisie), cd (Refroidissement) ou r1 à r8 (Règle).",
           "invalidModifierValue": "Ligne {{line}}, colonne {{column}} : les modificateurs doivent valoir 1 (activer) ou 0 (désactiver).",
           "duplicateModifier": "Ligne {{line}}, colonne {{column}} : ce modificateur est déjà défini pour cette règle.",
-          "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s{{slots}}. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
+          "invalidLoadout": "Ligne {{line}}, colonne {{column}} : les Configurations vont de s1 à s{{slots}}. Réglez une Configuration à un nombre entier de 0 ou plus (s3=25), ou augmentez/diminuez-la d'un nombre entier d'au moins 1 (s3+2, s3-2).",
           "duplicateLoadout": "Ligne {{line}}, colonne {{column}} : cette Configuration est déjà modifiée par cette règle.",
-          "invalidRuleWrite": "Line {{line}}, column {{column}}: Rules are r1 to r{{slots}}. Turn a rule on (r3=1) or off (r3=0), put it on cooldown for a number of real seconds of 0 or more (r3=cd(60)), or clear its cooldown (r3=cd).",
-          "duplicateRuleWrite": "Line {{line}}, column {{column}}: This rule already changes that rule slot.",
+          "invalidRuleWrite": "Ligne {{line}}, colonne {{column}}: Les règles sont r1 à r{{slots}}. Activer une règle (r3=1) ou désactiver (r3=0), mettez un temps de refroidissement pendant un certain nombre de secondes réelles de 0 ou plus (r3=cd(60)), ou effacer son temps de refroidissement (r3=cd).",
+          "duplicateRuleWrite": "Ligne {{line}}, colonne {{column}} : cette règle est déjà modifiée par cet emplacement de règle.",
           "invalidAmbrosiaLoadout": "Ligne {{line}}, colonne {{column}} : les Configurations d'Ambroisie vont de al=1 à al=16.",
-          "invalidCooldown": "Line {{line}}, column {{column}}: Cooldowns are cd= followed by a number of real seconds of 0 or more, like cd=60.",
+          "invalidCooldown": "Ligne {{line}}, colonne {{column}}: Les temps de refroidissement sont cd= suivis par un certain nombre de secondes réelles de 0 ou plus, comme cd=60.",
           "tooManyComparisons": "Ligne {{line}}, colonne {{column}} : une condition ou exception peut avoir 16 comparaisons au maximum.",
           "ruleTooLong": "Ligne {{line}} : la règle est trop longue."
         }
@@ -8866,12 +8866,12 @@
       "patreon": "Délier Patreon"
     },
     "unlinkConfirm": {
-      "discord": "Are you sure you want to unlink your Discord account? You will lose your Discord role bonuses and any active Discord subscription benefits.",
-      "patreon": "Are you sure you want to unlink your Patreon account? You will lose any active Patreon subscription benefits.",
-      "default": "Are you sure you want to unlink your {{platform}} account?"
+      "discord": "Êtes-vous sûr de vouloir dissocier votre compte Discord ? Vous perdrez vos bonus de rôle Discord et tous les avantages de l'abonnement Discord actifs.",
+      "patreon": "Êtes-vous sûr de vouloir dissocier votre compte Patreon ? Vous perdrez tous les avantages de l'abonnement Patreon actif.",
+      "default": "Êtes-vous sûr de vouloir dissocier votre compte {{platform}} ?"
     },
-    "unlinkSuccess": "Your {{platform}} account has been unlinked.",
-    "unlinkFailed": "Failed to unlink your {{platform}} account. Please try again."
+    "unlinkSuccess": "Votre compte {{platform}} a été dissocié.",
+    "unlinkFailed": "Impossible de dissocier votre compte {{platform}}. Veuillez réessayer."
   },
   "mobile": {
     "updates": {
@@ -8940,7 +8940,7 @@
       "confirmActivation": "Vous êtes sur le point d'activer un(e) {{name}} pour {{cost}} PseudoCoins. Continuer ?",
       "confirmFreeActivation": "Vous êtes sur le point d'activer un(e) de vos {{name}} gratuit(e)s. Aucun PseudoCoin ne sera dépensé. Continuer ?",
       "cancelled": "L'achat a été annulé.",
-      "ascensionTimeSkipBlocked": "Ascension Timeskips cannot be used during EXALT 7 ($t(singularityChallenge.data.limitedTime.name)) or EXALT 10 ($t(singularityChallenge.data.barDependence.name)).",
+      "ascensionTimeSkipBlocked": "Les sauts de temps d'Ascension ne peuvent être utilisés durant EXALT 7 ($t(singularityChallenge.data.limitedTime.name)) ou EXALT 10 ($t(singularityChallenge.data.barDependence.name)).",
       "activate": "Activer",
       "activateFree": "Activer gratuitement",
       "freeBells": "<<green|Vous avez {{x}} Cloche(s) gratuite(s)>>",
@@ -9008,7 +9008,7 @@
     "failed": "Impossible d'envoyer votre avis : {{error}}"
   },
   "hotkeys": {
-    "note1": "SHIFT + 1 to SHIFT + 8 load Corruption Loadouts 1 to 8 for the next Ascension, and CTRL + SHIFT + 1 to CTRL + SHIFT + 8 load Corruption Loadouts 9 to 16 once unlocked. SHIFT + 9, SHIFT + 0 and SHIFT + BACKQUOTE set the next Ascension to Corruption level 0. You can't change these!",
+    "note1": "MAJ + 1 à MAJ + 8 charger les Configurations de Corruption de 1 à 8 pour la prochaine Ascension, et CTRL + MAJ + 1 à CTRL + MAJ + 8 pour charger les Configurations de Corruption de 9 à 16 une fois débloquées. MAJ + 9, MAJ + 0 et MAJ + GUILLEMET INVERSÉ pour définir la prochaine Ascension au Niveau 0 de Corruption. Vous ne pouvez pas modifier ces raccourcis !",
     "note2": "Pourquoi ne pas commencer en cliquant sur l'un des textes <span style=\"color:var(--gold-color);\">dorés</span> ci-dessus ? Vous pouvez toujours annuler !",
     "reset": "Réinitialiser les raccourcis",
     "mobile": {
