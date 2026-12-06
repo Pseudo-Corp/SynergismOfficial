@@ -1098,18 +1098,21 @@ export interface AutoRuneTarget {
   setEXP: (exp: Decimal) => void
 }
 
-export const runeAutoTarget = (rune: RuneType): AutoRuneTarget => ({
-  levelsPerOOM: getLevelsPerOOM(rune),
-  costCoefficient: runes[rune].costCoefficient,
-  expPerOffering: getRuneEXPPerOffering(rune),
-  level: player.runeLevels[rune],
-  exp: player.runeEXP[rune],
-  setEXP: (exp) => {
-    player.runeEXP[rune] = exp
-    updateLevelsFromEXP(rune)
-    updateRuneLevelAchievementProgress()
+export const runeAutoTarget = (rune: RuneType): AutoRuneTarget => {
+  updateLevelsFromEXP(rune)
+  return {
+    levelsPerOOM: getLevelsPerOOM(rune),
+    costCoefficient: runes[rune].costCoefficient,
+    expPerOffering: getRuneEXPPerOffering(rune),
+    level: player.runeLevels[rune],
+    exp: player.runeEXP[rune],
+    setEXP: (exp) => {
+      player.runeEXP[rune] = exp
+      updateLevelsFromEXP(rune)
+      updateRuneLevelAchievementProgress()
+    }
   }
-})
+}
 
 const autoTargetEXPToLevel = (target: AutoRuneTarget, level: number) => {
   return target.costCoefficient.times(Decimal.pow(10, level / target.levelsPerOOM).minus(1))
