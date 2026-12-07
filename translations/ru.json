@@ -4757,7 +4757,7 @@
     },
     "elevator": {
       "title": "Лифт Сингулярности",
-      "description": "<b><<gold | Используйте лифт чтобы приехать к нужной вам Сингулярности!>></b><br>Вы можете выбрать любую Сингулярность от Сингулярности 1 до <b>{{limit}}</b>",
+      "description": "<b><<gold | Ride the elevator to your target Singularity!>></b><br>You may choose any Singularity from Singularity 1 to <b>{{limit}}</b>",
       "targetSingularity": "Целевая сингулярность: {{target}}",
       "selectTarget": "Выберите нужную вам Сингулярность",
       "teleportButton": "Teleport!",
@@ -8951,7 +8951,7 @@
       "currentTimersSome": "Ends At: <<#8f8|{{timers}}>>",
       "globalEvent": "Глобальное Событие",
       "globalEventActive": "Глобальное Событие: {{events}}",
-      "globalEventNone": "Оставшееся время: <<#8f8|--:--:-->>",
+      "globalEventNone": "Оставшееся время: <#8f8|--:--:-->>",
       "globalEventPage": "Открыть {{name}}",
       "globalEventSome": "Оставшееся время: <<#8f8|{{time}}>>"
     },
