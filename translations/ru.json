@@ -322,7 +322,8 @@
       "imported": "Импортированная заготовка",
       "quickSave": "СОХРАНИТЬ В СЛОТ: {{n}}",
       "quickSaveEmpty": "СОХРАНИТЬ В СЛОТ: -",
-      "quickSaveNone": "Load or save a loadout slot first, then this button will overwrite that same slot!"
+      "quickSaveNone": "Load or save a loadout slot first, then this button will overwrite that same slot!",
+      "invalidCleared": "Loadout {{n}} is invalid and has been cleared."
     },
     "edit": {
       "enter": "ИЗМЕНИТЬ УРОВНИ",
@@ -2287,7 +2288,8 @@
       },
       "ascensionChallenge": "Нажмите, если вы в испытании вознесения и хотите покинуть его. Уже должно быть очевидно!",
       "ascension": "Вознестись, необходимо И-10! Время: {{timeSpent}} секунд. ({{realTimeSpent}} реальных секунд)",
-      "singularity": "Хотите ли вы отказаться от ваших лавр для более великого испытания? Муравьиный Бог подсластит сделку, дав вам {{gqAmount}} золотых кварков. Время: {{timeSpent}} секунд."
+      "singularity": "Хотите ли вы отказаться от ваших лавр для более великого испытания? Муравьиный Бог подсластит сделку, дав вам {{gqAmount}} золотых кварков. Время: {{timeSpent}} секунд.",
+      "singularityNoAntiquity": "Level up the Antiquities of Ant God Rune in the Runes tab to enter the Singularity!"
     },
     "challengeProgress": {
       "line": "{{check}} $t({{name}}) ({{comps}}/{{maxComps}}): <<gold|{{amount}}>> / <<gold|{{required}}>> {{resource}}",
@@ -2791,7 +2793,7 @@
     },
     "4": {
       "name": "Испытание Стоимость+ || {{- value}} Выполнений",
-      "progressName": "Cost+ Challenge",
+      "progressName": "Испытание Стоимость+",
       "flavor": "Вы богатеете, но инфляция ещё не стукнула? Тогда мы идём к вам!",
       "restrictions": "Выйдите за пределы и достигните цели, учитывая что строения монет и алмазов, ускорители, и множители стоят дороже. <br> ☆ Цены растут супер-экспоненциально после покупки <<gold|1,000>> каждого строения. <br> ☆ Каждое завершение понижает цифру выше на <<gold|10>> <br> ☆ Цены ускорителей и множителей <<gold|мгновенно>> растут супер-экспоненциально!",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2810,7 +2812,7 @@
     },
     "5": {
       "name": "Испытание Меньше алмазов || {{- value}} Выполнений",
-      "progressName": "Reduced Diamonds Challenge",
+      "progressName": "Испытание Меньше Алмазов",
       "flavor": "Вы когда-нибудь задумывались откуда у вас столько алмазов?",
       "restrictions": "Выйдите за пределы и достигните цели, учитывая что престижы дают в разы меньше алмазов! <br> ☆ Получение алмазов уменьшена до <<gold | монет^0.01>>",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2829,7 +2831,7 @@
     },
     "6": {
       "name": "Испытание Налоги+ || {{- value}} Выполнений",
-      "progressName": "Higher Tax Challenge",
+      "progressName": "Испытание Больше Налогов",
       "flavor": "Птичка нашептала налоговику, что вы недавно реинкарнировали...",
       "restrictions": "Реинкарнируйте и достигните цели, учитывая что вы платите больше налогов! <br> ☆ Ваша налоговая нагрузка умножена на <<gold|3 * (1 + завершения / 25)^2>> <br> ☆ Ваше производство монет поделено на <<gold | 1e250>>",
       "goal": "Цель: Заработать {{value}} осколков мифов в испытании.",
@@ -2886,7 +2888,7 @@
     },
     "9": {
       "name": "Испытание Без рун || {{- value}} Выполнений",
-      "progressName": "No Runes Challenge",
+      "progressName": "Испытание Без Рун",
       "flavor": "Ставлю на то, что вы даже не заметите исчезновение руны призмы.",
       "restrictions": "Реинкарнируйте и достигните цели, учитывая что руны всегда имеют эффект как на первом уровне. <br> ☆ Ваше производство монет поделено на <<gold | 1e2,000,000>>. Вам, вероятно, понадобится немного галактических крошек. <br> ☆ Ваша налоговая нагрузка уменьшено на <<pink|99.5%>> в качестве компенсации",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2905,7 +2907,7 @@
     },
     "10": {
       "name": "Испытание Садизм I || {{- value}} Выполнений",
-      "progressName": "Sadistic Challenge I",
+      "progressName": "Испытание Садизм I",
       "flavor": "Извиняюсь за то, что я высвободил в мир. Вы читаете запись на полу: \"Вам, вероятно, понадобится 1e300 галактических крошек, чтобы пройти данное испытание. Попробуйте принести в жертву больше муравейников, повысить мастерство муравьёв и стать едиными с муравьиным Богом, чтобы достичь этого.\" ",
       "restrictions": "Реинкарнируйте и достигните цели, но вы проходите смесь из первых пяти испытаний одновременно! <br> ☆ Сила ускорителей = <<gold|1>> всё время! <br> ☆ Сила множителей = <<gold|1>> всё время! <br> ☆ Стоимость строений растёт супер-экспоненциально после <<gold|25,000>> покупок. На это влияет задержка стоимости строений <br> ☆ Получение алмазов уменьшена до <<gold | монеты^0.0001>> <br> ☆ Получения мифов уменьше до <<gold | монеты^0.001>>",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
@@ -2964,7 +2966,7 @@
       "name": "Испытание Налоги+++ || {{- value}} выполнений",
       "progressName": "Tax+++ Challenge",
       "flavor": "Удачи с ФНС, приятель.",
-      "restrictions": "Ascend and reach the goal, but taxes are much higher and grow with challenge completions. <br> ☆ Ant Speed <<gold|^num:((0.23))>> <br> ☆ Each Transcension and Reincarnation Challenge completed multiplies your tax burden by <<gold|num:((1.05))>> (completions awarded at the start of an Ascension do not count) <br> ☆ You can only complete at most one challenge per tick, to help avoid fatal mistakes",
+      "restrictions": "Вознеситесь и достигните цели, но налоги намного выше и растут с завершением испытаний. <br> ☆ Скорость муравьёв <<gold|^num:((0.23))>> <br> ☆ Каждое завершение испытаний Выхода за Пределы и Реинкарнации умножает налоговую нагрузку на <<gold|num:((1.05))>> (завершения, полученные в начале Вознесения не считаются) <br> ☆ Вы можете выполнять только один уровень испытания за такт во избежании серьёзных ошибок",
       "goal": "Цель: Выполните испытание 10 [Испытание Садизм I] {{value}} раз.",
       "per": {
         "1": "Taxes xnum:((0.966))! Current: ",
@@ -2983,7 +2985,7 @@
       "name": "Испытание Без исследований || {{- value}} Выполнений",
       "progressName": "No Research Challenge",
       "flavor": "Измерение, которое никогда не прорвалось через тёмные времена. Многие даже бояться шагнуть.",
-      "restrictions": "Вознеситесь и достигните цели, но вы не получаете ни обтаиниума, ни исследований. <br> ☆ Скорость муравьёв <<gold|^0.2>>",
+      "restrictions": "Вознеситесь и достигните цели, но вы не получаете Обтаниум и не можете приобрести никакие исследования. <br> ☆ Производство Муравьёв <<gold|^num:((0.2))>>",
       "goal": "Цель: Выполните испытание 10 [Испытание Садизм I] {{value}} раз.",
       "per": {
         "1": "+50% к силе эффекта исследования с 1x1 по 1x5. Текущее: ",
@@ -3000,28 +3002,28 @@
     },
     "15": {
       "name": "ИСПЫТАНИЕ САДИЗМ II || {{- value}} выполнений",
-      "progressName": "SADISTIC CHALLENGE II",
+      "progressName": "ИСПЫТАНИЕ САДИЗМ II",
       "flavor": "Худшее злодеяние, которое может совершить человек, это без мучений наблюдать за страданиями других.",
       "restrictions": {
         "intro": "Ветеранам Синергизма приходилось жить в более суровых Порчах, чем вы. Докажите свою ценность, накопив как можно больше Монет под влиянием коварных модификаторов!",
         "modifiers": {
-          "viscosity": "☆ <<orange|Viscosity>>: Free Accelerators and Multipliers are raised to <<gold|^{{value}}>>",
-          "dilation": "☆ <<orange|Time Dilation>>: Global Speed <<gold|×{{value}}>>",
-          "hyperchallenge": "☆ <<orange|The Hyperchallenge Cube>>: Challenge 1-10 requirement exponents <<gold|×{{value}}>>",
-          "illiteracy": "☆ <<orange|Defunded Education>>: Obtainium multipliers are raised to <<gold|^{{value}}>>",
-          "illiteracyImproved": "☆ <<orange|Defunded Education>>: Obtainium multipliers are raised to <<gold|^{{value}}>>, improving up to <<gold|^{{max}}>> as you gain Obtainium",
-          "drought": "☆ <<orange|Drought>>: Salvage for the first five Runes <<gold|{{value}}>>",
-          "recession": "☆ <<orange|Recession>>: Coin gain is raised to <<gold|^{{value}}>>",
-          "recessionImproved": "☆ <<orange|Recession>>: Coin gain is raised to <<gold|^{{value}}>>, improving up to <<gold|^{{max}}>> as you gain Coins",
-          "deflation": "☆ <<orange|Crystal Mine Collapse>>: Diamond gain exponent <<gold|×{{value}}>>",
+          "viscosity": "☆ <<orange|Вязкость>>: Бесплатные Ускорители и Множители возводятся в <<gold|^{{value}}>>",
+          "dilation": "☆ <<orange|Замедление Времени>>: Глобальная Скорость <<gold|×{{value}}>>",
+          "hyperchallenge": "☆ <<orange|Куб Сверхиспытаний>>: Степень требований к Испытаниям 1-10 <<gold|×{{value}}>>",
+          "illiteracy": "☆ <<orange|Образовательский Долг>>: Множители Обтаимиума возводятся в <<gold|^{{value}}>>",
+          "illiteracyImproved": "☆ <<orange|Образовательский Долг>>: Множители Обтаимиума возводятся в <<gold|^{{value}}>>. Эта степень стремится к <<gold|^{{max}}>> по мере получения Обтаиниума",
+          "drought": "☆ <<orange|Засуха>>: Утилизация первых пять рун <<gold|{{value}}>>",
+          "recession": "☆ <<orange|Рецессия>>: Прибыль Монет возводится в <<gold|^{{value}}>>",
+          "recessionImproved": "☆ <<orange|Рецессия>>: Прибыль Монет возводится в <<gold|^{{value}}>>. Эта степень стремится к <<gold|^{{max}}>> по мере получения Монет",
+          "deflation": "☆ <<orange|Коллапс Кристаллических Пещер>>: Степень к прибыли Алмазов <<gold|×{{value}}>>",
           "extinction": "☆ <<orange|Второй Метеорит>>: Количество Улучшений Муравьёв <<gold|÷{{value}}>>",
           "spirit": "<<orange|Богатый Дух>>: Сила Духов <<gold|×{{value}}>><br>(Сложность этих Порч пробуждает боевой <i>дух</i> внутри игрока...)"
         },
         "extraIntro": "А. ну, ещё эти модификаторы подкинем. Для разнообразия. Наслаждайтесь!",
         "extras": {
-          "antSpeed": "☆ Ant Speed <<gold|^num:((0.5))>>",
-          "fortunae": "☆ Fortunae Formicidae effect is multiplied by <<gold|0.0001>>",
-          "tax": "☆ Your Tax burden is reduced by <<pink|num:((99.9995))%>>",
+          "antSpeed": "☆ Скорость Муравьёв <<gold|^num:((0.5))>>",
+          "fortunae": "☆ Эффект Fortunae Formicidae умножается на <<gold|0.0001>>",
+          "tax": "☆ Ваша налоговая нагрузка снижена на <<pink|num:((99.9995))%>>",
           "construction": "☆ <<lime|+num:((1.5)) Конструирования>> за каждое полностью улучшенное Улучшение Платона (текущее <<lime|+{{value}}>>)"
         }
       },
@@ -3042,12 +3044,12 @@
       "legend": "Legends say that if you best this Challenge you get a special cube with seven dimensions. They say legends are <i>forged</i>, not born."
     },
     "header": "Игра кажется слишком лёгкой? Попробуйте эти ситуации! [Чтобы посмотреть информацию об испытании, кликните на иконку!]",
-    "autoChallengeSweepOn": "Авто Зачистка Испытаний [ON]",
-    "autoChallengeSweepOff": "Авто Зачистка Испытаний [OFF]",
+    "autoChallengeSweepOn": "Авто Зачистка Испытаний [ВКЛ]",
+    "autoChallengeSweepOff": "Авто Зачистка Испытаний [ВЫКЛ]",
     "retryChallengesOn": "Повтор Испытаний: ВКЛ",
     "retryChallengesOff": "Повтор Испытаний: ВЫКЛ",
-    "autoRunChalOn": "Автозапуск Испытаний.{{x}} [ON]",
-    "autoRunChalOff": "Автозапуск Испытаний.{{x}} [OFF]",
+    "autoRunChalOn": "Автозапуск Испытаний.{{x}} [ВКЛ]",
+    "autoRunChalOff": "Автозапуск Испытаний.{{x}} [ВЫКЛ]",
     "modeStart": "РЕЖИМ: НАЧАЛО",
     "modeExit": "РЕЖИМ: ВЫХОД",
     "modeOff": "РЕЖИМ: ВЫКЛ.",
@@ -3172,7 +3174,7 @@
       "17": "[2x7] Да. +8 к стемени кристалла за уровень.",
       "18": "[2x8] Квантовое туннелирование ради победы. +20% к глобальной скорости.",
       "19": "[2x9] На протяжении от старта вознесения до после 10 испытания и далее открывает новые улучшения монет.",
-      "20": "[2x10] Автоматизатор рун в магазине теперь автоматически тратит все подношения, разделяя их по всех открытым рунам. Так что работает в 20 раз быстрее. Веселитесь!",
+      "20": "[2x10] The Rune automator in shop now levels every unlocked Rune, splitting Offerings evenly with all other automated purchases. It also buys levels 20 times faster. Have fun!",
       "21": "[3x1] Возможно, вам будет душевнее этот бонус? Добавить +15 базовых Кубов в Банк Кубов за уровень.",
       "22": "[3x2] Эффект дани Артемиса возведён в степень (1 + уровень / 100).",
       "23": "[3x3] За каждые 20 открытых кубов за раз, вы получаете одну случайную дань.",
@@ -3357,8 +3359,8 @@
       "96": "[4x21] Муравьи медленные? Умножте их скорость на (1 + 0.0002 * уровень) за каждого купленного рабочего муравья.",
       "97": "[4x22] Добавляет +2 бесплатных уровня улучшений муравьёв за уровень! Бесплатные уровни требуют соответствующего купленного уровня, чтобы работать!",
       "98": "[4x23] Добавляет ещё +2 бесплатных уровня улучшений муравьёв за уровень!",
-      "99": "[4x24] Are the Quark Upgrades too hot to resist? +0.2x Quark multiplier for Exports and Code 'add' for each level!",
-      "100": "[4x25] Alright, Platonic is off his rocker. +0.2x MORE Quark multiplier for Exports and Code 'add' for each level!",
+      "99": "[4x24] Are the Quark Upgrades too hot to resist? +4% Miscellaneous Quarks per level!",
+      "100": "[4x25] Alright, Platonic is off his rocker. +4% MORE Miscellaneous Quarks per level!",
       "101": "[5x1] А давайте-ка добавим +.001 к эффекту Начальному Муравью за уровень?",
       "102": "[5x2] +1 бесплатный уровнень ко ВСЕМ Муравьям за уровень! Радужная атака!",
       "103": "[5x3] Pray to Ant God for +5% Ant Sacrifice rewards per level!",
@@ -3383,7 +3385,7 @@
       "122": "[5x22] +2% Ant Sacrifice rewards per level.",
       "123": "[5x23] +40 Ant ELO per level.",
       "124": "[5x24] Unlock enhanced toggles for The Great Automator! Be able to control when you Sacrifice based on your Reborn ELO.",
-      "125": "[5x25] Good luck, buddy. [+0.2x Quark multiplier for Exports and Code 'add' per level]",
+      "125": "[5x25] Good luck, buddy. [+4% Miscellaneous Quarks per level]",
       "126": "[6x1] 6 строк? Этого не может быть... (+1% Ускорителей / уровень)",
       "127": "[6x2] И ещё +1% к Усил. Ускорителям / уровень!",
       "128": "[6x3] Трифекта! +1% Множителей / уровень.",
@@ -3438,7 +3440,7 @@
       "177": "[8x2] +Log10(Крошки)% к Скорости Муравьёв за уровень. Довольно крутой бафф, не правда ли?",
       "178": "[8x3] +666 базового ЭЛО за уровень! Жуткое число дьявола.",
       "179": "[8x4] +0.04% more Offerings per level per Midas Talisman level!",
-      "180": "[8x5] +0.2x Quark multiplier for Exports and Code 'add' per level, yet again.",
+      "180": "[8x5] +4% Miscellaneous Quarks per level, yet again.",
       "181": "[8x6] +0.6% Global Speed per level because why not? You're already the speed of light.",
       "182": "[8x7] +0.7% Cubes in Ascension bank per level, from dividends in Wow! Stock.",
       "183": "[8x8] При открытии Гиперкуба, также получите 100 Тессерактов! (Если вам интересно, это работает с 7х3.)",
@@ -3453,7 +3455,7 @@
       "192": "[8x17] Each purchased level of Mortuus Est (the Ant Upgrade) also increases Wow! Cube reward by +0.20%",
       "193": "[8x18] +1% к наградам за Пожертвование Муравьёв за уровень.",
       "194": "[8x19] Увеличивает Мощность Духов И Благословений на +2% за уровень.",
-      "195": "[8x20] +0.2x Quark multiplier for Exports and Code 'add' per level!",
+      "195": "[8x20] +4% Miscellaneous Quarks per level!",
       "196": "[8x21] +0.3% Global Speed per level. Faster than the speed of light?",
       "197": "[8x22] +num:((0.6))% Кубов в Банке Вознесения за уровень. Никто не знает как. Возможно, просчитались.",
       "198": "[8x23] +0.06% Tributes from Cubes per level! Wow! Cubes really has a lot of manufacturing errors in your favor.",
@@ -3472,8 +3474,8 @@
     "autoModeManual": "Автоматический режим: Ручной",
     "maxedResearchesShow": "Maxed Researches: SHOW",
     "maxedResearchesHide": "Maxed Researches: HIDE",
-    "hoverToBuyOn": "Наведите-для-Покупки [ON]",
-    "hoverToBuyOff": "Наведите-для-Покупки [OFF]",
+    "hoverToBuyOn": "Наведите-для-Покупки [ВКЛ]",
+    "hoverToBuyOff": "Наведите-для-Покупки [ВЫКЛ]",
     "hover": "Hover over the grid to get details about Research!",
     "resets": "Сбрасывается при следующем уровне сброса.",
     "resetsOnAscension": "Resets upon <<orange|Ascension>>.",
@@ -3492,10 +3494,11 @@
       "instantChallengeExit": "Instantly gain T Challenge completions up to highest completed when exiting R Challenges.",
       "instantChallengeExitAscension": "Instantly gain T Challenge completions up to highest completed when exiting R Challenges or Ascending.",
       "instantChallengeCompletions": "Gain up to 11 T and R Challenge completions per tick, including those from Researches 3x21 to 3x25.",
-      "antSpeed": "Each level grants +4 Ant ELO per level. Don't ask where it comes from.",
+      "antSpeed": "Каждый уровень даёт +8 ELO Муравьёв за уровень. Не спрашивайте откуда.",
       "cashGrab": "Это обдираловка, но она даёт пару интересных статов. +1% производства Подношений и Обтаниума за уровень.",
       "shopTalisman": "Навсегда открывает талисман Магазина!",
       "shopMindPalace": "There are buildings everywhere for those with the MIND to see! When you purchase any type of building, it no longer deducts resources from you.",
+      "shopFreeRuneLevels": "Your MIND is a miraculous instrument. It contains the information you use to protect your sanity.",
       "seasonPass": "Wow! Кубы дают вам сделку: Купите определённо справедливый Сезонный Пропуск и получите +2.25% больше Кубов и Тессерактов за уровень при Вознесении!",
       "challengeExtension": "Используя какой-нибудь удивительный трюк, вам удаётся увеличить свой лимит Испытаний Реинкарнации на 2 за каждый уровень!",
       "challengeTome": "Расширенное издание: Этот пятый забытый том даёт вам дополнительное снижение показателя требования Испытания 10 на 20 миллионов за каждый уровень. После 60 выполнений Испытания 9 и 10 это также уменьшит коэффициент увеличения требований на 1% за каждый уровень.",
@@ -3508,11 +3511,11 @@
       "lockedCubeAllusion": "Also buffs a type of Cube you haven't yet unlocked...",
       "chronometer": "Как по мне, эти Вознесения малость медленные. Почему бы мне не дать вам +1.2% к скорости таймера за уровень?",
       "infiniteAscent": "Хорошо, за непомерную сумму вы можете получить 6-ю руну, которая даёт +num:((0.2))% Кварков и +1% ко всем типам Кубов за уровень!",
-      "calculator": "PL-AT позволяет выполнить операцию сложения моментально. Только другого толка он не имеет. +14% Кварков когда используете код 'add' за уровень. Первый уровень вам даёт ответ, а последний уровень делает это автоматически!",
-      "calculator2": "PL-AT X имеет увеличенный объём памяти, что позволяет вам хранить 30 дополнительных минут (1,800 секунд) для кода 'add' за уровень. Финальный уровень позволяет 'add' получить на 25% больше Кварков!",
-      "calculator3": "В PL-AT Ω содержится немного Унобтаниума, что просто эпично! Но, кроме того, он уменьшает дисперсию Кварков с помощью кода 'add' на 10% за каждый уровень, что повышает вероятность получения максимального множителя. Также, используя этот код, есть возможность добавить +60 секунд к таймеру Вознесения за каждый уровень.",
+      "calculator": "The PL-AT can do addition in the blink of an eye. Not much else though. +20% Quarks from using code 'add' per level, the first level provides the answer and the final level does it automatically!",
+      "calculator2": "The PL-AT X has improved memory capacity, allowing you to store 30 additional minutes (1,800 seconds) to code 'add' per level. Every 3 levels makes 'add' give +25% more Quarks!",
+      "calculator3": "The PL-AT Ω is infused with some Unobtainium, which is epic! But furthermore, it reduces the variance of Quarks by code 'add' by 10% per level, which makes you more likely to get the maximum multiplier, and gives +10% Quarks from code 'add' per level. It also has the ability to give +60 seconds to Ascension Timer per level using that code.",
       "calculator4": "The PL-AT δ runs at 4,096Hz, which is a huge improvement over previous models. Reduce the interval between 'Add' code uses by 4% per level! Final level adds 32 additional capacity!",
-      "calculator5": "The PL-AT Γ model somehow performs more 'powerful' computations, whatever that means. Each use of Code 'add' increases today's Export Quark multiplier by +0.01% per level. You also store 1 extra minute per level (60 seconds) and 80 additional minutes when maxed (4,800 seconds)!",
+      "calculator5": "The PL-AT Γ model somehow performs more 'powerful' computations, whatever that means. Each use of Code 'add' increases today's Miscellaneous Quark multiplier by +0.01% per level, up to +100%. You also store 1 extra minute per level (60 seconds) and 80 additional minutes when maxed (4,800 seconds)!",
       "calculator6": "Модель PL-AT _ была изготовлена Кукузнецом до того, как он был навсегда изгнан из индустрии. Получите 1 секунду Октерактов за использование за каждый уровень. Финальный уровень дает 24 дополнительных использования!",
       "calculator7": "Модель PL-AT ΩΩ была изготовлена Кукузнецом Ω до того, как он был навсегда изгнан из индустрии. За каждый уровень, +1 реальная секунда Очков Шкалы Амброзии за использование. Финальный уровень дает 48 дополнительных использований!",
       "constantEX": "У торговца остался последний туз в рукаве: это может незначительно усилить ваше второе улучшение константы, но это будет стоить вам целое состояние! С 10% (11% с учётом достижений), предел будет увеличен на 1% за уровень.",
@@ -3522,7 +3525,7 @@
       "seasonPassY": "Это ещё более безумно, чем предыдущее, но вы всё равно его купите. +0.75% КО ВСЕМ Кубам за каждый уровень.",
       "seasonPassZ": "Это, пожалуй, очень хорошо. +1% ко ВСЕМ Кубам за каждый уровень, за каждую Сингулярность!",
       "challengeTome2": "Вы находите последние страницы утерянного тома. Функционально они действуют так же, как и остальные страницы, но у вас может быть до пяти дополнительных!",
-      "instantChallenge2": "Completing an Ascension Challenge other than Challenge 15 doesn't cause a reset.",
+      "instantChallenge2": "Completing an Ascension Challenge other than Challenge 15 doesn't cause a reset, unless Auto Ascend is on and it reaches max completions.",
       "instantChallenge2Reincarnation": "Gain every T and R Challenge completion you can afford each tick.",
       "instantChallenge2Research": "Researches 3x21 to 3x25 gain every completion you can afford each tick.",
       "cubeToQuarkAll": "Начнём с простого - почему бы не получать +0.2% Кварков за открытие Кубов за каждый уровень?",
@@ -3541,9 +3544,9 @@
       "improveQuarkHept2": "Want even stronger Quark Hepts? Gain +0.01 power per level to the Quark Hept Exponent!",
       "improveQuarkHept3": "You are probably asking why I would sell this to you instead of using it for myself. Well... here's +0.01 power per level!",
       "improveQuarkHept4": "+0.01 к степени за уровень... А ты знал что 10^0.01 примерно равно 1.023?",
-      "shopImprovedDaily": "Hey you. Yeah, you! Quarks make seal merchant happy. Get +15% more of them from code 'daily' per level.",
-      "shopImprovedDaily2": "Gain 1 additional free Golden Quark Upgrade and 15% more Quarks from code 'daily' per level!",
-      "shopImprovedDaily3": "Gain 1 additional free Golden Quark Upgrade and 15% more Quarks from code 'daily' per level!",
+      "shopImprovedDaily": "Hey you. Yeah, you! Quarks make seal merchant happy. Get +5% more of them from code 'daily' per level.",
+      "shopImprovedDaily2": "Gain 1 additional free Golden Quark Upgrade and 5% more Quarks from code 'daily' per level!",
+      "shopImprovedDaily3": "Gain 1 additional free Golden Quark Upgrade and 10% more Quarks from code 'daily' per level!",
       "shopImprovedDaily4": "Gain 1 additional free Golden Quark Upgrade and 15% more Quarks from code 'daily' per level!",
       "shopImprovedDaily5": "[Supplied by - Infinity CO.] Gain num:((0.02))% more free Golden Quark Upgrades and num:((0.05))% more Quarks from code 'daily' per level!",
       "offeringEX3": "[Поставка от Компании \"Бесконечность\"] Увеличивает Подношения на 1.2% за уровень, перемножаемо! (Множитель - 1.012^уровень). Каждые 25 уровней даёт +1 Базовое Подношение!",
@@ -3618,8 +3621,8 @@
         "hint": "Enter Stocks or a Quark budget.",
         "stocks": "Stocks to buy",
         "quarks": "Quarks to spend",
-        "summary": "Buy {{levels}} Stocks for {{cost}} Quarks.",
-        "affordable": "You can afford {{levels}} Stocks for {{cost}} Quarks.",
+        "summary": "Buy {{levels}} Stocks worth {{value}} Golden Quarks for {{cost}} Quarks.",
+        "affordable": "You can afford {{levels}} Stocks worth {{value}} Golden Quarks for {{cost}} Quarks.",
         "unavailable": "You can't purchase any Stocks with selected Stocks or budget."
       }
     },
@@ -3646,12 +3649,16 @@
       "obtainiumEX": "Вы получаете на <<pink|{{amount}}>> больше обтаиниума!",
       "obtainiumAuto": "Try to upgrade Research each tick, with <<pink|{{amount}}>> Research Costs.",
       "instantChallenge": "Даже для премиум магазина это довольно очевидно, не так ли?",
-      "antSpeed": "Муравьиный ELO увеличен на <<0>>.",
+      "antSpeed": "Муравьиный ELO увеличен на <<orchid|{{amount}}>>.",
       "cashGrab": "You will gain <<gold|{{amount}}>> more Obtainium and Offerings!",
       "shopTalisman": "Даже для премиум магазина это довольно очевидно, не так ли?",
       "shopMindPalace": {
         "effectHave": "Buildings <<green|DON'T>> cost their nominal resource cost.",
         "effectHaveNot": "Buildings <<red|DO>> cost their nominal resource cost."
+      },
+      "shopFreeRuneLevels": {
+        "effectHave": "Runes, Blessings and Spirits <<green|DON'T>> spend Offerings, and always level up automatically.",
+        "effectHaveNot": "Runes, Blessings and Spirits <<red|DO>> spend Offerings."
       },
       "seasonPass": "Ascensions give <<lightgoldenrodyellow|{{amount}}>> more Wow! Cubes and Tesseracts.",
       "challengeExtension": "Испытания Реинкарнации могут быть выполнены дополнительно <<lime|{{amount}}>> раз.",
@@ -3666,9 +3673,9 @@
       "infiniteAscent": "Первый уровень дает <<cyan|+10%>> Кварков бесплатно!",
       "calculator": "Code 'add' provides <<cyan|{{amount1}}>> more Quarks. AutoAnswer: <<orchid|{{bool1}}>>, AutoFill: <<orchid|{{bool2}}>>",
       "calculator2": "Code 'add' has <<orchid|{{amount1}}>> more capacity. 'add' generates <<cyan|{{amount2}}>> more Quarks.",
-      "calculator3": "Code 'add' rewards are <<orchid|{{amount1}}>> less random. 'add' generates <<orchid|{{amount2}}>> seconds to Ascension Timer.",
+      "calculator3": "Code 'add' rewards are <<orchid|{{amount1}}>> less random and provide <<cyan|{{amount3}}>> more Quarks. 'add' generates <<orchid|{{amount2}}>> seconds to Ascension Timer.",
       "calculator4": "Code 'add' has a <<orchid|{{amount1}}>> shorter interval between uses. Capacity is increased by <<orchid|+{{amount2}}>>.",
-      "calculator5": "Code 'add' increases today's Export Quark multiplier by <<orchid|+{{amount1}}%>>. Capacity is increased by <<orchid|+{{amount2}}>> seconds.",
+      "calculator5": "Code 'add' increases today's Miscellaneous Quark multiplier by <<orchid|+{{amount1}}%>>, up to +100%. Capacity is increased by <<orchid|+{{amount2}}>> seconds.",
       "calculator6": "Код 'add' генерирует <<orchid|{{amount1}}>> секунд для Октерактов. Ёмкость увеличивается на <<orchid|+{{amount2}}>>.",
       "calculator7": "Код 'add' генерирует <<orchid|{{amount1}}>> секунд Очков Шкалы Амброзии. Ёмкость увеличена на <<orchid|+{{amount2}}>>.",
       "constantEX": "<<orange|+{{amount}}%>> max on Constant Upgrade 2",
@@ -3769,6 +3776,7 @@
       "cashGrab": "Cash Grab",
       "shopTalisman": "Талисман \"Пластик\"",
       "shopMindPalace": "The MIND Palace",
+      "shopFreeRuneLevels": "The MIND Altar",
       "seasonPass": "Сезонный Пропуск",
       "challengeExtension": "Reincarnation Challenge EX",
       "challengeTome": "Challenge 10 Requirement Reduce",
@@ -3930,7 +3938,7 @@
         "subatomicShavings": "Subatomic Shavings: <<cyan|x{{x}}>>",
         "purpleQuarkGain": "Lab-Grown Quarks: <<cyan|x{{x}}>>",
         "highestSingularity": "Highest Singularity: <<cyan|x{{x}}>>",
-        "exportResearches": "Researches 4x24, 4x25, 5x25, 8x5 and 8x20: <<cyan|x{{x}}>>",
+        "quarkResearches": "Researches 4x24, 4x25, 5x25, 8x5 and 8x20: <<cyan|x{{x}}>>",
         "octeractExportQuarks": "Improved Download Speeds: <<cyan|x{{x}}>>",
         "calculator5": "PL-AT Γ calculator: <<cyan|x{{x}}>>",
         "shopImprovedDaily": "Improved Daily Code 1: <<cyan|x{{x}}>>",
@@ -3940,6 +3948,7 @@
         "shopImprovedDaily5": "Improved Daily Code 5: <<cyan|x{{x}}>>",
         "calculator": "PL-AT calculator: <<cyan|x{{x}}>>",
         "calculator2": "PL-AT X calculator: <<cyan|x{{x}}>>",
+        "calculator3": "PL-AT Ω calculator: <<cyan|x{{x}}>>",
         "timeCodeHighestSingularity": "Highest Singularity: <<cyan|x{{x}}>>",
         "cookieUpgrade61": "Wow! A tin of Whoopie Pies: <<cyan|x{{x}}>>",
         "reincarnationChallenges": "Reincarnation Challenge Completions: <<cyan|x{{x}}>>",
@@ -3995,7 +4004,7 @@
       "header": "The highest Singularity you've reached is the <span style=\"color: var(--gold-color)\">{{ord}} Singularity.</span><br/>",
       "treeLabel": "Singularity Perk progression tree",
       "treePerkLabel": "$t({{name}}), unlocked at Singularity {{singularity}}",
-      "usesCurrentSing": "This perk uses your current Singularity count. The level of this perk may <<crimson|decrease>> if you are in a lower Singularity.",
+      "usesCurrentSing": "This Perk uses your <<crimson|current>> Singularity, not your all-time highest Singularity.",
       "welcometoSingularity": {
         "name": "Добро пожаловать в Сингулярность!",
         "default": "Welcome to the Singularity! As a perk for reaching this milestone: you can now autocraft Hepteracts (when you unlock them again) and you can BuyMax Platonic Upgrades if they are affordable!"
@@ -4024,10 +4033,7 @@
       },
       "firstClearTokens": {
         "name": "Первый на Убой",
-        "default": "Every Corruption level's First completion bonus is increased by 1 Token!"
-      },
-      "lastClearTokens": {
-        "name": "Финальное Благословение, Кампании",
+        "hasLevel1": "Every Corruption level's First completion bonus is increased by 2 Tokens!",
         "default": "Every Corruption level's First completion bonus is increased by 1 Token!"
       },
       "bonusTokens": {
@@ -4056,7 +4062,7 @@
       },
       "eloBonus": {
         "name": "Advanced... Cheating Tactics?",
-        "default": "You use some highly unconventional methods to increase your Ant ELO! ELO is increased by <<orchid|{{amount}}%>>."
+        "default": "Вы используете ещё более незамысловатые методы, чтобы увеличить ELO муравьёв! ELO увеличивается на <<orchid|{{amount}}%>>."
       },
       "invigoratedSpirits": {
         "name": "Invigorated Spirits!",
@@ -4066,7 +4072,6 @@
       },
       "sweepomatic": {
         "name": "Робот Пыле-сборот Мк.2",
-        "hasLevel1": "Ради экономии ваших кликов, Авто Зачистка Испытаний теперь начинает Испытания Вознесения с И10 и проходит через Испытания Вознесения, если у вас есть Мгновенные Испытания 2!",
         "default": "Ради экономии ваших кликов, Авто Зачистка Испытаний теперь начинает Испытания Вознесения с И10!"
       },
       "superStart": {
@@ -4201,11 +4206,11 @@
         "name": "Безупречная Алхимия",
         "hasLevel2": "После 200-й Сингулярности, Перемотки больше не работают! Вместо этого ваше получение ЗК умножено, а стоимость покупки ЗК разделена, на 8.",
         "hasLevel1": "После 200-й Сингулярности, Перемотки больше не работают! Вместо этого ваше получение ЗК умножено, а стоимость покупки ЗК разделена, на 5.",
-        "default": "Multiply Golden Quark gain by {{ multiplier }}! <br><b>This perk takes into account your current, not highest Singularity!</b><br>Thresholds: s50, s90, s130, s170, s200, s217, s235, s253, s271, s289</br>"
+        "default": "Multiply Golden Quark gain by {{ multiplier }}!<br>Thresholds: s50, s90, s130, s170, s200, s217, s235, s253, s271, s289"
       },
       "skrauQ": {
         "name": "икравК",
-        "default": "Multiply all Quark Gain by (1 + (Singularity - 199)/20)^2. Currently: <<cyan | x{{amt}}>>... Yes, it's <<gray | that good>>.<br><b><<gold | ⚠>> This Perk takes into account your current Singularity count, and not your highest!</b>"
+        "default": "Multiply all Quark Gain by (1 + (Singularity - 199)/20)^2. Currently: <<cyan | x{{amt}}>>... Yes, it's <<gray | that good>>."
       },
       "primalPower": {
         "name": "Первобытная Сила!",
@@ -4827,8 +4832,8 @@
     "closeNotification": "Close notification",
     "announcement": "Announcement",
     "closeAnnouncement": "Close announcement",
-    "autoOnBracket": "Авто [ON]",
-    "autoOffBracket": "Авто [OFF]",
+    "autoOnBracket": "Авто [ВКЛ]",
+    "autoOffBracket": "Авто [ВЫКЛ]",
     "softCapped": "(Предельное значение)",
     "maxed": "(Макс. Ур.)",
     "maxedUpgradesShow": "Maxed Upgrades: SHOW",
@@ -4853,7 +4858,7 @@
     "off": "ВЫКЛ",
     "buyOne": "Купить x1",
     "buyMax": "Купить МАКС",
-    "buyCustom": "Buy: {{amount}}",
+    "buyCustom": "Купить: {{amount}}",
     "buyPercentage": "Buy Percentage:",
     "languageChange": "Смена языка требует перезагрузки! Хотите перезагрузить сейчас?",
     "resources": {
@@ -5010,7 +5015,7 @@
     },
     "crystalEffects": {
       "1": "Производство Построений Алмазов x{{x}}",
-      "2": "Производство Построений Алмазов x{{x}}",
+      "2": "Производство Алмазных строений x{{x}}",
       "3": "Bonus: +{{base}}<br>Diamond Building Production x{{x}}",
       "4": "Crystal --> Coin Exponent +{{x}}",
       "5": "Diamond Building Production x{{x}}"
@@ -5146,7 +5151,7 @@
       "automation": "Магазин Автоматизации",
       "particles": "Улучшения Частиц"
     },
-    "buyAll": "Buy All",
+    "buyAll": "Купить Все",
     "showPurchased": "Purchased Upgrades: SHOW",
     "hidePurchased": "Purchased Upgrades: HIDE",
     "hover": "Наведите на иконку улучшения, чтобы посмотреть детали!",
@@ -5377,7 +5382,7 @@
   "corruptions": {
     "names": {
       "construction": "Конструирование (Грубый Фундамент)",
-      "viscosity": "Viscous Multiplier and Accelerators (Viscosity)",
+      "viscosity": "Множители и Ускорители (Вязкость)",
       "salvage": "Снижение Утилизации (Неудовлетворительные Подношения)",
       "drought": "Less Fruitful Harvests (Drought)",
       "hyperchallenge": "The Hyperchallenge Cube (Hyperchallenge)",
@@ -5523,6 +5528,8 @@
       "description": "Освободите этот мир от греха.",
       "current": "Сбрасывает все Порчи до 0 уровня на текущее вознесение. Не вызывает сброс текущего вознесения.",
       "currentHighest": "Set the next Ascension to level {{level}}, your highest cleared level. This Ascension also drops to that level if it is higher. Does not reset your current Ascension.",
+      "currentKeepNext": "Set this Ascension to Corruption level 0. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
+      "currentHighestKeepNext": "Drop this Ascension to level {{level}}, your highest cleared level, if it is higher. Your next Ascension's Corruption Level is unchanged. Does not reset your current Ascension.",
       "planned": "Нажмите эту большую кнопку \"Сбросить порчи\", чтобы подтвердить своё решение.",
       "multiplier": "Примечание: если вам понадобилось это сделать, вы взяли на себя больше, чем могли вынести."
     },
@@ -5568,8 +5575,8 @@
       "heading": "This Ascension",
       "c10": "Challenge 10 Completions",
       "tokensGained": "Tokens Gained",
-      "sinceSuccessful": "Since Last Successful Ascension",
-      "sinceAttempted": "Since Last Attempted Ascension",
+      "sinceSuccessful": "Since Last Ascension with a Challenge 10 Completion",
+      "sinceAttempted": "Since Last Ascension",
       "realTime": "Show Real Time",
       "tokensValue": "{{earned}}",
       "tokensValueBonus": "{{earned}} ({{base}} +{{percent}}%)"
@@ -5585,10 +5592,10 @@
       "done": "Corruption progress has been reset."
     },
     "intro": "Самая прибыльная затея - это та, на которую немногие отважились бы пуститься.",
-    "traitInfo": "Choose how hard you want your next Ascension to be. <<var(--red-text-color)|Don't bite off more than you can chew...>>",
+    "traitInfo": "Выберите, насколько сложным вы хотите ваше следующее вознесение. <<var(--red-text-color)|Не откусывайте больше, чем вы сможете прожевать...>>",
     "autoAscend": {
-      "on": "Авто Вознесение [ON]",
-      "off": "Авто Вознесение [OFF]",
+      "on": "Авто Вознесение [ВКЛ]",
+      "off": "Авто Вознесение [ВЫКЛ]",
       "requiresC10": "<<gold|⚠>> Auto Ascension Rules will not run until you complete Challenge 10.",
       "requiresCubeUpgrade10": "Buy Cube Upgrade 1x10 in the WOW! Cubes tab to unlock Auto Ascension Rules.",
       "loadouts": {
@@ -5638,7 +5645,8 @@
           "addException": "+ Exception (optional)",
           "addExtra": "+ Also change after Ascending",
           "extras": {
-            "loadout": "Corruption Loadout"
+            "loadout": "Corruption Loadout",
+            "rule": "Auto Ascension Rule"
           },
           "startHeading": "How do you want to start?",
           "start": {
@@ -5651,7 +5659,7 @@
             "outsideChallenges": "Outside Challenges",
             "climbWhenFast": "Climb When Fast",
             "declimbWhenStuck": "Declimb When Stuck",
-            "ascendOnStall": "Ascend on Cube Stall",
+            "ascendOnStall": "Ascend on Stall",
             "bestLevel": "Best Recent Level"
           },
           "removeGroup": "Remove group",
@@ -5683,10 +5691,8 @@
             "cc": "Challenge Completions (Score for Challenge 15)",
             "mc": "Maxed Challenge",
             "stall": "Seconds since a Cube type per second last went up",
-            "t": "Since Last Successful Ascension, In-game (seconds)",
-            "srt": "Since Last Successful Ascension, Real (seconds)",
-            "at": "Since Last Attempted Ascension, In-game (seconds)",
-            "rt": "Since Last Attempted Ascension, Real (seconds)",
+            "at": "Since Last Ascension, In-game (seconds)",
+            "rt": "Since Last Ascension, Real (seconds)",
             "sg": "Current Singularity",
             "aag": "Antiquities of Ant God level",
             "gs": "Game Section",
@@ -5744,6 +5750,20 @@
           "ambrosiaLoadout": "Ambrosia Loadout",
           "ambrosiaLoadoutSlot": "Ambrosia Loadout {{slot}}",
           "ambrosiaLoadoutWrite": "Ambrosia Loadout {{slot}} loaded",
+          "ruleWriteActions": {
+            "enable": "Turn on",
+            "disable": "Turn off",
+            "cooldown": "Cooldown (real seconds)",
+            "clearCooldown": "Clear cooldown"
+          },
+          "ruleWrites": {
+            "enable": "Rule {{slot}} turned on",
+            "disable": "Rule {{slot}} turned off",
+            "cooldown": "Rule {{slot}} on cooldown for {{seconds}} real seconds",
+            "clearCooldown": "Rule {{slot}} cooldown cleared"
+          },
+          "cooldownLabel": "Cooldown (optional, real seconds)",
+          "cooldownDescription": "Cooldown: {{seconds}} real seconds",
           "modifierStates": {
             "enable": "Enable",
             "disable": "Disable"
@@ -5759,6 +5779,8 @@
             "behind": "Rule {{number}} first",
             "waiting": "Waiting",
             "excepted": "Exception",
+            "cooldown": "Cooldown {{time}}",
+            "needsC10": "Needs Challenge 10",
             "locked": "Locked",
             "explain": {
               "ready": "Its condition is met, so it runs next.",
@@ -5766,6 +5788,9 @@
               "behind": "Its condition is met, but Rule {{number}} is higher in the list and runs first.",
               "waiting": "Its condition is not met yet.",
               "excepted": "Its condition is met, but so is its exception, so it is skipped.",
+              "cooldown": "Its condition is met, but it ran less than {{seconds}} real seconds ago, so it is skipped for {{time}}.",
+              "forcedCooldown": "Its condition is met, but a rule put it on cooldown, so it is skipped for {{time}}.",
+              "needsC10": "Its condition is met, but it raises the Corruption level, which needs a Challenge 10 completion this Ascension, so it is skipped.",
               "locked": "It changes Corruptions, which you can't do until you complete Challenge 11, so it is skipped."
             },
             "when": "WHEN:",
@@ -5802,12 +5827,15 @@
           "invalidName": "Line {{line}}, column {{column}}: The rule name is not a valid quoted name.",
           "nameTooLong": "Line {{line}}, column {{column}}: Rule names can be at most 20 characters long.",
           "nameNotAscii": "Line {{line}}, column {{column}}: Rule names can only use English letters, numbers, spaces and standard keyboard symbols.",
-          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout) or s1 to s8 (Loadout).",
+          "unknownModifier": "Line {{line}}, column {{column}}: Unknown modifier. Use as (Auto Ant Sacrifice), cs (Challenge Sweep), co (Auto Open Cubes), tb (Auto Tesseract Buildings), cu (Auto Cube Upgrades), pu (Auto Platonic Upgrades), ha (Auto Hepteract Crafting), al (Ambrosia Loadout), cd (Cooldown), s1 to s8 (Loadout) or r1 to r8 (Rule).",
           "invalidModifierValue": "Line {{line}}, column {{column}}: Modifiers must be set to 1 (enable) or 0 (disable).",
           "duplicateModifier": "Line {{line}}, column {{column}}: This modifier is already set for this rule.",
-          "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s8. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
+          "invalidLoadout": "Line {{line}}, column {{column}}: Loadouts are s1 to s{{slots}}. Set a Loadout to a whole number of 0 or higher (s3=25), or increase or decrease it by a whole number of at least 1 (s3+2, s3-2).",
           "duplicateLoadout": "Line {{line}}, column {{column}}: This Loadout is already changed by this rule.",
+          "invalidRuleWrite": "Line {{line}}, column {{column}}: Rules are r1 to r{{slots}}. Turn a rule on (r3=1) or off (r3=0), put it on cooldown for a number of real seconds of 0 or more (r3=cd(60)), or clear its cooldown (r3=cd).",
+          "duplicateRuleWrite": "Line {{line}}, column {{column}}: This rule already changes that rule slot.",
           "invalidAmbrosiaLoadout": "Line {{line}}, column {{column}}: Ambrosia Loadouts are al=1 to al=16.",
+          "invalidCooldown": "Line {{line}}, column {{column}}: Cooldowns are cd= followed by a number of real seconds of 0 or more, like cd=60.",
           "tooManyComparisons": "Line {{line}}, column {{column}}: A condition or exception can have at most 16 comparisons.",
           "ruleTooLong": "Line {{line}}: Rule is too long."
         }
@@ -5817,6 +5845,7 @@
     "toggles": {
       "autoIncrease": "Set Corruption Level to highest unlocked",
       "cleanseToHighest": "Cleanse to highest Corruption Level cleared",
+      "cleanseKeepsNext": "Cleansing keeps the next Ascension's Corruption Level",
       "manualOnly": "<<gold|⚠>> Settings only apply when you manually Ascend!"
     },
     "controls": {
@@ -5824,21 +5853,21 @@
     }
   },
   "footnotes": {
-    "buildings": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the corresponding tier starting from the top. Press [A] to buy Accelerator, [M] to buy Multiplier, or [B] to buy Accelerator Boost.",
+    "buildings": "Нажмите [1], [2], [3], [4], или [5] на клавиатуре, чтобы купить соответствующий уровень начиная с верхней части. Нажмите [A] для покупки Ускорителя, [M] для покупки Множителя или [B] для покупки Усилителя Ускорителя.",
     "buildings2": "Press [Left arrow] or [Right arrow] on your keyboard to switch tabs. Enjoy!",
-    "crystals": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the respective tiered producer. Press [6], [7], [8], [9] or [0] to buy the corresponding Crystal upgrade starting on the left.",
-    "mythos": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the respective tiered producer.",
-    "particle": "Press [1], [2], [3], [4], or [5] on your keyboard to buy the respective tiered producer.",
-    "upgrade": "Press [1], [2], [3], [4], [5], or [6] on your keyboard to use resources for each upgrades.",
+    "crystals": "Нажмите [1], [2], [3], [4], или [5] чтобы купить производство соответствующего ранга. Нажмите [6], [7], [8], [9], или [0] чтобы купить соответствующие улучшения Кристаллов, начиная слева.",
+    "mythos": "Нажмите [1], [2], [3], [4] или [5] на клавиатуре, чтобы купить производство соответствующего ранга.",
+    "particle": "Нажмите [1], [2], [3], [4] или [5] на клавиатуре, чтобы купить производство соответствующего ранга.",
+    "upgrade": "Нажмите [1], [2], [3], [4], [5] или [6] на клавиатуре, чтобы использовать ресурсы для каждого улучшения.",
     "achievements": {
       "green": "Зелёный фон: Разблокированный.",
       "purple": "Пурпурный фон: Не разблокированный. Даёт бонусный множитель.",
       "red": "Красный фон: Не разблокированный. Разблокирует контент/функции.",
       "none": "Без фона: Не разблокированный. Ничего не даёт."
     },
-    "runes": "Press [1], [2], [3], [4], [5], [6], or [7] on your keyboard to use offerings for each rune, starting with Speed Rune on the left; must have rune unlocked to use hotkey!",
+    "runes": "Нажмите [1], [2], [3], [4], [5], [6] или [7] на клавиатуре, чтобы использовать подношения для каждой руны, начиная с Руны Скорости слева; руна должна быть разблокирована, чтобы использовать горячую клавишу!",
     "challenges": {
-      "hotkey": "Press [1], [2]... up to [0] on your keyboard to enter challenges 1 to 10. Press [E] to exit your Transcension or Reincarnation challenge if stuck!",
+      "hotkey": "Нажмите [1], [2]... до [0] на клавиатуре, чтобы войти в испытания с 1 по 10. Если застряли, нажмите [E], чтобы выйти из испытания Выхода за пределы или Реинкарнации!",
       "finishTranscension": "Если вы неспособны завершить испытание Выхода за пределы, нажмите горячую клавишу ИЛИ кликните на красную кнопку \"С\" в кнопках сброса вверху.",
       "leaveReincarnation": "Вместо этого, чтобы покинуть испытание реинкарнации, нажмите на серую \"С\"!"
     },
@@ -5849,7 +5878,7 @@
     "constructionBonus": "Стоимость этих построений начнёт выходить из-под контроля после покупки <<yellow|{{amount}}>> или более. Это число умножается на Конструирование",
     "hyperscaling": "Рост степени цен становится <<yellow|квадратичным>> после <<yellow|{{threshold}}>> приобретённых построек",
     "accelMultConstruction": "Accelerators, Multipliers and Accelerator Boosts benefit from <<yellow|√Construction>> (<<yellow|×{{amount}}>>) <br> Accelerators scale <<yellow|quadratically>> past <<yellow|{{accelerators}}>> bought <br> Multipliers scale <<yellow|quadratically>> past <<yellow|{{multipliers}}>> bought <br> Accelerator Boosts scale <<yellow|cubically>> past <<yellow|{{boosts}}>> bought",
-    "coinInformation": "You hold <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>] <br> This Ascension: <<gold | {{thisAscension}}>> <br> This Singularity: <<gold | {{thisSingularity}}>> <br> Total Ever: <<gold | {{totalGenerated}}>>",
+    "coinInformation": "You hold <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>]",
     "coinFlavorTexts": {
       "1": "Ваши карманы пустые, но у вас есть 100 монет. За эти 100 монет вам как раз хватит нанять хотя бы одного работника!",
       "2": "Ваши работники работают усердно. Давайте мы купим инвестиции нашими монетами!",
@@ -5881,15 +5910,18 @@
     "taxWarning": "Ваш налог также ограничивает ваше получение монет до {{gain}}/сек.",
     "acceleratorPower": "Сила Ускорения: {{power}}% || Множитель Ускорения: {{mult}}x",
     "multiplierPower": "Сила Множителя: {{power}}х || Множитель: {{mult}}x",
-    "acceleratorBoost": "Reset Diamonds and Diamond Upgrades, but add {{amount}}% Acceleration Power and {{accelsPerBoost}} free Accelerators.",
+    "acceleratorBoost": "Потратьте Алмазы для добавления {{amount}}% к Силе Ускорения и {{accelsPerBoost}} бесплатных Ускорителей.",
+    "acceleratorBoostMindPalace": "Each Accelerator Boost adds {{amount}}% Acceleration Power and {{accelsPerBoost}} free Accelerators.",
     "coinsPerSecond": "Монеты/Сек: {{coins}}",
-    "buy": "Buy",
-    "enableAllAutomation": "Enable all autobuyers",
-    "disableAllAutomation": "Disable all autobuyers",
-    "hideAutomated": "Automated Buildings: HIDE",
-    "showAutomated": "Automated Buildings: SHOW",
+    "buy": "Купить",
+    "enableAllAutomation": "Включить все автопокупщики",
+    "disableAllAutomation": "Выключить все автопокупщики",
+    "hideAutomated": "Автоматизированные Строения: СКРЫТЬ",
+    "showAutomated": "Автоматизированные Строения: ПОКАЗАТЬ",
     "costCoins": "Стоимость: {{coins}} монет.",
+    "requiresCoins": "Requires {{coins}} coins.",
     "costDiamonds": "Стоимость: {{diamonds}} Алмазов.",
+    "requiresDiamonds": "Requires {{diamonds}} Diamonds.",
     "names": {
       "workers": "Работники: {{amount}} [+{{gain}}]",
       "investments": "Инвестиции: {{amount}} [+{{gain}}]",
@@ -5927,7 +5959,7 @@
     "autoPrestige": "{{action}}, когда ваши {{name}} могут увеличиться на {{factor}} [Измените число выше]. Текущий Множитель: {{mult}}.",
     "per": {
       "crystal": "Кристаллы/сек: {{amount}}",
-      "ref": "Пер./сек:{{amount}}",
+      "ref": "Пер./сек: {{amount}}",
       "plants": "Генераторы/сек: {{amount}}",
       "rigs": "Карьеры/сек: {{amount}}",
       "pickaxes": "Кирки/сек: {{amount}}",
@@ -5955,14 +5987,18 @@
     "mythosYouHave": "У вас {{shards}} Осколков Мифов, дающих {{mult}} Усилителей Множителей.",
     "eachMultiplierBoost": "Each Multiplier Boost increases the base effect of Multipliers by 0.02.",
     "costMythos": "Стоимость: {{mythos}} Мифов",
+    "requiresMythos": "Requires {{mythos}} Mythos",
     "atomsYouHave": "У вас <<white|{{atoms}}>> Атомов, что даёт вам <<gold|{{power}}>> Степеней Построек.<br>Каждый купленный Производитель Монет умножает Производство Монет в <<gold|{{power}}>> раз.<br>Множитель к Производству Монет: <<gold|{{mult}}>><br><<orange|Этот множитель не учивыается в Налогообложении и вдобавок увеличивает Предел Налогов.>>",
     "costParticles": "Стоимость: {{particles}} Частиц",
+    "requiresParticles": "Requires {{particles}} Particles",
     "autoReincarnate": "{{name}} когда автотаймер достигнет как минимум {{amount}} реальных секунд. [Изменить число выше]. Текущее время: {{timer}}с.",
     "thanksR2x14": "Благодаря Исследованию 2х14, также умножается производство Кристаллов на {{mult}}",
     "thanksR2x15": "Благодаря Исследованию 2х15, также умножается производство Осколков Мифов на {{mult}}",
     "tesseractsYouHave": "У вас {{tesseracts}} Wow! Тессерактов. Получить больше можно выполняя Испытание 10 в каждом Вознесении.",
     "constantYouHave": "У вас математическая константа {{const}}. Ваши налоги уменьшены в {{amount}} раз.",
     "costTesseracts": "Стоимость: {{tesseracts}} Тессерактов",
+    "requiresTesseracts": "Requires {{tesseracts}} Tesseracts",
+    "mindPalaceDominion": "The MIND Palace takes dominion over your Buildings.",
     "autoTesseract": "Авто закупка сохранит как минимум {{tesseracts}} тессерактов. [Введите число выше].",
     "autoAscensionTesseract": "При Вознесении, Авто закупка сохранит как минимум {{percent}}% от вашего текущего количества тессерактов. [Введите число выше].",
     "excessiveWealth": "Из-за избыточного богатства, производство монет уменьшено в {{div}} раз, чтобы оплатить налоги! {{- warning}}",
@@ -6258,6 +6294,7 @@
   "runes": {
     "runeName": "<b><<{{color}}|{{name}}>></b> Rune",
     "offeringsYouHave": "У вас {{offerings}} подношений.",
+    "buyAll": "Купить ВСЕ Руны",
     "gainExp": "Gain {{amount}}x EXP per Offering sacrificed.",
     "recycleChance": "У вас {{amount}} Утилизации. Количество Подношений, необходимых для улучшений Рун, Благословений и Духов уменьшается в {{mult}} раз!",
     "recycleChanceDividedBy": "У вас {{amount}} Утилизации. Количество Подношений, необходимых для улучшений Рун, Благословений и Духов увеличивается в {{div}} раз.",
@@ -6543,10 +6580,9 @@
     },
     "blessings": {
       "blessingName": "<b><<{{color}}|{{name}}>></b> Rune Blessing",
-      "buyUpTo": "Купить до <<var(--orchid-text-color);|{{amount}}>> Уровней за покупку, если возможно. [Введите для переключения]",
-      "autoRuneOn": "Авто Руны: ВКЛ",
-      "autoRuneOff": "Авто Руны: ВЫКЛ",
-      "allIncreaseLevel": "Повысить Уровень ВСЕХ",
+      "buyAmountOne": "One Blessing Level",
+      "buyAmountMax": "Max Blessing Levels",
+      "buyAll": "Buy ALL Blessing",
       "blessingLevel": "Blessing level <<orchid | {{amount}}>>",
       "blessingPower": "Blessing Power: <<turquoise|{{value}}>> =-=-= Effect: {{desc}}",
       "rewards": {
@@ -6623,7 +6659,9 @@
         "description": "I too have a theoretical degree in Physics.",
         "obtainium": "<<pink | Obtainium Gain +{{val}}>> (+1% per 10,000,000 Spirit Power)"
       },
-      "buyUpTo": "Купить до <<var(--orchid-text-color);|{{amount}}>> Уровней за покупку, если возможно. [Введите для переключения]",
+      "buyAll": "Buy ALL Spirit",
+      "buyAmountOne": "One Spirit Level",
+      "buyAmountMax": "Max Spirit Levels",
       "increaseLevel": "Increase Level By <<lightgoldenrodyellow|{{amount}}>> [Cost: <<lightgoldenrodyellow|{{offerings}}>> Offerings]"
     },
     "lockedRune": "ЗАБЛОКИРОВАНО",
@@ -6656,6 +6694,7 @@
     "offeringText": "+{{exp}} EXP per Offering - {{offeringReq}} Offerings for +{{levels}}.",
     "maxLevel": "Макс. уровень!",
     "TNL": "+{{levelAmount}} in <<orange | {{offerings}} ☤>>",
+    "nextLevelAt": "Next at <<orange | {{offerings}} Offerings>>",
     "salvageModal": {
       "global": "Global Salvage: <<lightgreen|{{amount}}>>",
       "modifiers": "Salvage Modifiers ({{name}}): {{amount}}",
@@ -6768,10 +6807,10 @@
       },
       "sadisticPrequel": {
         "name": "ВОЗВЫШЕНИЕ САДИЗМ III - Приквел",
-        "description": "How much more will Platonic misuse the word 'Sadistic'? [No Golden Quark, Octeract, OR Ambrosia Upgrades. Red Ambrosia Upgrades are still permissible.]",
-        "ScalingReward1": "+6% <<cyan|Quarks>> per completion!",
-        "ScalingReward2": "+6% more <<orange|Free Upgrades>> from code 'Daily' per completion!",
-        "ScalingReward3": "40 Achievement Points!",
+        "description": "Сколько раз переводчик, вместе с Платоном, будут неправильно переводить и употреблять слово 'Садизм?' [Без улучшений Золотых Кварков, Октерактов ИЛИ Амброзии. Красная Амброзия всё ещё допустима.]",
+        "ScalingReward1": "+6% <<cyan|Кварков>> за каждое прохождение!",
+        "ScalingReward2": "+6% <<orange|Бесплатных Улучшений>> от кода 'Daily' за каждое прохождение!",
+        "ScalingReward3": "40 Очков достижений!",
         "UniqueReward1": "1-ое - +50 Бесплатных Улучшений от кода 'Daily\"!",
         "UniqueReward2": "5th - A new <<orchid|Quark Upgrade>>!",
         "UniqueReward3": "10th - Another new <<orchid|Quark Upgrade>>!",
@@ -6783,6 +6822,7 @@
         "salvageMod": "<<lime|♽ Positive Salvage past 100 is vastly reduced (Divide by ln(1 + Positive Salvage))>>",
         "offeringMod": "<<orange|☼ Each digit in your Offering Count divides your Obtainium gain by 2.5>>",
         "obtainiumMod": "<<pink|☢ Each digit in your Obtainium Count divides your Offering gain by 2.5>>",
+        "altarMod": "<<cyan|Ψ The MIND Altar is disabled, so Runes, Blessings and Spirits spend Offerings>>",
         "taxMod": "¢ Gain <<orange|4x>> the taxes when you've beaten Challenge 10, and <<red|5x>> more taxes when you've beaten Challenge 14",
         "capMod": "<<white | ▼ You cannot gain more than (100x + 1) your current Obtainium or Offerings from any source>>",
         "tributeMod": "<<gold | ε When you open Wow! Cubes, the amount of Tributes you get is divided by (ln^3(X + 1)), where X is the total number of Tributes plus Tributes you would otherwise gain>>",
@@ -7749,7 +7789,7 @@
       "title": "Эффекты Кода Add",
       "Quarks": "Базовое Значение Кварков (Среднее):",
       "AscensionTime": "PL-AT Ω - Время Вознесения (Реальные Секунды):",
-      "ExportQuarkMult": "PL-AT Γ - Export Quark Multiplier (%):",
+      "MiscellaneousQuarkMult": "PL-AT Γ - Miscellaneous Quark Multiplier (%):",
       "Octeracts": "PL-AT _ - Получение Октерактов (Реальные Секунды):",
       "Ambrosia": "PL-AT ΩΩ - Получение Амброзии (Реальные Секунды):"
     },
@@ -7779,6 +7819,12 @@
     "miscStats": {
       "title": "Проч. Статистика",
       "FirstPlayed": "First Played:",
+      "CoinsPrestige": "Coins This Prestige:",
+      "CoinsTranscension": "Coins This Transcension:",
+      "CoinsReincarnation": "Coins This Reincarnation:",
+      "CoinsAscension": "Coins This Ascension:",
+      "CoinsSingularity": "Coins This Singularity:",
+      "TotalCoins": "Total Coins Ever:",
       "PrestigeCount": "Счётчик Престижа:",
       "FastestPrestige": "Самый Быстрый Престиж:",
       "MaxOfferings": "Максимум Подношений:",
@@ -8236,7 +8282,7 @@
     "open50%": "Открыть 50%",
     "openCustom": "Своё Количество",
     "openAll": "Открыть Все",
-    "autoOff": "Авто Открытие [OFF]",
+    "autoOff": "Авто Открытие [ВЫКЛ]",
     "autoOn": "Авто Открытие {{percent}}%",
     "unlocked": "Разблокировано!",
     "quarks": {
@@ -8585,7 +8631,7 @@
       },
       "add": {
         "calculator3": "Благодаря ПЛ-АТ Ω вы также получаете {{x}} реальных секунд к вашему Таймеру Вознесения!",
-        "calculator5": "Thanks to PL-AT Γ, today's Export Quark multiplier increased by +{{x}}%!",
+        "calculator5": "Thanks to PL-AT Γ, today's Miscellaneous Quark multiplier is now <<cyan|x{{x}}>>!",
         "calculator6": "Наконец, благодаря PL-AT _ вы получаете {{x}} секунд к созданию Октерактов!",
         "calculator7": "Наконец, благодаря PL-AT Ω, вы получили {{x}} реальных секунд Очков Шкалы Амброзии!",
         "calculatorSolution": "За {{w}} Кварков или ничего: Сколько будет {{x}} + {{y}}? В соответствии с вашим калькулятором, ответ {{z}}.",
@@ -8633,8 +8679,8 @@
     "percentBetweenInclusive": "Значение должно быть число между {{x}} и {{y}} включительно!",
     "percentKeptAt": "Ваш процент остался на {{x}}%.",
     "onAscensionHepteractsCraft": "Ладно. При Вознесении, {{x}}% ваших Гептерактов будут использованы для создания.",
-    "autoUpgradeOn": "Авто Улучшения: [ON]",
-    "autoUpgradeOff": "Авто Улучшения: [OFF]",
+    "autoUpgradeOn": "Авто Улучшения: [ВКЛ]",
+    "autoUpgradeOff": "Авто Улучшения: [ВЫКЛ]",
     "upgradeMaxIfPossible": "Улучшить: МАКС. [если возможно вау]",
     "upgradeOneLevelWow": "Улучшить: 1 Уровень вау",
     "maxPlatOn": "Купить макс. [ВКЛ]",
@@ -8663,7 +8709,7 @@
     "singularityConfirm1": "Итак, что скажете? Хотите ли вы войти в Сингулярность?",
     "singularityConfirm2": "Вы уверены, что хотите войти в Сингулярность?",
     "singularityConfirm3": "Вы ТОЧНО УВЕРЕНЫ? Решение необратимо (без старого сохранения)! Подтвердите в последний раз, чтобы закрепить ваше решение.",
-    "noAntiquity": "Хмпф. Пожалуйста, возвращайтесь с Антиквариатом. Благодарю. - Муравьиный Бог",
+    "noAntiquity": "Hmph. Please return with an Antiquity. Level up the Antiquities of Ant God Rune in the Runes tab. -Ant God",
     "insideSingularityChallenge": "Кукузнец считает, что вы в Испытании Сингулярности. Вы можете покинуть его, кликнув на иконку испытания во вкладке Сингулярность.",
     "gameBeat": "Что ж. Кажется, что вы достигли ока Сингулярности. Я доволен. Это также означает, что отсюда больше некуда идти. По крайней мере, пока высшие силы не расширят ваше приключение.",
     "exitAscensionChallenge": "Вы точно уверены, что хотите закончить Испытание Вознесения? Вам потребуется завершить испытание 10 снова, прежде чем вы сможете начать испытание!",
@@ -8814,7 +8860,18 @@
       "discord": "Link Discord",
       "patreon": "Link Patreon",
       "steam": "Link Steam"
-    }
+    },
+    "unlink": {
+      "discord": "Unlink Discord",
+      "patreon": "Unlink Patreon"
+    },
+    "unlinkConfirm": {
+      "discord": "Are you sure you want to unlink your Discord account? You will lose your Discord role bonuses and any active Discord subscription benefits.",
+      "patreon": "Are you sure you want to unlink your Patreon account? You will lose any active Patreon subscription benefits.",
+      "default": "Are you sure you want to unlink your {{platform}} account?"
+    },
+    "unlinkSuccess": "Your {{platform}} account has been unlinked.",
+    "unlinkFailed": "Failed to unlink your {{platform}} account. Please try again."
   },
   "mobile": {
     "updates": {
@@ -8883,6 +8940,7 @@
       "confirmActivation": "You are about to activate a {{name}} for {{cost}} PseudoCoins. Continue?",
       "confirmFreeActivation": "You are about to activate one of your free {{name}}s. No PseudoCoins will be spent. Continue?",
       "cancelled": "Покупка была отменена.",
+      "ascensionTimeSkipBlocked": "Ascension Timeskips cannot be used during EXALT 7 ($t(singularityChallenge.data.limitedTime.name)) or EXALT 10 ($t(singularityChallenge.data.barDependence.name)).",
       "activate": "Activate",
       "activateFree": "Activate for Free",
       "freeBells": "<<green|You have {{x}} free Bell(s)>>",
@@ -8891,11 +8949,11 @@
       "currentAmountSome": "Current Amount: <<#8f8|{{amount}}>>",
       "currentTimersNone": "Ends At: <<#8f8|--:--:-->>",
       "currentTimersSome": "Ends At: <<#8f8|{{timers}}>>",
-      "globalEvent": "Global Event",
-      "globalEventActive": "Global Event: {{events}}",
-      "globalEventNone": "Timer Remaining: <<#8f8|--:--:-->>",
-      "globalEventPage": "Open {{name}}",
-      "globalEventSome": "Timer Remaining: <<#8f8|{{time}}>>"
+      "globalEvent": "Глобальное Событие",
+      "globalEventActive": "Глобальное Событие: {{events}}",
+      "globalEventNone": "Оставшееся время: <<#8f8|--:--:-->>",
+      "globalEventPage": "Открыть {{name}}",
+      "globalEventSome": "Оставшееся время: <<#8f8|{{time}}>>"
     },
     "timeSkips": {
       "ASCENSION": {
@@ -8950,7 +9008,7 @@
     "failed": "Could not send your feedback: {{error}}"
   },
   "hotkeys": {
-    "note1": "Заготовки соответствуют клавишам SHIFT + 0 по SHIFT + 8 и SHIFT + BACKQUOTE. Эти назначения изменить нельзя!",
+    "note1": "SHIFT + 1 to SHIFT + 8 load Corruption Loadouts 1 to 8 for the next Ascension, and CTRL + SHIFT + 1 to CTRL + SHIFT + 8 load Corruption Loadouts 9 to 16 once unlocked. SHIFT + 9, SHIFT + 0 and SHIFT + BACKQUOTE set the next Ascension to Corruption level 0. You can't change these!",
     "note2": "Why don't you try clicking on one of the item's <span style=\"color:var(--gold-color);\">gold</span> text above to get started? You can always cancel!",
     "reset": "Сброс Горячих Клавиш",
     "mobile": {
