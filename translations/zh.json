@@ -4757,7 +4757,7 @@
     },
     "elevator": {
       "title": "奇点电梯",
-      "description": "<b><<gold|乘坐电梯，前往目标奇点！>></b><br>您可以选择1至<b>{{limit}}</b>之间任意的奇点次数。",
+      "description": "<b><<gold | Ride the elevator to your target Singularity!>></b><br>You may choose any Singularity from Singularity 1 to <b>{{limit}}</b>",
       "targetSingularity": "目标奇点：{{target}}",
       "selectTarget": "选择目标奇点",
       "teleportButton": "传送！",
