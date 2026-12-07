@@ -8951,7 +8951,7 @@
       "currentTimersSome": "Ends At: <<#8f8|{{timers}}>>",
       "globalEvent": "Глобальное Событие",
       "globalEventActive": "Глобальное Событие: {{events}}",
-      "globalEventNone": "Оставшееся время: <#8f8|--:--:-->>",
+      "globalEventNone": "Оставшееся время: <<#8f8|--:--:-->>",
       "globalEventPage": "Открыть {{name}}",
       "globalEventSome": "Оставшееся время: <<#8f8|{{time}}>>"
     },
