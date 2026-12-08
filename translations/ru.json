@@ -5152,8 +5152,8 @@
       "particles": "Улучшения Частиц"
     },
     "buyAll": "Купить Все",
-    "showPurchased": "Purchased Upgrades: SHOW",
-    "hidePurchased": "Purchased Upgrades: HIDE",
+    "showPurchased": "Купленные улучшения: ПОКАЗАТЬ",
+    "hidePurchased": "Купленные улучшения: СКРЫТЬ",
     "hover": "Наведите на иконку улучшения, чтобы посмотреть детали!",
     "hoverOverUpgrade": "Наведите на улучшение, чтобы посмотреть детали!",
     "bought": "КУПЛЕНО!"
@@ -8913,7 +8913,7 @@
     },
     "balances": {
       "pseudoCoins": "PseudoCoins:",
-      "lotus": "Lotus:",
+      "lotus": "Лотос:",
       "loadingPseudoCoins": "Loading PseudoCoins",
       "refresh": "Refresh PseudoCoin balance",
       "loadingLotus": "Loading Lotus"
@@ -8928,7 +8928,7 @@
     "subscriptionSubscribeSteam": "Subscribe with Steam - {{price}}",
     "subscriptionUpgradePrice": "↑ (+{{price}})",
     "subscriptionRenews": "Renews: {{date}}",
-    "subscriptionYouAreHere": "You are here!",
+    "subscriptionYouAreHere": "Вы находитесь здесь!",
     "consumables": {
       "tipReceived": "За последнюю минуту, вас поблагодарило {{offlineTime}} человек!",
       "thanks": "Усилитель активирован! Спасибо за поддержку игры!",
