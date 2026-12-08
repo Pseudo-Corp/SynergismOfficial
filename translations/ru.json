@@ -5021,11 +5021,11 @@
       "5": "Diamond Building Production x{{x}}"
     },
     "crystalUpgrades": {
-      "1": "Gain +1% Diamond Building production per level, for each Achievement Point!<br>Formula: <<orchid|(1 + level / 100)^(AP)>>",
-      "2": "Gain a boost to Crystals based on held coins per level.<br>Formula: <<orchid|(1 + level * log10(Coins + 1) / 100)^(2 + log2(level + 1))>>",
-      "3": "Increase how much each purchased Diamond Building buffs Diamond Building production!<br>Max bonus per Diamond Building: <<gold|+{{max}}>><br>Formula: <<orchid|(1 + Bonus%)^(Diamond Buildings Bought)>>",
+      "1": "Получайте +1% к производству Алмазных строений за каждый уровень; этот бонус применяется за каждое очко достижений!<br>Формула: <<orchid|(1 + уровень / 100)^(ОД)>>",
+      "2": "Получайте усиление Кристаллов в зависимости от имеющихся монет за уровень.<br>Формула: <<orchid|(1 + уровень * log10(Монеты + 1) / 100)^(2 + log2(уровень + 1))>>",
+      "3": "Повысьте бонус к производству Алмазных строений за каждое купленное Алмазное строение!<br>Макс. бонус за Алмазное строение: <<gold|+{{max}}>><br>Формула: <<orchid|(1 + Бонус%)^(Купленных Алмазных строений)>>",
       "4": "Add to the Exponent in the Crystal to Coin Multiplier formula!<br>Max Exponent increase from this upgrade: <<gold|{{max}}>>",
-      "5": "Gain +5% Diamond Building production per level, per Transcension Challenge completed!<br>Formula: <<orchid|(1 + level / 20)^(Transcension Challenges Completed)>>",
+      "5": "Получайте +5% к производству Алмазных строений за каждый уровень и каждое завершённое Испытание Выхода за пределы!<br>Формула: <<orchid|(1 + уровень / 20)^(Кол-во завершённых Испытаний Выхода за пределы)>>",
       "6": "Будет (не так) СКОРО!",
       "7": "Будет (не так) СКОРО!",
       "8": "Будет (не так) СКОРО!"
@@ -5883,11 +5883,11 @@
       "1": "Ваши карманы пустые, но у вас есть 100 монет. За эти 100 монет вам как раз хватит нанять хотя бы одного работника!",
       "2": "Ваши работники работают усердно. Давайте мы купим инвестиции нашими монетами!",
       "3": "Миллион монет! Что-то подсказывает что быть миллионером - это лишь детские игрушки.",
-      "4": "You're beyond rich, you're loaded! However, it does not feel... <<cyan | prestigious>> enough.",
-      "5": "Even with your prestige, it does not do your 1 googol coins justice. You must <<orchid | transcend>> your idea of wealth.",
-      "6": "1e500 coins! Weren't you dirt poor just a couple hours ago?",
-      "7": "1e2500 coins! Even the amount of digits in your wealth is becoming noteworthy to you or I. Might I need to <<limegreen | reincarnate>> to regain consciousness?",
-      "8": "I'm starting to believe that no amount of coins are enough. <<limegreen | Reincarnation>> only strengthens your penchant for wealth accumulation.",
+      "4": "Ты не просто богат — у тебя денег куры не клюют! Но это не кажется... <<cyan | престижным>> в достаточной мере.",
+      "5": "Даже ваш престиж не отдаёт должного вашим 1 гуголу монет. Вам нужно <<orchid | превзойти>> своё представление о богатстве.",
+      "6": "num:((1e500)) монет! Неужели ты ещё пару часов назад был без гроша?",
+      "7": "num:((1e2500)) монет! Даже количество цифр в твоём богатстве уже начинает впечатлять тебя или меня. Может, мне нужно <<limegreen | реинкарнироваться>>, чтобы прийти в сознание?",
+      "8": "Я начинаю верить, что недостаточно монет. <<limegreen | Реинкарнация>> только укрепляет ваш порог накопления богатства.",
       "9": "Ваше богатство состоит из num:((100000)) цифр. Вы когда-либо задумывались о том, сколько времени это займёт, чтобы записать это число? Попробуйте посоветоваться с <a href=\"https://ivark.github.io/AntimatterDimensions\" target=\"_blank\"><yellow | Hevipelle>></a>.",
       "10": "Remember when you had just a million coins? Pepperidge farm remembers. <<grey | Your Grandma>> remembers...",
       "11": "The three digits at the front of your total coins are called a <<orange | mantissa>>. Do they even matter in your case?",
@@ -5985,7 +5985,7 @@
       "currentEffect": "Текущий Эффект: <<lightblue|{{effect}}>>"
     },
     "mythosYouHave": "У вас {{shards}} Осколков Мифов, дающих {{mult}} Усилителей Множителей.",
-    "eachMultiplierBoost": "Each Multiplier Boost increases the base effect of Multipliers by 0.02.",
+    "eachMultiplierBoost": "Каждый Усилитель Множителей увеличивает базовый эффект всех Множителей на num:((0.02)).",
     "costMythos": "Стоимость: {{mythos}} Мифов",
     "requiresMythos": "Requires {{mythos}} Mythos",
     "atomsYouHave": "У вас <<white|{{atoms}}>> Атомов, что даёт вам <<gold|{{power}}>> Степеней Построек.<br>Каждый купленный Производитель Монет умножает Производство Монет в <<gold|{{power}}>> раз.<br>Множитель к Производству Монет: <<gold|{{mult}}>><br><<orange|Этот множитель не учивыается в Налогообложении и вдобавок увеличивает Предел Налогов.>>",
@@ -6320,7 +6320,7 @@
       "multiplierPower": "<<pink | Multiplier Power Boosts +{{val}}>> (+0.2 per Power)",
       "freeMultipliers": "<<pink | Free Multipliers +{{val}}>> (+0.25% per Power)",
       "taxReduction": "<<lightgray | Tax Growth -{{val}}%>> (Up to -99.9%)",
-      "values": "+0.2 Multiplier Power Boost (each gives +0.02 to Multiplier Power), +0.25% Free Multipliers per level. Tax growth is delayed more for each level (cap: 99.9%)!",
+      "values": "+num:((0.2)) Усиление Силы Множителя (каждый даёт +num:((0,02)) к Силе Множителя), +num:((0.25))% Бесплатных Множителей за уровень. Налоговый рост задерживается больше за каждый уровень (cap: num:((99.9))%)!",
       "effect": "Duplication Rune Bonus: +{{val}} Multiplier Power Boosts, +{{val2}} Free Multipliers, -{{val3}}% Tax Growth."
     },
     "prism": {
