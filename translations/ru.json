@@ -4898,7 +4898,7 @@
       "9": "+1 Бесплатный Множитель за каждые 10 купленных Ускорителей.",
       "10": "Улучшает Работников в зависимости от первых 750 купленных Инвестиций.",
       "11": "Ускорители улучшают производство генераторов на 2% каждый.",
-      "12": "Each Prestige multiplies production by num:((1.01)) (Max: num:((1e4))x).",
+      "12": "Каждый Престиж умножает производство на num:((1.01)) (Макс: num:((1e4))x).",
       "13": "Усиления увеличивают производство Инвестиций.",
       "14": "Бесплатные Ускорители увеличивают создание Принтеров.",
       "15": "Бесплатные Ускорители увеличивают создание Дворов.",
@@ -5513,7 +5513,7 @@
       "blunders": "−{{value}}%"
     },
     "effectNames": {
-      "construction": "Construction",
+      "construction": "Конструирование",
       "viscosity": "Accel. and Multipliers",
       "salvage": "Salvage (first five Runes)",
       "drought": "Offering gain",
@@ -5874,10 +5874,10 @@
     "research": "Добро пожаловать в будущее! Не знаете с чего начать? Попробуйте начать с <<limegreen;|зелёных>> Исследований."
   },
   "buildings": {
-    "construction": "Construction: <<yellow|{{amount}}>>",
+    "construction": "Конструирование: <<yellow|{{amount}}>>",
     "constructionBonus": "Стоимость этих построений начнёт выходить из-под контроля после покупки <<yellow|{{amount}}>> или более. Это число умножается на Конструирование",
     "hyperscaling": "Рост степени цен становится <<yellow|квадратичным>> после <<yellow|{{threshold}}>> приобретённых построек",
-    "accelMultConstruction": "Accelerators, Multipliers and Accelerator Boosts benefit from <<yellow|√Construction>> (<<yellow|×{{amount}}>>) <br> Accelerators scale <<yellow|quadratically>> past <<yellow|{{accelerators}}>> bought <br> Multipliers scale <<yellow|quadratically>> past <<yellow|{{multipliers}}>> bought <br> Accelerator Boosts scale <<yellow|cubically>> past <<yellow|{{boosts}}>> bought",
+    "accelMultConstruction": "Ускорители, Множители и Усилители Ускорителей получают выгоду от <<yellow|√Construction>> (<<yellow|×{{amount}}>>) <br> Ускорители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{accelerators}}>> <br> Множители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{multipliers}}>> <br> Усилители Ускорителей масштабируются <<yellow|кубически>> после покупки свыше <<yellow|{{boosts}}>>",
     "coinInformation": "You hold <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>]",
     "coinFlavorTexts": {
       "1": "Ваши карманы пустые, но у вас есть 100 монет. За эти 100 монет вам как раз хватит нанять хотя бы одного работника!",
@@ -5954,7 +5954,7 @@
       "bentTime": "Искривлённое Время: {{amount}} [+{{gain}}]",
       "hilbertSpace": "Гильбертово Пространство: {{amount}} [+{{gain}}]"
     },
-    "crystalMult": "You have <<gold|{{crystals}}>> Crystals, multiplying Coin production by <<gold|{{gain}}>>.<br>Formula: <<orchid|(1 + {{crystals}})^{{exponent}}>> = <<gold|{{gain}}>>",
+    "crystalMult": "У вас есть <<gold|{{crystals}}>> Кристаллов, что умножает производство монет на <<gold|{{gain}}>>.<br>Формула: <<orchid|(1 + {{crystals}})^{{exponent}}>> = <<gold|{{gain}}>>",
     "hoverCrystalUpgrade": "Наведите на улучшение кристаллов для получения информации!",
     "autoPrestige": "{{action}}, когда ваши {{name}} могут увеличиться на {{factor}} [Измените число выше]. Текущий Множитель: {{mult}}.",
     "per": {
@@ -6311,7 +6311,7 @@
       "freeAccelerators": "<<cyan | Free Accelerators +{{val}}>> (+0.25% per Power)",
       "globalSpeed": "<<royalblue | Global Speed +{{val}}>> (Up to +100%)",
       "values": "+0.02% Accelerator Power, +0.25% Free Accelerators per level. Global Speed (affecting resource production, and most reset timers) is multiplied by up to 2!",
-      "effect": "Speed Rune Bonus: +{{val}}% Accelerator Power, +{{val2}} Free Accelerators, +{{val3}} Global Speed."
+      "effect": "Бонус Руны Скорости: +{{val}}% Сила Ускорителей, +{{val2}} Бесплатных Ускорителей, +{{val3}} Глобальной Скорости."
     },
     "duplication": {
       "name": "Умножение",
@@ -7932,7 +7932,7 @@
       "extraInfo": "Your Salvage multiplies your Rune, Blessing and Spirit EXP gain by <br> <<yellow |10^(Salvage / 30)>> <br> <<crimson|If your Salvage is negative, your Rune EXP is instead divided by this amount.>>"
     },
     "constructionStats": {
-      "title": "Construction",
+      "title": "Конструирование",
       "extraInfo": "Every Coin, Crystal, Mythos and Particle Building has a base Softcap of <<yellow|num:((1000))>> owned, which is multiplied by Construction. The quadratic scaling thresholds of Accelerators and Multipliers, and the cost scaling delay of Accelerator Boosts, are multiplied by <<yellow|√Construction>> as well. <br> Each Building costs a fixed multiple more than the last until you own as many as its Softcap. Past that, the price exponent grows <<yellow|quadratically>>. <br> <<lime|Past the Softcap, the price exponent gains an extra (Owned - Softcap)² / Softcap, so more Construction both delays the quadratic scaling and makes it grow more slowly.>> <br> Challenges 4 and 10 divide Coin and Crystal Building Construction by num:((2)), and Challenge 8 divides Coin, Crystal and Mythos Building Construction by num:((5)) (Challenge 8 takes priority). <br> <<crimson|The 'Rocky Foundations' Corruption divides Construction for everything.>>"
     },
     "constructionBase": {
@@ -7959,7 +7959,7 @@
       "AcceleratorBoosts": "Accelerator Boosts:"
     },
     "freeAccelMultStats": {
-      "title": "Free Accelerators, Multipliers and Accelerator Boosts",
+      "title": "Бесплатные Ускорители, Множители и Усилители Ускорителей",
       "extraInfo": "Free Accelerators and Multipliers are (Additive sources × Multipliers), raised to the Challenge 15 exponent. Hepteracts and Challenge 15 rewards are applied afterwards. The Viscosity Corruption then divides the number of Accelerators and Multipliers (free and purchased) counted by their Coin multipliers and by Upgrades, with free Accelerators and Multipliers capped at num:((1e300)) before Viscosity and num:((1e100)) after. Free Accelerator Boosts are Additive sources × Multipliers."
     },
     "freeAccelerators": {
