@@ -610,7 +610,7 @@
     "purpleHoneyAmount": "You have <<var(--purple-text-color)|{{amount}}>> Purple Honey (<<var(--purple-text-color)|{{lifetimeAmount}}>> Lifetime)",
     "highestPurpleHoney": "Most Purple Honey at once: <<var(--purple-text-color)|{{amount}}>>",
     "lifetimePurpleHoneyQuarks": "<<cyan|Кварки +{{amount}}>>",
-    "lifetimePurpleHoneyGlobalSpeed": "<<lightskyblue|Global Speed +{{amount}}>>",
+    "lifetimePurpleHoneyGlobalSpeed": "<<lightskyblue|Глобальная Скорость +{{amount}}>>",
     "lifetimePurpleHoneyAscensionSpeed": "<<orange|Ascension Speed +{{amount}}>>",
     "lifetimePurpleHoneyAmbrosia": "<<lightblue|Ambrosia Bar Points +{{amount}}>>",
     "lifetimePurpleHoneyRedAmbrosia": "<<red|Red Bar Points +{{amount}}>>",
@@ -873,7 +873,7 @@
         "effectMaxed": "<<gold|+{{maxPercent}}>> Quarks, from your Lifetime Honey stat."
       },
       "lifetimeHoneyGlobalSpeed": {
-        "name": "Honey Power: Global Speed",
+        "name": "Сила мёда: Глобальная Скорость",
         "flavor": "We're not going faster, the Earth is just spinning without us.",
         "effectNotMaxed": "<<silver|+{{oldPercent}} →>> <<gold|+{{newPercent}}>> Global Speed",
         "effectMaxed": "<<gold|+{{maxPercent}}>> Global Speed, from your Lifetime Honey stat."
@@ -3063,7 +3063,7 @@
     "timeEnterChallenge": "Время перед входом в испытание: <<var(--orchid-text-color)|{{time}}>>сек",
     "autoTimer": "<<orange|Авто таймер:>> <<var(--orchid-text-color)|{{time}}s>>",
     "minimumTimer": "Минимум таймеров: <<var(--orchid-text-color)|0.1s>>",
-    "perCompletionBonus": "Бонусы за выполнение|| <<var(--orchid-text-color)|Предел после {{x}}! Количество эффективных прохождений {{y}}>>",
+    "perCompletionBonus": "Бонусы за каждое выполнение",
     "hypercubeOneTimeBonus": "Получите 1 Вау! ГИПЕРКУБ за прохождение этого испытания (Бонус первого раза)",
     "ascensionBankAdd": "Выполнение испытания добавляет {{x}} в банк вознесения и увеличивает базовый счёт на {{y}}.",
     "ascensionBankMultiply": "Completing the challenge multiplies the Cube Bank by x{{x}}.",
@@ -6586,7 +6586,7 @@
       "blessingLevel": "Blessing level <<orchid | {{amount}}>>",
       "blessingPower": "Blessing Power: <<turquoise|{{value}}>> =-=-= Effect: {{desc}}",
       "rewards": {
-        "speed": "Глобальная скорость {{effect}}x",
+        "speed": "Глобальная Скорость {{effect}}x",
         "duplication": "{{effect}}x Multiplier Boosts",
         "prism": "{{effect}}x Ant Sacrifice Rewards",
         "thrift": "{{effect}}x Accelerator Boost Cost Delays",
@@ -6633,7 +6633,7 @@
       "runeCoefficientText": "Rune Coefficient: {{val}}",
       "spiritEXP": "<b>Spirit EXP: {{exp}}</b> <<orange | (+{{perEXP}} per Offering)>>",
       "rewards": {
-        "speed": "{{effect}}x Global Speed",
+        "speed": "{{effect}}x Глобальная Скорость",
         "duplication": "{{effect}}x Wow! Cubes by Ascension",
         "prism": "{{effect}}x Additional levels to Crystal caps",
         "thrift": "{{effect}}x Offerings",
@@ -6641,7 +6641,7 @@
       },
       "speed": {
         "description": "Roger Bannister et al. wore this shoe.",
-        "globalSpeed": "<<royalblue | Global Speed +{{val}}>> (+1% per 10,000,000 Spirit Power)"
+        "globalSpeed": "<<royalblue | Глобальная Скорость +{{val}}>> (+1% за каждую num:((777777)) Силу Духа)"
       },
       "duplication": {
         "description": "A male contained within a reflective surface, quite illusive.",
@@ -7529,7 +7529,7 @@
     "globalSpeedMultiplierStats": {
       "title": "Множитель Глобальной Скорости",
       "Base": "Beaten Challenge 8:",
-      "SpeedRune": "Speed Rune Bonus:",
+      "SpeedRune": "Бонус Руны Скорости:",
       "ObtainiumLog": "Логарифмический Бонус Обтаниума:",
       "Research5x21": "Исследование 5x21:",
       "Research6x11": "Исследование 6x11:",
@@ -7972,7 +7972,7 @@
       "Challenge2": "Challenge 2:",
       "AcceleratorBoosts": "Accelerator Boosts:",
       "AdditiveTotal": "Base Free Accelerators:",
-      "SpeedRune": "Speed Rune:",
+      "SpeedRune": "Руна Скорости:",
       "Research1x1": "Research 1x1:",
       "Researches1x6to1x10": "Researches 1x6-1x10:",
       "Research4x11": "Research 4x11:",
