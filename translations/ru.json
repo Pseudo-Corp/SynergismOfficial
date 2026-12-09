@@ -6307,7 +6307,7 @@
       "name": "Speed",
       "description": "An energy emanates from this stone. You feel compelled to inscribe power into it with your Offerings.",
       "lockedDescription": "Erm. This should be unlocked. If you see this, please report it as a bug.",
-      "acceleratorPower": "<<cyan | Accelerator Power +{{val}}%>> (+0.02% per Power)",
+      "acceleratorPower": "<<cyan | Сила Ускорителя +{{val}}%>> (+num:((0.02))% за ед. Силы)",
       "freeAccelerators": "<<cyan | Free Accelerators +{{val}}>> (+0.25% per Power)",
       "globalSpeed": "<<royalblue | Global Speed +{{val}}>> (Up to +100%)",
       "values": "+0.02% Accelerator Power, +0.25% Free Accelerators per level. Global Speed (affecting resource production, and most reset timers) is multiplied by up to 2!",
