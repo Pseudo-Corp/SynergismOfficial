@@ -2495,9 +2495,9 @@
       "buildingCostScale": {
         "name": "Hic Formicidae (Зодчий муравей)",
         "intro": "Муравей-строитель! Кто-то может звать его плотником?",
-        "description": "+3% задержки стоимости улучшения за уровень, и +1% силы строений за уровень!",
+        "description": "Строительство +num:((0.2)) × (1 + ln(1 + уровень))², и +1% Силы строений за уровень!",
         "lockedAutomation": "Открывает автопокупщик <i>Hic Formicidae</i> из группы достижений <<gold|<i>Муравьиные жертвоприношения</i> >>",
-        "effect": "Конструирование <<lime | +{{x}}>>",
+        "effect": "Строительство <<lime | +{{x}}>>",
         "effect2": "Сила строений <<lime | x{{x}}>>"
       },
       "salvage": {
@@ -2795,7 +2795,7 @@
       "name": "Испытание Стоимость+ || {{- value}} Выполнений",
       "progressName": "Испытание Стоимость+",
       "flavor": "Вы богатеете, но инфляция ещё не стукнула? Тогда мы идём к вам!",
-      "restrictions": "Выйдите за пределы и достигните цели, учитывая что строения монет и алмазов, ускорители, и множители стоят дороже. <br> ☆ Цены растут супер-экспоненциально после покупки <<gold|1,000>> каждого строения. <br> ☆ Каждое завершение понижает цифру выше на <<gold|10>> <br> ☆ Цены ускорителей и множителей <<gold|мгновенно>> растут супер-экспоненциально!",
+      "restrictions": "Выйдите за пределы и достигните цели, но учтите: Монетные и Алмазные строения, Ускорители и Множители станут дороже. <br> ☆ Строительство Монетных и Алмазных строений делится на <<gold|num:((2))>> <br> ☆ Цены на Ускорители и Множители растут квадратично после <<gold|num:((25))>> и <<gold|num:((15))>> покупок соответственно",
       "goal": "Цель: Заработать {{value}} монет в испытании.",
       "per": {
         "1": "Рост стоимости ускорителей замедляется на +5 покупок. Текущий: ",
@@ -2871,7 +2871,7 @@
       "name": "Испытание Стоимость++ || {{- value}} Выполнений",
       "progressName": "Испытание Стоимость++",
       "flavor": "Вы и правда подумали, что реинкарнация спасёт от инфляции?",
-      "restrictions": "Реинкарнируйте и достигните цели, учитывая что вы проходите усложнённую версию Стоимость+! <br> ☆ Цена ускорителей и множителей увеличивается в <<gold|два>> раза быстрее и <<gold|мгновенно>> масштабируются квадратично. <br> ☆ Увеличение стоимости строений также влияет на строения мифов! <br> ☆ Стоимость строений растёт в <<gold|два>> раза быстрее <br> ☆ Конструирование Монетных, Алмазных и Мифов строений уменьшается в <<gold|num:((5))>> раз",
+      "restrictions": "Реинкарнируйте и достигните цели, учитывая что вы проходите усложнённую версию Стоимость+! <br> ☆ Цена ускорителей и множителей увеличивается в <<gold|два>> раза быстрее и <<gold|мгновенно>> масштабируются квадратично. <br> ☆ Увеличение стоимости строений также влияет на строения мифов! <br> ☆ Стоимость строений растёт в <<gold|два>> раза быстрее <br> ☆ Строительство Монетных, Алмазных и Мифов строений уменьшается в <<gold|num:((5))>> раз",
       "goal": "Цель: Получить {{value}} осколков мифов в испытании.",
       "per": {
         "1": "Базовая сила строений +0.25! Текущий: ",
@@ -3024,7 +3024,7 @@
           "antSpeed": "☆ Скорость Муравьёв <<gold|^num:((0.5))>>",
           "fortunae": "☆ Эффект Fortunae Formicidae умножается на <<gold|0.0001>>",
           "tax": "☆ Ваша налоговая нагрузка снижена на <<pink|num:((99.9995))%>>",
-          "construction": "☆ <<lime|+num:((1.5)) Конструирования>> за каждое полностью улучшенное Улучшение Платона (текущее <<lime|+{{value}}>>)"
+          "construction": "☆ <<lime|+num:((1.5)) Строительства>> за каждое полностью улучшенное Улучшение Платона (текущее <<lime|+{{value}}>>)"
         }
       },
       "goal": "Цель: {{value}} монет, но получаете бонус в зависимости от вашей лучшей попытки.",
@@ -3316,11 +3316,11 @@
       "53": "[3x3] Reduces your tax burden by 5% per level.",
       "54": "[3x4] Reduces your tax burden by 5% per level.",
       "55": "[3x5] Reduces your tax burden by 5% per level.",
-      "56": "[3x6] Увеличить Конструирование на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
-      "57": "[3x7] Увеличить Конструирование на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
-      "58": "[3x8] Увеличить Конструирование на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
-      "59": "[3x9] Увеличить Конструирование на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
-      "60": "[3x10] Увеличить Конструирование на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
+      "56": "[3x6] Увеличить Строительство на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
+      "57": "[3x7] Увеличить Строительство на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
+      "58": "[3x8] Увеличить Строительство на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
+      "59": "[3x9] Увеличить Строительство на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
+      "60": "[3x10] Увеличить Строительство на +num:((0.05)) за уровень. Суммируется с Исследованиями 3x6 - 3x10.",
       "61": "[3x11] Ожидание реинкарнации даёт больше обтаиниума при совершении. Получаете 50% от этого количества больше, без надобности в реинкарнации! Это <b>НЕ</b> влияет на обтаиниум, получаемый при реинкарнации, это как двойное погружение!",
       "62": "[3x12] Добавляет плоские +10% к эффекту [3x11] за уровень.",
       "63": "[3x13] Если ваша реинкарнация длится минимум 2 секунды, вы получаете +1 к базовому обтаиниуму за уровень.",
@@ -5381,7 +5381,7 @@
   },
   "corruptions": {
     "names": {
-      "construction": "Конструирование (Грубый Фундамент)",
+      "construction": "Строительство (Грубый Фундамент)",
       "viscosity": "Множители и Ускорители (Вязкость)",
       "salvage": "Снижение Утилизации (Неудовлетворительные Подношения)",
       "drought": "Less Fruitful Harvests (Drought)",
@@ -5403,7 +5403,7 @@
       "blunders": "Обыгран мистическим \"Кукузнецом\"..."
     },
     "effectDescriptions": {
-      "construction": "Конструирование делится на",
+      "construction": "Строительство делится на",
       "viscosity": "The number of Accelerators and Multipliers (free and purchased) counted by their Coin multipliers and by Upgrades is divided by",
       "salvage": "Salvage for the first five Runes is changed by",
       "drought": "Offering gain is divided by",
@@ -5513,7 +5513,7 @@
       "blunders": "−{{value}}%"
     },
     "effectNames": {
-      "construction": "Конструирование",
+      "construction": "Строительство",
       "viscosity": "Accel. and Multipliers",
       "salvage": "Salvage (first five Runes)",
       "drought": "Offering gain",
@@ -5874,10 +5874,10 @@
     "research": "Добро пожаловать в будущее! Не знаете с чего начать? Попробуйте начать с <<limegreen;|зелёных>> Исследований."
   },
   "buildings": {
-    "construction": "Конструирование: <<yellow|{{amount}}>>",
-    "constructionBonus": "Стоимость этих построений начнёт выходить из-под контроля после покупки <<yellow|{{amount}}>> или более. Это число умножается на Конструирование",
+    "construction": "Строительство: <<yellow|{{amount}}>>",
+    "constructionBonus": "Стоимость этих строений начнёт выходить из-под контроля после покупки <<yellow|{{amount}}>> или более. Это число умножается на Строительство",
     "hyperscaling": "Рост степени цен становится <<yellow|квадратичным>> после <<yellow|{{threshold}}>> приобретённых построек",
-    "accelMultConstruction": "Ускорители, Множители и Усилители Ускорителей получают выгоду от <<yellow|√Construction>> (<<yellow|×{{amount}}>>) <br> Ускорители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{accelerators}}>> <br> Множители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{multipliers}}>> <br> Усилители Ускорителей масштабируются <<yellow|кубически>> после покупки свыше <<yellow|{{boosts}}>>",
+    "accelMultConstruction": "Ускорители, Множители и Усилители Ускорителей получают выгоду от <<yellow|√Строительство>> (<<yellow|×{{amount}}>>) <br> Ускорители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{accelerators}}>> <br> Множители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{multipliers}}>> <br> Усилители Ускорителей масштабируются <<yellow|кубически>> после покупки свыше <<yellow|{{boosts}}>>",
     "coinInformation": "You hold <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>]",
     "coinFlavorTexts": {
       "1": "Ваши карманы пустые, но у вас есть 100 монет. За эти 100 монет вам как раз хватит нанять хотя бы одного работника!",
@@ -6336,7 +6336,7 @@
       "name": "Thrift",
       "description": "It seems with this Rune in tow, you keep making great deals on your purchases, and your Offerings are just a little more reusable.",
       "lockedDescription": "This rune is locked! To unlock it, Reincarnate 10,000 times. You even get an Achievement for it!",
-      "construction": "<<lime | Construction +{{val}}>> (num:((0.03)) × (1 + ln(1 + Power))²)",
+      "construction": "<<lime | Строительство +{{val}}>> (num:((0.03)) × (1 + ln(1 + Power))²)",
       "salvage": "<<limegreen|+{{val}} Salvage>> (+5.756 * log_10(1 + Power / 10))",
       "taxReduction": "<<lightgray | Tax Growth -{{val}}%>> (Up to -99%)",
       "values": "+0.125% building cost growth delay per level, more Salvage per level (log scaling), Tax Growth is delayed more for each level (cap: 99%)!",
@@ -6972,7 +6972,7 @@
       "baseOffering": "Базовые Подношения",
       "offeringMult": "Множители Подношений",
       "salvage": "Утилизация",
-      "construction": "Конструирование",
+      "construction": "Строительство",
       "freeAccelMult": "Free Accels & Mults",
       "baseObtainium": "Базовый Обтаниум",
       "runeEffectMult": "Сила рун",
@@ -7932,7 +7932,7 @@
       "extraInfo": "Your Salvage multiplies your Rune, Blessing and Spirit EXP gain by <br> <<yellow |10^(Salvage / 30)>> <br> <<crimson|If your Salvage is negative, your Rune EXP is instead divided by this amount.>>"
     },
     "constructionStats": {
-      "title": "Конструирование",
+      "title": "Строительство",
       "extraInfo": "Every Coin, Crystal, Mythos and Particle Building has a base Softcap of <<yellow|num:((1000))>> owned, which is multiplied by Construction. The quadratic scaling thresholds of Accelerators and Multipliers, and the cost scaling delay of Accelerator Boosts, are multiplied by <<yellow|√Construction>> as well. <br> Each Building costs a fixed multiple more than the last until you own as many as its Softcap. Past that, the price exponent grows <<yellow|quadratically>>. <br> <<lime|Past the Softcap, the price exponent gains an extra (Owned - Softcap)² / Softcap, so more Construction both delays the quadratic scaling and makes it grow more slowly.>> <br> Challenges 4 and 10 divide Coin and Crystal Building Construction by num:((2)), and Challenge 8 divides Coin, Crystal and Mythos Building Construction by num:((5)) (Challenge 8 takes priority). <br> <<crimson|The 'Rocky Foundations' Corruption divides Construction for everything.>>"
     },
     "constructionBase": {
@@ -8462,7 +8462,7 @@
         "10": "Constant tax exponent +num:((0.20)), 10x faster Constant production, num:((1.10))x Quarks, +10 Reincarnation Challenge Cap, +5 Ascension Challenge Cap, num:((3.5))x Immaculate Obtainium and Offerings, 2x All Cubes, ^num:((1.25)) ant exponent in C15, and +1 free Corruption level!",
         "11": "Масштабирование Порчи уменьшается на 2.5%.",
         "12": "Когда полностью улучшено, масштабирование Порчи уменьшается на 2.5%. В 15-м Испытании, увеличивает ELO Муравьев на +5% за уровень этого улучшения! (суммируется с другими источниками). Перерождённое ELO создаётся на 10% быстрее за уровень! Также увеличивает Скорость Муравьёв на +1% за каждое выполнение Испытания, за уровень.",
-        "13": "Все отрицательные источники <<green|Утилизации>> уменьшаются на 50% и масштабирование Порчи замедляется на 2.5%! В 15-м Испытании, ваше Конструирование утраивается!",
+        "13": "Все отрицательные источники <<green|Утилизации>> уменьшаются на 50% и масштабирование Порчи замедляется на 2.5%! В 15-м Испытании, ваше Строительство утраивается!",
         "14": "Масштабирование Порчи уменьшается на 2.5%. В 15-м Испытании, степень Рецесии увеличивается до num:((1.5)) раз в зависимости от ваших Монет.",
         "15": "You begin to find the start of the abyss. Coin Exponent +num:((0.10)) in Challenge 15, Challenge 15 Score +25%, Ascension Speed +1% per Corruption level including free levels (Max: +20%, always maxed in Challenge 15), x1.01 3D-7D (Cube-Hepteracts) Cubes per C9 Completion, num:((1.15))x Quarks, num:((1e250))x Tesseract Building Multiplier, 2x Ascension Count, +30 Reincarnation Challenge Cap, +20 Ascension Challenge Cap, 6x Immaculate Obtainium and Offerings, and +1 free Corruption level! Talk about a deep dive.",
         "16": "Увеличивает коэффициент преобразования порошка на 1% за уровень, +2% счётчика Вознесений за уровень и ещё 2% в зависимости от порошка (до 100 000). Также умножает производство Строений Тессерактов на (Порошок +1)^(10 * уровень), без лимита.",
