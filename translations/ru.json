@@ -3847,7 +3847,7 @@
       "shopPurpleHoneyLuckFreeLevels": "Purple Honey Luck Improver Improver",
       "shopFreeQuarkUpgrades": "Drum in the Earth",
       "shopCorruptionScalingReduction": "Blinded by the Light",
-      "shopPrestigeCount": "Prestige Counter",
+      "shopPrestigeCount": "Счётчик Престижа",
       "shopTranscensionCount": "Transcension Counter",
       "shopReincarnationCount": "Reincarnation Counter",
       "shopAntSacrificeCount": "Anthill Counter",
@@ -3896,7 +3896,7 @@
       "shopAmbrosiaLuck1": "Ambrosia Luck",
       "shopAmbrosiaLuckMultiplier4": "Ambrosia Luck Amplifiers",
       "shopRedLuck1": "Dice of Asmodeus",
-      "shopPrestigeCount": "Reset Counters"
+      "shopPrestigeCount": "Сбросить счётчики"
     },
     "quarkLedger": {
       "base": "Base",
@@ -4248,7 +4248,7 @@
       },
       "persistentGlobalResets": {
         "name": "Soulbound Global Resets",
-        "default": "Your Prestige, Transcension and Reincarnation counts no longer reset. You're welcome!"
+        "default": "Ваши счетчики Престижа, Выхода за Пределы и Реинкарнации больше не сбрасываются. Всегда пожалуйста!"
       }
     },
     "toString": {
@@ -4610,7 +4610,7 @@
       },
       "halfMind": {
         "name": "ПОЛОВИННЫЙ РАЗУМ",
-        "description": "A note, you found on the 'ground': seems like an advertisement for a cult. \"Lock the global speed of your Prestige, Transcension, Reincarnation and Ant Sacrifice timers to num:((1000000))x, and multiply all obtainium and offerings based on the difference.\" Hmm...",
+        "description": "Записка, которую вы нашли на 'земле': похоже, это реклама культа. \"Заблокируйте глобальную скорость счетчиков Престижа, Выхода за Пределы, Реинкарнации и Жертвоприношения муравьев на num:((1000000))x и умножьте весь обтаниум и подношения на разницу\". Хм...",
         "effectHave": "Вы присоединились к культу!",
         "effectHaveNot": "Вы не присоединились к культу!"
       },
@@ -7264,7 +7264,7 @@
       "Base": "Базовые Подношения:",
       "AchievementBonus": "Achievement Offering Multiplier:",
       "SynergismLevel": "Synergism Level Reward:",
-      "PrestigeShards": "Crystal Multiplier:",
+      "PrestigeShards": "Множитель Kристалла:",
       "SuperiorIntellect": "Бонус Руны Высшего Разума:",
       "ReincarnationChallenge": "Испытания Реинкарнации 6, 8, 10:",
       "ThresholdPenalty": "Штраф Времени Престижа:",
@@ -7819,7 +7819,7 @@
     "miscStats": {
       "title": "Проч. Статистика",
       "FirstPlayed": "First Played:",
-      "CoinsPrestige": "Coins This Prestige:",
+      "CoinsPrestige": "Монеты этого Престижа:",
       "CoinsTranscension": "Coins This Transcension:",
       "CoinsReincarnation": "Coins This Reincarnation:",
       "CoinsAscension": "Coins This Ascension:",
@@ -8958,7 +8958,7 @@
     "timeSkips": {
       "ASCENSION": {
         "title": "Global and Ascension Time Skips",
-        "description": "Fast-forward real-life time on your Prestige, Transcension, Reincarnation, Ant Sacrifice and Ascension Timers!"
+        "description": "Проматывает реальное время вашего Престижа, Выхода за пределы, Реинкарнации, Жертвоприношения Муравьёв и Таймера Вознесения!"
       },
       "AMBROSIA": {
         "title": "Пропуск Времени Амброзии",
