@@ -1,24 +1,24 @@
 {
   "testing": {
     "saveInLive": "¡Los archivos de guardado no pueden ser usados en vivo!",
-    "saveInLive2": "¡Ya no puedes cargar este guardado!",
+    "saveInLive2": "¡No puedes cargar este guardado ya!",
     "errorSaving": "Un error impide guardar este archivo.",
     "gameSaved": "¡Juego guardado con éxito!"
   },
   "save": {
-    "loadFailed": "Imposible cargar lo guardado. {{reason}}",
-    "storageLoadFailed": "The app could not read your saved game from device storage. Autosaving has been disabled to protect it. Close and reopen the app, then try again.",
+    "loadFailed": "No se ha podido cargar el guardado. {{reason}}",
+    "storageLoadFailed": "La aplicación no pudo leer el juego guardado desde el almacenamiento del dispositivo. El guardado automático ha sido desactivado para protegerlo. Cierra y vuelve a abrir la aplicación, y vuelve a intentarlo.",
     "saveToClipboard": "¿Seguro que quieres permitir copiar al portapapeles?",
-    "playOffline": "Play Offline",
-    "recoveryExport": "Export savefile",
-    "recoveryImport": "Load from file"
+    "playOffline": "Jugar fuera de línea",
+    "recoveryExport": "Exportar archivo guardado",
+    "recoveryImport": "Cargar desde un archivo"
   },
   "ambrosia": {
-    "upgradeAP": "Red & Purple Ambrosia Upgrade AP: <<gold|{{current}}/{{max}}>>",
+    "upgradeAP": "Mejora de Ambrosia Roja y Morada: <<gold|{{current}}/{{max}}>>",
     "ambrosia": "Ambrosía",
     "upgradeUnlockHints": {
-      "red": "Unlock more upgrades by completing EXALT <<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name), Tier 1>>.",
-      "purple": "Unlock more upgrades by completing EXALT <<var(--purple-text-color)|$t(singularityChallenge.data.taxmanLastStand.name), Tier 1>>."
+      "red": "Desbloquear más mejoras completando EXALT <<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name), Tier 1>>.",
+      "purple": "Desbloquear más mejoras completando EXALT <var(--purple-text-color)|$t(singularityChallenge.data.taxmanLastStand.name), Tier 1>."
     },
     "ledger": {
       "balance": "<span class='ambrosiaLedgerCurrent'>{{current}}</span> <span class='ambrosiaLedgerTotal'>/ {{total}}</span>",
@@ -2207,7 +2207,7 @@
       "exalts": {
         "name": "Progressive Achievement - EXALT Completions",
         "description": "Gain AP for each EXALT you have completed!",
-        "apSource": "No Golden Quark Upgrades: {{num1}}/{{cap1}} AP <br> One Challenge Caps: {{num2}}/{{cap2}} AP <br> Limited Ascensions: {{num3}}/{{cap3}} AP <br> No Quark Upgrades: {{num4}}/{{cap4}} AP <br> No Octeract Effects: {{num5}}/{{cap5}} AP <br> No Ambrosia Upgrades: {{num6}}/{{cap6}} AP <br> Grand Singularity Speedrun: {{num7}}/{{cap7}} AP <br> Sadistic III: {{num8}}/{{cap8}} AP <br> Taxman's Last Stand: {{num9}}/{{cap9}} AP"
+        "apSource": "Mejoras de no Quarks Dorados: {{num1}}/{{cap1}} AP <br> Límite Desafio uno: {{num2}}/{{cap2}} AP <br> Ascensiones limitadas: {{num3}}/{{cap3}} AP <br> Mejoras No Quark: {{num4}}/{{cap4}} AP <br> Efectos del no Octeracto: {{num5}}/{{cap5}} AP <br> Mejoras de no ambrosía: {{num6}}/{{cap6}} AP <br> Speedrun de la gran singularidad: {{num7}}/{{cap7}} AP <br> Sádico IIII: {{num8}}/{{cap8}} AP <br> Taxman's Last Stand: {{num9}}/{{cap9}} AP <br> Barra cargando: {{num10}}/{{cap10}} AP"
       },
       "singularityUpgrades": {
         "name": "Progressive Achievement - Golden Quark Upgrades",
@@ -4757,7 +4757,7 @@
     },
     "elevator": {
       "title": "Singularity Elevator",
-      "description": "<b><<gold | Ride the elevator to your target Singularity!>></b><br>You may choose any Singularity from Singularity 1 to <b>{{limit}}<b>",
+      "description": "<b><<gold | Ride the elevator to your target Singularity!>></b><br>You may choose any Singularity from Singularity 1 to <b>{{limit}}</b>",
       "targetSingularity": "Target Singularity: {{target}}",
       "selectTarget": "Select Target Singularity",
       "teleportButton": "Teleport!",

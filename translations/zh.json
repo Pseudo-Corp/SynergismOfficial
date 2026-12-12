@@ -205,7 +205,7 @@
       "ambrosiaHyperflux": {
         "name": "惊奇方盒终极工业生产",
         "description": "每购买1级PLATONIC方盒升级4x4，就使所有类型的方盒和立方获取数量变为原来的 (1 + num:((0.01)) × 等级 倍！",
-        "effect": "该模块使所有类型的方盒、立方和方块获取数量增加{{amount}}%！"
+        "effect": "该模块使所有类型的方盒和立方获取数量增加{{amount}}%！"
       },
       "ambrosiaBaseObtainium1": {
         "name": "基础难得素加成",

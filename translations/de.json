@@ -4757,7 +4757,7 @@
     },
     "elevator": {
       "title": "Singularity Elevator",
-      "description": "<b><<gold | Ride the elevator to your target Singularity!>></b><br>You may choose any Singularity from Singularity 1 to <b>{{limit}}<b>",
+      "description": "<b><<gold | Ride the elevator to your target Singularity!>></b><br>You may choose any Singularity from Singularity 1 to <b>{{limit}}</b>",
       "targetSingularity": "Target Singularity: {{target}}",
       "selectTarget": "Select Target Singularity",
       "teleportButton": "Teleport!",
