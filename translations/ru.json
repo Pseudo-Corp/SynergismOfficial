@@ -6356,12 +6356,12 @@
       "name": "Бесконечное Восхождение",
       "description": "Лестница, по которой вы можете подняться только лицом назад, как странно?",
       "lockedDescription": "Эта руна заблокирована! Для её разблокировки вам могут понадобиться Кварки. Или перейдите во вкладку <<gold | ПсевдоМонеты>>, чтобы разблокировать её мгновенно!",
-      "quarkBonus": "<<cyan | Quark Gain +{{val}}>> (+0.2% per Power)",
-      "cubeBonus": "<<white | Cube Gain +{{val}}>> (+1% per Power)",
-      "salvage": "BONUS! <<limegreen|+{{val}} Salvage>> (+{{val2}} per Power. see <i>Infinite Recycling</i>)",
-      "values": "+0.2% Quarks, +1% all Cube types per level! Start with +10% Quarks.",
-      "effect": "IA Rune Bonus: Quark Gain +{{val}}, Ascensions give +{{val2}} more Cubes.",
-      "bonusEffect": "PLUS, Salvage +{{val3}} (Infinite Recycling bonus)"
+      "quarkBonus": "<<cyan | Прирост Кварков +{{val}}>> (+num:((0.2))% за ед. Силы)",
+      "cubeBonus": "<<white | Прирост Кубов +{{val}}>> (+1% за ед. Силы)",
+      "salvage": "БОНУС! <<limegreen|+{{val}} Утилизации>> (+{{val2}} за ед. Силы. смотри <i><Бесконечная переработка</i>)",
+      "values": "+num:((0.2))% Кварков, +1% ко всем типам Кубов за каждый уровень. Начиная с +10% Кварков.",
+      "effect": "Бонус руны Бесконечное Восхождение: Прирост Кварков +{{val}}, Восхождения дают на +{{val2}} больше Кубов.",
+      "bonusEffect": "ПЛЮС, Утилизация +{{val3}} (бонус к Бесконечной переработке)"
     },
     "antiquities": {
       "name": "Антикварии Муравьиного Бога",
