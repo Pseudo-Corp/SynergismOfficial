@@ -14,7 +14,7 @@
 ## Platform-Specific Code
 
 - When possible, keep HTML and rendering shared between mobile and web. Isolate platform-specific behavior in event listeners, modal invocation/configuration, or other interaction wiring instead of branching the generated HTML.
-- Platform-dependent code (such as Steam or Mobile specific APIs or libraries) must be gated with the esbuild `PLATFORM` macro.
+- Platform-dependent code (such as Steam or Mobile specific APIs or libraries) must be gated with the rolldown `PLATFORM` macro.
 
 ```ts
 async function runFeature () {
