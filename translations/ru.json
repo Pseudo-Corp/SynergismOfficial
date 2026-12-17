@@ -2726,7 +2726,7 @@
     "minimumTimeToSacrifice": "Минимальный интервал между жертвоприношениями: <<gold|0.05>> реальных секунд",
     "timeElapsed": "Времени проведено: <<gold|{{x}}>> реальных секунд",
     "buyAllUpgrades": "Купить все улучшения",
-    "buyAllProducers": "Купить все производителт и мастерства",
+    "buyAllProducers": "Купить всех производителей и мастерства",
     "clickBuyAllIntro": "Эта кнопка покупает следующее: ",
     "clickBuyAllProducersListItem": "{{name}} <br> <<gold|+{{level}} производителей>> &nbsp;&nbsp; <<lime | +{{masteries}} мастерства>>",
     "clickBuyAllUpgradesListItem": "{{name}} <br> <<gold|+{{level}} уровней>>",
