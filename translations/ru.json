@@ -2919,7 +2919,7 @@
       "first": "Открывает ранг сброса Вознесения!",
       "start": "Начать <Садизм I>",
       "current": {
-        "1": "+{{value}} к муравьиному ЭЛО",
+        "1": "+{{value}} к муравьиному ELO",
         "2": "+{{value}}% к награде за жертвоприношение муравьёв",
         "3": "+{{value}}% подношений"
       }
@@ -3067,9 +3067,9 @@
     "hypercubeOneTimeBonus": "Получите 1 Вау! ГИПЕРКУБ за прохождение этого испытания (Бонус первого раза)",
     "ascensionBankAdd": "Выполнение испытания добавляет {{x}} в банк вознесения и увеличивает базовый счёт на {{y}}.",
     "ascensionBankMultiply": "Completing the challenge multiplies the Cube Bank by x{{x}}.",
-    "dailyQuarks": "Each completion earns {{x}} base Primary Quarks every day!",
-    "singularityQuarks": "Each completion earns {{x}} base Primary Quarks once per Singularity!",
-    "completionQuarkMultiplier": "Each completion adds +{{x}}% to the Challenge Completions Quark multiplier!"
+    "dailyQuarks": "Каждое завершение: {{x}} базовых первичных кварков ежедневно!",
+    "singularityQuarks": "Каждое завершение: {{x}} базовых первичных кварков (один раз за Сингулярность)!",
+    "completionQuarkMultiplier": "Каждое завершение: +{{x}}% к множителю кварков за завершения испытаний!"
   },
   "cubes": {
     "upgradeNames": {
@@ -3368,8 +3368,8 @@
       "105": "[5x5] Купите это, и вы сможете выполнять первые пять Испытаний до num:((400)) раз! (Обратите внимание, что их требования будут возрастать НАМНОГО быстрее после первых num:((100)) выполнений)",
       "106": "[5x6] Engrave your talismans with Obtainium to get +0.1% Talisman Power per level (increases the amount of free levels you get for Runes)!",
       "107": "[5x7] Refine your talismans with the powder of Obtainium to get +0.1% Talisman Power per level, again!",
-      "108": "[5x8] Этот простой трюк увеличит ваше базовое Муравьиное ЭЛО на 25 за уровень!",
-      "109": "[5x9] Более замысловатый трюк снова увеличит ваше базовое Муравьиное ЭЛО на 25 за уровень!",
+      "108": "[5x8] Этот простой трюк увеличит ваше базовое Муравьиное ELO на 25 за уровень!",
+      "109": "[5x9] Более замысловатый трюк снова увеличит ваше базовое Муравьиное ELO на 25 за уровень!",
       "110": "[5x10] Each Reborn ELO multiplies Ant Speed by 1.02. Woah! You should create these 2% faster per level.",
       "111": "[5x11] Here's another +1 Rune Coefficient to Speed Rune, per level!",
       "112": "[5x12] Here's another +1 Rune Coefficient to Duplication Rune, per level!",
@@ -3438,7 +3438,7 @@
       "175": "[7x25] Автоматическая покупка Улучшений Константы, если они доступны! Они также больше не уменьшают вашу Константу.",
       "176": "[8x1] 8-й ряд, детка! +num:((0.2))% к Силе Рун за уровень.",
       "177": "[8x2] +Log10(Крошки)% к Скорости Муравьёв за уровень. Довольно крутой бафф, не правда ли?",
-      "178": "[8x3] +666 базового ЭЛО за уровень! Жуткое число дьявола.",
+      "178": "[8x3] +666 базового ELO за уровень! Жуткое число дьявола.",
       "179": "[8x4] +0.04% more Offerings per level per Midas Talisman level!",
       "180": "[8x5] +4% Miscellaneous Quarks per level, yet again.",
       "181": "[8x6] +0.6% Global Speed per level because why not? You're already the speed of light.",
@@ -4966,7 +4966,7 @@
       "77": "Это же Synergism, верно? Тогда давайте мы будем умножать Скорость Муравьёв в num:((1.004)) раз за каждого Муравья Работника.",
       "78": "Получите множитель скорости муравья! x(1 + num:((0.005)) * (log10(Макс. Подношений + 1))^2) Точнее, скорость муравья.",
       "79": "Множитель Скорость Муравьёв от множителя Глобальной Скорости возводится в четвёртую степень! Если множитель Глобальной Скорость меньше 1, тогда это улучшение ничего не делает.",
-      "80": "Получайте ЭЛО Муравьев в зависимости от общего количества принесенных вами жертв! До +num:((1000)) ЭЛО Муравьев.",
+      "80": "Получайте ELO Муравьев в зависимости от общего количества принесенных вами жертв! До +num:((1000)) ELO Муравьев.",
       "81": "Если доступны, автоматически покупает Работников.",
       "82": "Если доступны, автоматически покупает Инвестиции.",
       "83": "Если доступны, автоматически покупает Принтеры.",
@@ -5010,7 +5010,7 @@
       "121": "Это, вероятно, была автопокупка. -50% налогов!",
       "122": "Увеличивает предел Улучшения Кристаллов 3 на 100%! (Добавляет +100% к максимальному бонусу к производству Алмазных Строений)",
       "123": "Возводит производство монет в степень 1.025. Больше ЭКСПОНЕНТ.",
-      "124": "Бессмертные ЭЛО превращаются в Перерожденные ЭЛО на num:((1.1))x быстрее!",
+      "124": "Бессмертные ELO превращаются в Перерожденные ELO на num:((1.1))x быстрее!",
       "125": "Делитель Налогов от Константы на num:((0.333))% сильнее за выполнение испытания 10. [Делитель^(1 + улучшение)]"
     },
     "crystalEffects": {
@@ -6377,29 +6377,29 @@
     },
     "horseShoe": {
       "name": "Лошадиная подкова",
-      "description": "I never realized the world was so easily won, just by realizing you got someone to say you won't be lonely anymore.",
-      "lockedDescription": "This rune is locked! To unlock it, you might need to tussle with the <<lightgray|Taxman>> himself.",
-      "ambrosiaLuck": "<<limegreen | {{val}} Ambrosia Luck>> (+1 per Power)",
-      "redLuck": "<<red | {{val}} Red Luck>> (+0.2 per Power)",
-      "purpleHoneyLuck": "<<var(--purple-text-color)|{{val}} Purple Honey Luck>> (+num:((0.2)) per Power)",
-      "values": "Each level gives you +1 Ambrosia Luck, +0.2 Red Luck. You also reduce the Luck Conversion Ratio between the two by up to 0.5, depending on level (-0.5 * level / (level + 50))",
-      "effect": "Horseshoe Rune Bonus: +{{val}} Ambrosia Luck, +{{val2}} Red Luck, {{val3}} Luck Conversion Ratio."
+      "description": "Я и не осознавал, что мир можно так легко завоевать — просто осознав, что у тебя есть кто-то, кто скажет, что ты больше не одинок.",
+      "lockedDescription": "Эта руна заблокирована! Купите <<var(--purple-text-color)|Стрельца>> в улучшениях Фиолетовой амброзии, чтобы разблокировать её.",
+      "ambrosiaLuck": "<<limegreen | {{val}} Удача амброзии>> (+2 за ед. Силы)",
+      "redLuck": "<<red | {{val}} Красная удача>> (+num:((0.4)) за ед. Силы)",
+      "purpleHoneyLuck": "<<var(--purple-text-color)|{{val}} Удача фиолетового мёда>> (+num:((0.2)) за ед. Силы)",
+      "values": "За каждый уровень вы получаете +1 к Удаче амброзии, +num:((0.2)) к Красной удаче и +num:((0.2)) к Удаче фиолетового мёда.",
+      "effect": "Бонус руны Лошадиная подкова: +{{val}} к Удаче амброзии, +{{val2}} к Красной удаче, +{{val3}} к Удаче фиолетового мёда."
     },
     "finiteDescent": {
-      "name": "Finite Descent",
-      "description": "That shopkeep told me it was an Ascent. That <i>liar</i>!",
+      "name": "Конечное нисхождение",
+      "description": "Тот лавочник говорил мне, что это Вознесение. Ах он <i>лжец</i>!",
       "lockedDescription": "Эта руна ещё не открыта! Честно говоря, понятия не имею как её открыть.",
-      "corruptionLevels": "<<lightgray | +{{val}} Free Corruption Levels>> (up to +0.15)",
-      "cubesBanked": "<<orange | +{{val}} Banked Cubes>> (up to +1,000)",
-      "infiniteAscentLevels": "<<lightgoldenrodyellow | +{{val}} Free Infinite Ascent levels>> (+1 every 2 Power)",
-      "values": "Gain up to 2x more Ascension Score for your current Ascension, increase your free Corruption levels up to 0.15, and tack on +1 free Infinite Ascent level every two levels. Shweet!",
-      "effect": "This Ascension, gain +{{val}} Ascension Score, {{val2}} free Corruption levels, and +{{val3}} Infinite Ascent levels."
+      "corruptionLevels": "<<lightgray | +{{val}} Бесплатных уровней порчи>> (до +1)",
+      "cubesBanked": "<<orange | +{{val}} накопленных кубов>> (до +1 000)",
+      "infiniteAscentLevels": "<<lightgoldenrodyellow | +{{val}} Бесплатных уровней Бесконечного вознесения>> (+1 за 2 ед. Силы)",
+      "values": "Получайте до +num:((1000)) накопленных кубов, до +1 бесплатного уровня порчи, а также +1 бесплатный уровень Бесконечного вознесения за каждые два уровня. Шикарно!",
+      "effect": "Это Вознесение даёт +{{val}} кубов каждого типа, {{val2}} бесплатных уровней порчи и +{{val3}} уровней Бесконечного вознесения."
     },
     "topHat": {
-      "name": "<i>Mysterious</i> Top Hat",
-      "description": "Hip, hip, a cheerie-o! And other British incantations.",
-      "lockedDescription": "This rune is locked! To unlock it, you might need to help out a friendly Seal Merchant.",
-      "freeLevelTemplate": "{{typeIcon}} Quark Upgrades get +{{val}} free levels! [MAX: {{max}}]"
+      "name": "<i>Таинственный</i> цилиндр",
+      "description": "Гип-гип, чиз-энд-чао! И прочие британские заклинания.",
+      "lockedDescription": "Эта руна заблокирована! Чтобы разблокировать её, возможно, придётся помочь дружелюбному Торговцу-тюленю.",
+      "freeLevelTemplate": "{{typeIcon}} Улучшения кварков получают +{{val}} бесплатных уровней! [МАКС.: {{max}}]"
     },
     "levelup": {
       "1": "+(Уровень/4)^1.25 Ускоритель, +0.25% Ускорителей за уровень. +1 Усилитель Ускорителя каждые 20 уровней!",
