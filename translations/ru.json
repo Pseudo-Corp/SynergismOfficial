@@ -2818,14 +2818,14 @@
       "goal": "Цель: Заработать {{value}} монет в испытании.",
       "per": {
         "1": "После престижа, +num:((0.01)) к степени конвертации монеты --> алмазы! Текущая: ",
-        "2": "Умножает производство кристаллов в 10 раз! Эффект: ",
+        "2": "Коэффициент масштабирования уровня руны высшего разума увеличивается на num:((0.2))! Текущий: ",
         "3": "+5% количества престижа при престиже! Текущее: "
       },
       "first": "Отсутствует",
       "start": "Начать [Меньше алмазов]",
       "current": {
         "1": "Степень = ^{{value}}",
-        "2": "x{{value}} к производству кристаллов",
+        "2": "+{{value}} к коэффициенту масштабирования уровня руны высшего разума",
         "3": "Количество престижей +{{value}}%"
       }
     },
@@ -3191,7 +3191,7 @@
       "34": "[4x4] Хронос ускоряет вселенную ради вашей выгоды. Эффект дани Хроноса возведён в степень (1 + уровень / 100).",
       "35": "[4x5] Афродита увеличивает плодовитость ваших монет. Эффект дани Афродиты возведён в степень (1 + уровень / 100).",
       "36": "[4x6] Увеличивает степень строений до (1 + 0,05 * уровень) ещё раз.",
-      "37": "[4x7] +1 к коэффициенту уровня рун экономии и высшего интеллекта за уровень!",
+      "37": "[4x7] Для рун экономии и высшего разума добавляет +1 к коэффициенту уровня руны за каждый уровень!",
       "38": "[4x8] Получайте +0.5% больше тессерактов при возвышении за каждый включенный уровень порчи.",
       "39": "[4x9] Каждое выполнение Испытания 10 умножает Банк Кубов на дополнительные num:((0.005)) (x1.02 → num:((1.025)))!",
       "40": "[4x10] Афина очень умна. Эффект дани Афины возведён в степень (1 + уровень/ 100).",
@@ -3342,9 +3342,9 @@
       "79": "[4x4] Вот ещё +1 к коэффициенту руны призмы за уровень!",
       "80": "[4x5] Вот ещё +1 к коэффициенту руны умножения за уровень!",
       "81": "[4x6] Вы думали что предыдущие исследования дорогие? Тогда вам понадобится это! [+10% обтаниума за уровень]",
-      "82": "[4x7] Навсегда ОТКРЫВАЕТ руну Высшего интеллекта! [Бонусы: подношения, обтаниум, и скорость муравьёв]",
-      "83": "[4x8] Поднятие уровня руны занимает вечность? Вот вам +5% к опыту руны высшего интеллекта за уровень.",
-      "84": "[4x9] Руна высшего интеллекта плоха? Усильте её! +0.5% силы рун <b>только для руны ВИ</b> за уровень!",
+      "82": "[4x7] Навсегда ОТКРЫВАЕТ руну Высшего Разума! [Бонусы: подношения, обтаниум, и скорость муравьёв]",
+      "83": "[4x8] Поднятие уровня руны занимает вечность? Вот вам +5% к опыту руны высшего разума за уровень.",
+      "84": "[4x9] Руна высшего разума плоха? Усильте её! +num:((0.5))% силы рун <b>только для руны Высшего Разума</b> за уровень!",
       "85": "[4x10] +0.01% Подношений за выполнение Испытания за уровень!",
       "86": "[4x11] Да, обратно к основам. +5% ускорителей за уровень.",
       "87": "[4x12] 0/5 множители ОТСТОЙ: +5% множителей за уровень.",
@@ -3375,7 +3375,7 @@
       "112": "[5x12] Here's another +1 Rune Coefficient to Duplication Rune, per level!",
       "113": "[5x13] Here's another +1 Rune Coefficient to Prism Rune, per level!",
       "114": "[5x14] Here's another +1 Rune Coefficient to Thrift Rune, per level!",
-      "115": "[5x15] Here's +1 Rune Coefficient to Superior Intellect Rune, per level! I realize you didn't have an earlier Research for this, so this has twice as many levels.",
+      "115": "[5x15] Вот +1 к коэффициенту руны высшего разума за каждый уровень! Понимаю, что раньше у вас не было для этого Исследования, поэтому здесь вдвое больше уровней.",
       "116": "[5x16] When you Sacrifice your Anthill, increment the Anthill count by 1 more per level!",
       "117": "[5x17] Past lives couldn't ever hold your Ants down. Gain +0.01% Ant Speed per Anthill Count, per level!",
       "118": "[5x18] Try this for size: gain +0.2% Talisman Power per level! It's like <b>twice as good</b> as the other upgrades.",
@@ -6315,7 +6315,7 @@
     },
     "duplication": {
       "name": "Умножение",
-      "description": "\"<i>Его возможность открывается только в зеркале...</i> - какое-то безумное начертание",
+      "description": "\"<i>Его возможность открывается только в зеркале...</i> - какая-то безумная надпись",
       "lockedDescription": "Эта руна заблокирована! Чтобы разблокировать её, сделайте Престиж 100 раз. За это вы даже получите достижение!",
       "multiplierPower": "<<pink | Усилители Силы Множителя +{{val}}>> (+num:((0.2)) за каждую Силу)",
       "freeMultipliers": "<<pink | Бесплатные Множители +{{val}}>> (+num:((0.25))% за каждую Силу)",
@@ -6346,9 +6346,9 @@
       "name": "Высший разум",
       "description": "В одном камне содержится более чем в сто раз больше клеток мозга, чем у среднестатистического человека. Вероятно, он обладает сознанием.",
       "lockedDescription": "Эта руна заблокирована! Для её разблокировки может потребоваться новое Исследование.",
-      "offeringMult": "<<orange | Offering Gain +{{val}}>> (+0.05% per Power)",
-      "obtainiumMult": "<<pink | Obtainium Gain +{{val}}>> (+0.50% per Power)",
-      "antSpeed": "<<crimson | Скорость муравьев x{{val}}>> x(1 + Power / 500)^2",
+      "offeringMult": "<<orange | Прирост Подношений +{{val}}>> (+num:((0.05))% за ед. Силы)",
+      "obtainiumMult": "<<pink | Прирост Обтаниума +{{val}}>> (+num:((0.50))% за ед. Силы)",
+      "antSpeed": "<<crimson | Скорость муравьев x{{val}}>> x(1 + Сила / 500)^2",
       "values": "(1 + уровень/2000)x Подношений, (1 + уровень/200)x Обтаниума, (1 + уровень^2/2500)x Скорость муравейника",
       "effect": "Бонус руны Высший разум: Подношений x{{val}}, Обтаниума x{{val2}}, Скорость муравьев x{{val3}}"
     },
@@ -6455,32 +6455,32 @@
       "exemption": {
         "name": "Талисман Исключения",
         "description": "Ежемесячник по Ложной Науке говорит, что этот талисман уменьшает ваши налоги!",
-        "inscription": "<<gold | ✏>> Начертание: Ваши налоги умножаются на <<gold|{{val}}>>.",
+        "inscription": "<<gold|Надпись>>: Начертание: Ваши налоги умножаются на <<gold|{{val}}>>.",
         "signature": "<<crimson | ✎>> Signature: Add <<crimson|12>> to the Rune Level Coefficient of the Duplication Rune."
       },
       "chronos": {
         "name": "Талисман Хронологии",
         "description": "Читая этикету, вы видите следующее сообщение: <i>Время течёт чуточку быстрее с этим талисманом.</i>",
-        "inscription": "<<gold | ✏>> Начертание: Общая Скорость увеличена на <<gold|{{val}}>>.",
+        "inscription": "<<gold|Надпись>>: Глобальная Скорость увеличена на <<gold|{{val}}>>.",
         "signature": "<<crimson | ✎>> Signature: Add <<crimson|12>> to the Rune Level Coefficient of the Speed Rune."
       },
       "midas": {
         "name": "Ожерелье Мидаса",
         "description": "Если бы Мидас превращал всё, чего он касался, в золото...",
-        "inscription": "<<gold | ✏>> Inscription: Rune Blessing Power is increased by <<gold|{{val}}>>.",
+        "inscription": "<<gold|Надпись>>: Сила руны Благословения увеличена на <<gold|{{val}}>>.",
         "signature": "<<crimson | ✎>> Signature: Add <<crimson|12>> to the Rune Level Coefficient of Thrift Rune."
       },
       "metaphysics": {
         "name": "Метафизический Самоцвет",
         "description": "Вы это носите, или оно носит вас?",
-        "inscription": "<<gold | ✏>> Inscription: This Talismans' Bonus Rune Levels are increased by <<gold|{{val}}>>.",
+        "inscription": "<<gold|Надпись>>: Бонусные уровни руны этого талисмана увеличиваются на <<gold|{{val}}>>.",
         "signature": "<<crimson | ✎>> Signature: This Talismans' Bonus Rune Levels are further multiplied by <<crimson|1.07>>."
       },
       "polymath": {
         "name": "Амулет Полиматематики",
         "description": "Вы когда-то чувствовали себя изгнанным трюкачом?",
-        "inscription": "<<gold | ✏>> Начертание: Скорость Вознесения увеличена на <<gold|{{val}}>>.",
-        "signature": "<<crimson | ✎>> Signature: Add <<crimson|12>> to the Rune level Coefficient of Superior Intellect Rune."
+        "inscription": "<<gold|Надпись>>: Скорость Вознесения увеличена на <<gold|{{val}}>>.",
+        "signature": "<<crimson|Подпись>>: Добавляет <<crimson|12>> к коэффициенту уровня руны высшего разума."
       },
       "mortuus": {
         "name": "Сохраненный талисман Муравья",
@@ -6543,16 +6543,16 @@
         "plastic": "Пластик"
       },
       "rarityInfo": {
-        "title": "⋆ Rarity Requirements ⋆<br>{{talismanName}}",
-        "infoText1": "Higher Talisman Rarities improve the power of its <<gold | ✏>> Inscription and give more Free Rune Levels!",
-        "infoText2": "When your Talisman is Mythic or better, it gains a <<crimson | ✎>> Signature!",
+        "title": "⋆ Требования к редкости ⋆<br>{{talismanName}}",
+        "infoText1": "Более высокие уровни редкости талисмана усиливают его <<gold|Надпись>> и дают больше бесплатных уровней руны!",
+        "infoText2": "Когда ваш талисман мифической редкости или выше, он получает <<crimson|Подпись>>!",
         "common": "Обычный",
         "uncommon": "Необычный",
         "rare": "Редкий",
         "epic": "Эпический",
         "legendary": "Легендарный",
         "mythic": "Мифический",
-        "extraordinary": "Экстраординарный",
+        "extraordinary": "Выдающийся",
         "godlike": "Божественный",
         "perfect": "Идеальный",
         "immaculate": "Безупречный",
@@ -6564,7 +6564,7 @@
         "duplication": "Бонусные Уровни Руны Дубликации: <<orange|{{x}}>>",
         "prism": "Бонусные Уровни Руны Призмы: <<orange|{{x}}>>",
         "thrift": "Бонусные Уровни Руны Экономии: <<orange|{{x}}>>",
-        "superiorIntellect": "Бонусные Уровни Руны Сверхинтеллекта: <<orange|{{x}}>>",
+        "superiorIntellect": "Бонусные Уровни Руны Высшего Разума: <<orange|{{x}}>>",
         "infiniteAscent": "Бонусные Уровни Руны Бесконечного Восхождения: <<orange|{{x}}>>",
         "antiquities": "Bonus Antiquities of Ant God Rune Levels: <<orange|{{x}}>>",
         "horseShoe": "Bonus Horse Shoe levels: <<orange|{{x}}>>"
@@ -6590,7 +6590,7 @@
         "duplication": "{{effect}}x Multiplier Boosts",
         "prism": "{{effect}}x Ant Sacrifice Rewards",
         "thrift": "{{effect}}x Accelerator Boost Cost Delays",
-        "superiorIntellect": "Ant Speed multiplied by Obt^{{effect}} || Ant Speed x{{effect2}}"
+        "superiorIntellect": "Скорость муравьев умножается на Обтаниум^{{effect}} || Скорость муравьев x{{effect2}}"
       },
       "effectiveBlessingPower": "<b>Effective Blessing Power: <<orchid | {{power}}>></b>",
       "baseBlessingPower": "{{level}} <<orchid | (Blessing Level)>>",
@@ -6615,9 +6615,9 @@
         "acceleratorBoostDelay": "<<cyan | Accelerator Boost Cost Delay +{{val}}>> (+0.01% per 10,000 Blessing Power)"
       },
       "superiorIntellect": {
-        "description": "-- ANT LEGION -- ANT LEGION -- ANT LEGION --",
-        "obtExponent": "<<crimson | Ant Speed x(Obtainium)^{{val}}>> (Exponent = ln(1 + Blessing Power / 1e6))",
-        "antSpeed": "↳<b><<crimson | Ant Speed x{{val}}>></b>"
+        "description": "-- ЛЕГИОН МУРАВЬЕВ -- ЛЕГИОН МУРАВЬЕВ -- ЛЕГИОН МУРАВЬЕВ --",
+        "obtExponent": "<<crimson | Скорость муравьев x(Обтаниум)^{{val}}>> (Степень = ln(1 + Сила Благословения / num:((1e6))))",
+        "antSpeed": "↳<b><<crimson | Скорость муравьев x{{val}}>></b>"
       },
       "increaseLevel": "Увеличить уровень на <<orchid|{{amount}}>> [Стоимость: <<orchid|{{offerings}}>> Подношений]"
     },
@@ -6637,7 +6637,7 @@
         "duplication": "{{effect}}x Wow! Cubes by Ascension",
         "prism": "{{effect}}x Additional levels to Crystal caps",
         "thrift": "{{effect}}x Offerings",
-        "superiorIntellect": "{{effect}}x Obtainium"
+        "superiorIntellect": "{{effect}}x Обтаниум"
       },
       "speed": {
         "description": "Roger Bannister et al. wore this shoe.",
@@ -6656,8 +6656,8 @@
         "offerings": "<<orange | Offering Gain +{{val}}>> (+1% per 10,000,000 Spirit Power)"
       },
       "superiorIntellect": {
-        "description": "I too have a theoretical degree in Physics.",
-        "obtainium": "<<pink | Obtainium Gain +{{val}}>> (+1% per 10,000,000 Spirit Power)"
+        "description": "У меня тоже есть теоретическое образование в области физики.",
+        "obtainium": "<<pink | Прирост Обтаниума +{{val}}>> (+1% за каждую num:((777777)) Силу Духа)"
       },
       "buyAll": "Buy ALL Spirit",
       "buyAmountOne": "One Spirit Level",
@@ -7340,7 +7340,7 @@
       "Total": "Total Multiplier for first five Runes"
     },
     "runeEffectSI": {
-      "title": "Superior Intellect - Specific Rune Power Multiplier",
+      "title": "Высший Разум - специальный множитель силы руны",
       "Research4x9": "Research 4x9:",
       "Total": "Total SI Rune Power Multiplier"
     },
@@ -7458,7 +7458,7 @@
       "ConstantUpgrade4": "Улучшение Константы 4:",
       "CubeUpgrade1x3": "Улучшение Кубов 1x3:",
       "Challenge12": "Испытание 12:",
-      "SpiritPower": "Superior Intellect Spirit:",
+      "SpiritPower": "Дух Высшего Разума:",
       "Research6x19": "Исследование 6x19:",
       "PlatonicALPHA": "Платонова АЛЬФА:",
       "PlatonicUpgrade9": "Платоново Улучшение 9:",
@@ -8091,8 +8091,8 @@
       "Research5x17": "Research 5x17:",
       "Research6x22": "Research 6x22:",
       "Research8x2": "Research 8x2:",
-      "SuperiorIntellect": "Superior Intellect Rune:",
-      "RuneBlessingBonus": "Superior Intellect Rune Blessing:",
+      "SuperiorIntellect": "Руна Высшего Разума:",
+      "RuneBlessingBonus": "Благословение руны Высшего Разума:",
       "Challenge9Bonus": "Challenge 9 Bonus:",
       "Challenge11Bonus": "Challenge 11 Bonus:",
       "CubeTribute": "Cube Blessing - Artemis:",
