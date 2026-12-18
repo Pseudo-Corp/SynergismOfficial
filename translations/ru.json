@@ -17,8 +17,8 @@
     "upgradeAP": "Red & Purple Ambrosia Upgrade AP: <<gold|{{current}}/{{max}}>>",
     "ambrosia": "Амброзия",
     "upgradeUnlockHints": {
-      "red": "Unlock more upgrades by completing EXALT <<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name), Tier 1>>.",
-      "purple": "Unlock more upgrades by completing EXALT <<var(--purple-text-color)|$t(singularityChallenge.data.taxmanLastStand.name), Tier 1>>."
+      "red": "Откройте больше улучшений за выполнение EXALT <<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name), Tier 1>>.",
+      "purple": "Откройте больше улучшений за выполнение EXALT <<var(--purple-text-color)|$t(singularityChallenge.data.taxmanLastStand.name), Tier 1>>."
     },
     "ledger": {
       "balance": "<span class='ambrosiaLedgerCurrent'>{{current}}</span> <span class='ambrosiaLedgerTotal'>/ {{total}}</span>",
@@ -27,13 +27,13 @@
       "upgradeAmbrosia": "Доступно Амброзии: {{amount}}",
       "upgradeRedAmbrosia": "Доступно Красной Амброзии: {{amount}}",
       "upgradePurpleAmbrosia": "Доступно Фиолетовой Амброзии: {{amount}}",
-      "perFill": "<<var(--amber-text-color)|+{{guaranteed}}>> Ambrosia on fill (<<var(--amber-text-color)|{{extraChance}}%>> chance for 1 more)",
+      "perFill": "<<var(--amber-text-color)|+{{guaranteed}}>> (<<var(--amber-text-color)|{{extraChance}}%>> шанс заполнить 1 дополнительную Амброзию)",
       "redPerFill": "<<red|+{{guaranteed}}>> Red Ambrosia on fill (<<red|{{extraChance}}%>> chance for 1 more)",
       "luck": "<<lime|{{luck}}>> Удача Амброзии",
       "redLuck": "<<red|{{luck}}>> Красной Удачи",
-      "luckModifiers": "<<var(--amber-text-color)|{{base}}>> base + <<var(--amber-text-color)|{{percent}}%>>",
-      "twoMindModifier": "TWO MIND: <<var(--amber-text-color)|{{unmodifiedLuck}}>> for everything else",
-      "redTwoMindModifier": "TWO MIND: <<red|{{unmodifiedLuck}}>> for everything else",
+      "luckModifiers": "<<var(--amber-text-color)|{{base}}>> база + <<var(--amber-text-color)|{{percent}}%>>",
+      "twoMindModifier": "ДВОЙНОЙ РАЗУМ: <<var(--amber-text-color)|{{unmodifiedLuck}}>> для всего остального",
+      "redTwoMindModifier": "ДВОЙНОЙ РАЗУМ: <<red|{{unmodifiedLuck}}>> для всего остального",
       "luckExplanation": "Every <<lime|100>> Luck guarantees 1 Ambrosia per fill.",
       "noAmbrosiaUpgradesBonus": "<<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name)>>: <<var(--amber-text-color)|+{{amount}}>> Ambrosia on Bar Fill",
       "redLuckExplanation": "Every <<red|100>> Red Luck guarantees 1 Red Ambrosia per fill.",
@@ -2293,7 +2293,7 @@
     },
     "challengeProgress": {
       "line": "{{check}} $t({{name}}) ({{comps}}/{{maxComps}}): <<gold|{{amount}}>> / <<gold|{{required}}>> {{resource}}",
-      "challenge15Line": "$t({{name}}): <<gold|{{score}}>> Score (<<gold|{{current}}>>/<<gold|{{required}}>> Coins)",
+      "challenge15Line": "$t({{name}}): <<gold|{{score}}>> Score (<<gold|{{current}}>>/<<gold|{{required}}>> Монет)",
       "challenge15ProjectedLine": "$t({{name}}): <<gold|{{score}}>> → <<gold|{{projectedScore}}>> Score",
       "challenge15AutoLine": "$t({{name}}): <<gold|{{score}}>> Score",
       "resources": {
@@ -5878,7 +5878,7 @@
     "constructionBonus": "Стоимость этих строений начнёт выходить из-под контроля после покупки <<yellow|{{amount}}>> или более. Это число умножается на Строительство",
     "hyperscaling": "Рост стоимости становится <<yellow|квадратичным>> после <<yellow|{{threshold}}>> приобретённых строений",
     "accelMultConstruction": "Ускорители, Множители и Усилители Ускорителей получают выгоду от <<yellow|√Строительство>> (<<yellow|×{{amount}}>>) <br> Ускорители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{accelerators}}>> <br> Множители масштабируются <<yellow|квадратично>> после покупки свыше <<yellow|{{multipliers}}>> <br> Усилители Ускорителей масштабируются <<yellow|кубически>> после покупки свыше <<yellow|{{boosts}}>>",
-    "coinInformation": "You hold <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>]",
+    "coinInformation": "У Вас <<gold | {{coins}} Coins>> [<<gold |+{{coinsPerSecond}}/s>>]",
     "coinFlavorTexts": {
       "1": "Ваши карманы пустые, но у вас есть 100 монет. За эти 100 монет вам как раз хватит нанять хотя бы одного работника!",
       "2": "Ваши работники работают усердно. Давайте мы купим инвестиции нашими монетами!",
