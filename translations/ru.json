@@ -34,9 +34,9 @@
       "luckModifiers": "<<var(--amber-text-color)|{{base}}>> база + <<var(--amber-text-color)|{{percent}}%>>",
       "twoMindModifier": "ДВОЙНОЙ РАЗУМ: <<var(--amber-text-color)|{{unmodifiedLuck}}>> для всего остального",
       "redTwoMindModifier": "ДВОЙНОЙ РАЗУМ: <<red|{{unmodifiedLuck}}>> для всего остального",
-      "luckExplanation": "Every <<lime|100>> Luck guarantees 1 Ambrosia per fill.",
-      "noAmbrosiaUpgradesBonus": "<<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name)>>: <<var(--amber-text-color)|+{{amount}}>> Ambrosia on Bar Fill",
-      "redLuckExplanation": "Every <<red|100>> Red Luck guarantees 1 Red Ambrosia per fill.",
+      "luckExplanation": "Каждые <<lime|100>> Удачи дополнительно заполняется 1 Амброзия.",
+      "noAmbrosiaUpgradesBonus": "<<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name)>>: <<var(--amber-text-color)|+{{amount}}>> Амброзии за заполнение",
+      "redLuckExplanation": "Каждые <<red|100>> Красной Удачи дополнительно заполняется 1 Амброзия.",
       "luckTitle": "Удача Амброзии",
       "redLuckTitle": "Красная удача",
       "noBonuses": "<<gray|Пока никаких бонусов.>>",
@@ -48,9 +48,9 @@
       "progressPoints": "{{current}} / {{required}} Bar Points (+{{rate}}/s)",
       "generationLocked": "Формирование заблокировано",
       "leoBonus": "Удача Амброзии <<lime|+{{luck}}>>",
-      "leoInactive": "Leo <<gray|inactive>> (needs 5 unspent)",
+      "leoInactive": "Лео <<gray|inactive>> (требуется 5 непотраченных)",
       "virgoBonus": "Утилизация <<lime|+{{salvage}}>>",
-      "honeyBonus": "Base Purple Honey per extraction <<var(--purple-text-color)|+{{honey}}>>",
+      "honeyBonus": "Базовый фиолетовый мед за извлечение <<var(--purple-text-color)|+{{honey}}>>",
       "barBonus": "Bar Points <<lightblue|+{{percent}}>>"
     },
     "generatedCubeBonus": "Кубы <<yellow|+{{cubeBonus}}>>",
@@ -61,7 +61,7 @@
     "prerequisite": "Необходимо:",
     "prereqNotMet": " (Не Выполнено!)",
     "prerequisiteDetails": {
-      "heading": "Prerequisites (purchased levels):",
+      "heading": "Требуется (приобретенные уровни):",
       "levels": "{{current}}/{{required}}"
     },
     "blueberryCost": "Голубики (Для Активации):",
@@ -173,7 +173,7 @@
         "effect": "Этот модуль Кубов третьего поколения увеличивает получение Кубов на {{amount}}%"
       },
       "ambrosiaCubes4": {
-        "name": "Ambrosia Cube^4",
+        "name": "Куб Амброзии^4",
         "description": "Not too different from the Four Dimensional Time Cube... +1% Cubes per level, num:((1.3))x Cubes every 5 levels.",
         "effect": "This fourth generation Cube module increases Cube gain by {{amount}}"
       },
@@ -223,7 +223,7 @@
         "effect": "Этот модуль увеличивает Базовый Обтаниум на {{amount}}!"
       },
       "ambrosiaFreeObtainiumUpgrades": {
-        "name": "Blinded by Science",
+        "name": "Ослеплённый наукой",
         "description": "Gain +1 free Quark Upgrade level for all 'Obtainium' type Quark Upgrades per level!",
         "effect": "+{{amount}} free levels for 'Obtainium' type Quark Upgrades"
       },
@@ -233,7 +233,7 @@
         "effect": "Этот модуль увеличивает Базовые Подношения на {{amount}}!"
       },
       "ambrosiaFreeOfferingUpgrades": {
-        "name": "Youthful Cannibals",
+        "name": "Молодые каннибалы",
         "description": "Gain +1 free Quark Upgrade level for all 'Offering' type Quark Upgrades per level!",
         "effect": "+{{amount}} free levels for 'Offering' type Quark Upgrades"
       },
@@ -298,19 +298,19 @@
         "effect": "+{{amount}} free levels for 'Quark' type Quark Upgrades"
       },
       "ambrosiaFreeCubeUpgrades": {
-        "name": "Silent Cube",
+        "name": "Тихий куб",
         "description": "Who can turn a cub into a cube? +1 free level for all 'Cube' type Quark Upgrades per level! These will have a corresponding icon.",
         "effect": "+{{amount}} free levels for 'Cube' type Quark Upgrades"
       },
       "twoMind": {
-        "name": "TWO MIND",
-        "description": "Consume the Blueberry. Consume. You must!",
+        "name": "ДВОЙНОЙ РАЗУМ",
+        "description": "Съешь Голубика. Съешь. Ты должен!",
         "descriptionAmbrosia": "Fix the Ambrosia Bar to require <<var(--blueberry-text-color)|10,000,000>> Ambrosia Bar Points.",
         "descriptionRedAmbrosia": "Fix the Red Bar to require <<red|7,500>> Red Ambrosia Bar Points.",
         "descriptionPurpleHoney": "Fix the Purple Bar to require <<var(--purple-text-color)|125,000>> Purple Bar Points.",
         "descriptionSummary": "<b>Luck used for Bar rewards is multiplied by the ratio of the fixed requirement to the expected requirement (without TWO MIND). Luck used for all other effects is unchanged.</b>",
-        "effectDisabled": "You haven't YET consumed the Blueberry.",
-        "effectEnabled": "You've consumed the Blueberry, and feel your MIND has been washed from its toxins."
+        "effectDisabled": "Вы еще не съели Голубику.",
+        "effectEnabled": "Вы съели чернику и чувствуете, что ваш разум очистился от токсинов."
       }
     },
     "loadouts": {
@@ -358,7 +358,7 @@
     "purchaseWarning": "<<gold | ⚠>> В отличие от Модулей Голубики, возврат этого улучшения <<red | НЕВОЗМОЖЕН>>.",
     "perGen": "В данный момент получаете <<red|{{guaranteed}}>> Красной Амброзии с вероятностью <<red|{{extraChance}}%>> на ещё одну. [<<red|Удача: {{ambrosiaLuck}}>>]",
     "redAmbrosiaBuyPrompt": "Сколько уровней вы хотите купить? Вы можете купить до {{amount}} уровней. Введите -1, чтобы использовать всё!",
-    "purchaseNoLongerAffordable": "You no longer have enough Red Ambrosia to buy a level. Autosynthesis may have spent it while the purchase prompt was open. No levels were purchased.",
+    "purchaseNoLongerAffordable": "У вас больше не хватает Красной Амброзии для покупки уровня. Возможно, автосинтез потратил её, пока было открыто окно покупки. Уровни не куплены.",
     "notUnlocked": "Завершите Без Улучшений Амброзии, 1 Ранга!",
     "redAmbrosiaCost": "Стоимость следующего уровня: <<red | {{amount}}>> Красной Амброзии",
     "redAmbrosiaSpent": "Всего потрачено Красной Амбросии: <<red | {{amount}}>>",
@@ -385,12 +385,12 @@
       },
       "freeTutorialLevels": {
         "name": "Больше Уровней Тренировочного Модуля Голубики!",
-        "description": "A meta-tutorial of sorts. A powerful ability of Red Ambrosia is to power your Blueberry tree! Increase the effective level of Blueberry Tutorial Module by 1 per level. These levels apply even if the Module is not activated.",
-        "effect": "This upgrade increases the effective level of Blueberry Tutorial Module by <<pink | {{amount}}>>!"
+        "description": "Своего рода мета-обучение. Мощная способность Красной Амброзии — это подпитка вашего черничного дерева! Увеличьте эффективный уровень модуля «Обучение чернике» на 1 за каждый уровень. Эти уровни применяются, даже если модуль не активирован.",
+        "effect": "Это улучшение повышает эффективность Модуля «Обучение чернике» на <<pink | {{amount}}>>!"
       },
       "freeLevelsRow2": {
         "name": "Больше Уровней Улучшений Голубики!",
-        "description": "Add one effective level per level to all Blueberry Modules in the third row, excluding the first column, and to hybrid modules that grant Ambrosia Luck. These levels apply even if the Module is not activated.",
+        "description": "Добавляйте по одному эффективному уровню за каждый уровень ко всем Черничным модулям в третьей строке, за исключением первого столбца, а также к гибридным модулям, которые даруют Удачу Амброзии. Эти уровни применяются, даже если модуль не активирован.",
         "effect": "This upgrade increases the effective level of (most) row 2 Blueberry Modules by <<pink | {{amount}}>>!"
       },
       "freeLevelsRow3": {
@@ -424,7 +424,7 @@
         "effect": "This upgrade increases Red Bar Point gain by <<red|{{amount}}>>!"
       },
       "redGenerationSpeed2": {
-        "name": "Era of Red Ambrosia",
+        "name": "Эра Красной Амброзии",
         "description": "+num:((0.1))% more Red Bar Points per level. Red Ambrosia so old that it makes Ant God seem young!",
         "effect": "This upgrade increases Red Bar Point gain by <<red|{{amount}}>>!"
       },
@@ -492,12 +492,12 @@
         "effect": "Your Blueberry inventory is increased by <<lightblue|{{amount}}>>"
       },
       "redAmbrosiaFreeAccumulator": {
-        "name": "Red Digital Octeract Accumulator Accumulator",
+        "name": "Красный цифровой Октеракт аккумулятор",
         "description": "The Digital Octeract Accumulator (DOA) is mighty powerful. Did you know you used to be able to get free levels from events? Now you can get it whenever!",
         "effect": "The Digital Octeract Accumulator gains <<white|{{levels}}>> free levels per usage of code 'daily' <br> This upgrade can get up to <<white|{{cap}}>> free levels until fully saturated."
       },
       "freeOfferingUpgrades": {
-        "name": "The Feast and the Famine",
+        "name": "Пир и голод",
         "description": "Gain +1 free Offering level for Quark Upgrades per level!",
         "effect": "+<<orange|{{amount}}>> free Offering levels"
       },
@@ -524,22 +524,22 @@
     "purpleAmbrosiaSpent": "Purple Ambrosia spent: <<var(--purple-text-color)|{{current}}/{{max}}>>",
     "purchaseWarning": "<<gold|⚠>> В отличие от Модулей Голубики, возврат этого улучшения <<var(--purple-text-color)|НЕВОЗМОЖЕН>>.",
     "purpleAmbrosiaBuyPrompt": "How many levels would you like to buy? You can buy up to {{amount}}. Type -1 to use max!",
-    "notEnough": "You cannot afford another level of this upgrade.",
+    "notEnough": "Вы не можете позволить себе еще один уровень улучшения.",
     "data": {
       "aries": {
-        "name": "Aries",
+        "name": "Овен",
         "description": "Много движения, потенциала и обещаний. Для Амброзии конечно.",
         "effectNotMaxed": "For every digit in lifetime Ambrosia, Red Ambrosia and Purple Ambrosia, ALL Bar Points generate <<silver|{{oldPercent}} →>> <<gold|{{newPercent}}>> faster (Current: <<silver|{{oldPercent2}} →>> <<gold|{{newPercent2}}>>)",
         "effectMaxed": "For every digit in lifetime Ambrosia, Red Ambrosia and Purple Ambrosia, ALL Bar Points generate <<gold|{{maxPercent}}>> faster (Current: <<gold|{{maxPercent2}}>>)"
       },
       "taurus": {
-        "name": "Taurus",
+        "name": "Телец",
         "description": "Taxes are absolute bull-- bad!",
         "effectNotMaxed": "Taxes are divided by <<silver|{{oldValue}} →>> <<gold|{{newValue}}>>.",
         "effectMaxed": "Taxes are divided by <<gold|{{maxValue}}>>."
       },
       "gemini": {
-        "name": "Gemini",
+        "name": "Близнецы",
         "description": "Sorry, I cannot fulfill this request.",
         "effectNotMaxed": "On Purple Bar Fill: <<silver|{{oldValue}} →>> <<gold|{{newValue}}>> Ambrosia Bar Points.",
         "effectNotMaxed2": "On Purple Bar Fill: <<silver|{{oldValue}} →>> <<gold|{{newValue}}>> Red Ambrosia Bar Points.",
@@ -547,37 +547,37 @@
         "effectMaxed2": "On Purple Bar Fill: <<gold|{{maxValue}}>> Red Ambrosia Bar Points."
       },
       "cancer": {
-        "name": "Cancer",
+        "name": "Рак",
         "description": "Particularly compatible with Gemini.",
         "effectNotMaxed": "On Ambrosia or Red Bar fill: Gain <<silver|+{{oldValue}} →>> <<gold|+{{newValue}}>> Purple Bar Points.",
         "effectMaxed": "On Ambrosia or Red Bar fill: Gain <<gold|+{{maxValue}}>> Purple Bar Points."
       },
       "leo": {
-        "name": "Leo",
+        "name": "Лев",
         "description": "Particularly likes to forage blueberries.",
         "effectNotMaxed": "If you have at least five unassigned Blueberries: <<silver|{{oldValue}} →>> <<gold|{{newValue}}>> Ambrosia Luck per unassigned Blueberry (Current: <<silver|{{oldValue2}} →>> <<gold|{{newValue2}}>>).",
         "effectMaxed": "If you have at least five unassigned Blueberries: <<gold|{{maxValue}}>> Ambrosia Luck per unassigned Blueberry (Current: <<gold|{{maxValue2}}>>)."
       },
       "virgo": {
-        "name": "Virgo",
+        "name": "Дева",
         "description": "It was the best of times. It still is, but it used to too.",
         "effectNotMaxed": "For each assigned Blueberry: <<silver|{{oldValue}} →>> <<gold|{{newValue}}>> Salvage (Current: <<silver|{{oldValue2}} →>> <<gold|{{newValue2}}>>).",
         "effectMaxed": "For each assigned Blueberry: <<gold|{{maxValue}}>> Salvage (Current: <<gold|{{maxValue2}}>>)."
       },
       "libra": {
-        "name": "Libra",
+        "name": "Весы",
         "description": "Strongly dislikes: irregularities in the pension fund.",
         "effectNotMaxed": "You <<silver|can't →>> <<gold|can>> enable overflow reactions in the Encabulator. Excess reacts at 10% efficiency if the other reactant is available; the rest returns to its regular bar.",
         "effectMaxed": "You can enable overflow reactions in the Encabulator. Excess reacts at 10% efficiency if the other reactant is available; the rest returns to its regular bar."
       },
       "scorpio": {
-        "name": "Scorpio",
+        "name": "Скорпион",
         "description": "Hungers for your regular Ambrosia.",
         "effectNotMaxed": "Purple Reactor Conversion: <<silver|{{oldPercent}} →>> <<gold|{{newPercent}}>> more Ambrosia Bar Points and Purple Bar Points. Red Bar Points are left alone!",
         "effectMaxed": "Purple Reactor Conversion: <<gold|{{maxPercent}}>> more Ambrosia Bar Points and Purple Bar Points. Red Bar Points are left alone!"
       },
       "sagittarius": {
-        "name": "Sagittarius",
+        "name": "Стрелец",
         "description": "A horse is a horse, of course. Horse!",
         "effectNotPurchased": "Unlock a new Horseshoe rune! Boosts Ambrosia Luck, Red Luck and Purple Honey Luck.",
         "effectPurchased": "You've unlocked a Horseshoe rune!",
@@ -585,7 +585,7 @@
         "effect2Maxed": "Horseshoe Rune Coefficient: <<gold|+{{maxValue}}>>"
       },
       "capricorn": {
-        "name": "Capricorn",
+        "name": "Козерог",
         "description": "Has a horse shoe that only a Sagittarius could love.",
         "effectNotPurchased": "Unlock a new Horse Shoe talisman! Boosts Ambrosia Luck and Red Luck!",
         "effectPurchased": "You've unlocked a Horse Shoe talisman! Don't forget the Red Luck Mythic Signature.",
@@ -593,13 +593,13 @@
         "effect2Maxed": "Antiquities of Ant God Coefficient: <<gold|+{{maxValue}}>>"
       },
       "aquarius": {
-        "name": "Aquarius",
+        "name": "Водолей",
         "description": "Mystic crystal revelation, and the MIND's true liberation.",
         "effectNotMaxed": "'Infinite Transcription of the One Mind' adds <<silver|+{{oldValue}} →>> <<gold|+{{newValue}}>> to One Mind's Ascension Speed exponent for the global cube multiplier. Applies only when Ascension Speed is at least 1.",
         "effectMaxed": "'Infinite Transcription of the One Mind' adds <<gold|+{{maxValue}}>> to One Mind's Ascension Speed exponent for the global cube multiplier. Applies only when Ascension Speed is at least 1."
       },
       "pisces": {
-        "name": "Pisces",
+        "name": "Рыбы",
         "description": "Platonic's a Pisces. Pass it on.",
         "effectNotMaxed": "You <<silver|don't →>> <<gold|will>> start Singularities with Platonic BETA!",
         "effectMaxed": "You <<gold|start>> Singularities with Platonic BETA!"
@@ -666,7 +666,7 @@
     "upgradeAPMax": "You also get <<gold|+{{amount}}>> AP for maxing this upgrade! {{check}}",
     "purpleUpgradeAP": "Purple Honey Upgrade AP: <<gold|{{current}}/{{max}}>>",
     "synthesis": {
-      "name": "Synthesis",
+      "name": "Синтез",
       "close": "Close Synthesis",
       "purpleAmbrosia": "Purple Ambrosia",
       "redAmbrosia": "Red Ambrosia",
@@ -686,7 +686,7 @@
       "purchaseMax": "+МАКС",
       "upgrades": {
         "redAmbrosiaReduction": {
-          "name": "Red Ambrosia Reduction",
+          "name": "Уменьшение Красной Амброзии",
           "flavor": "One of those 'you gotta spend money to make money' moments.",
           "cost": "Cost: <<var(--purple-text-color)|{{purpleAmbrosia}} Purple Ambrosia>> and <<red|{{redAmbrosia}} Red Ambrosia>>.",
           "purchaseAria": "Buy {{amount}} levels of Red Ambrosia Reduction for {{purpleAmbrosia}} Purple Ambrosia and {{redAmbrosia}} Red Ambrosia.",
@@ -694,7 +694,7 @@
           "effectMaxed": "Synthesis costs <<gold|{{value}}>> Red Ambrosia."
         },
         "purpleHoneyReduction": {
-          "name": "Purple Honey Reduction",
+          "name": "Уменьшение фиолетового меда",
           "flavor": "Honey that is more strictly purple, whatever that means.",
           "cost": "Cost: <<var(--purple-text-color)|{{purpleAmbrosia}} Purple Ambrosia>> and <<var(--purple-text-color)|{{purpleHoney}} Purple Honey>>.",
           "purchaseAria": "Buy {{amount}} levels of Purple Honey Reduction for {{purpleAmbrosia}} Purple Ambrosia and {{purpleHoney}} Purple Honey.",
@@ -702,7 +702,7 @@
           "effectMaxed": "Synthesis costs <<gold|{{value}}>> Purple Honey."
         },
         "subatomicShavings": {
-          "name": "Subatomic Shavings",
+          "name": "Субатомная стружка",
           "flavor": "Straight off the floor of the Encabulator.",
           "cost": "Cost: <<var(--purple-text-color)|{{purpleAmbrosia}} Purple Ambrosia>> and <<cyan|{{quarks}} Quarks>>.",
           "purchaseAria": "Buy {{amount}} levels of Subatomic Shavings for {{purpleAmbrosia}} Purple Ambrosia and {{quarks}} Quarks.",
@@ -710,7 +710,7 @@
           "effectMaxed": "Quarks from Synthesis: <<gold|x{{value}}>>"
         },
         "exceptionalLieGroup": {
-          "name": "Exceptional Lie Group",
+          "name": "Исключительная группа лжи",
           "flavor": "n, s.t. E<sub>n</sub> is 248-dimensional.",
           "cost": "Cost: <<var(--purple-text-color)|{{purpleAmbrosia}} Purple Ambrosia>> and <<var(--lightseagreen-text-color)|{{octeracts}} Octeracts>>.",
           "purchaseAria": "Buy {{amount}} levels of Exceptional Lie Group for {{purpleAmbrosia}} Purple Ambrosia and {{octeracts}} Octeracts.",
@@ -732,12 +732,12 @@
         "miscellaneous": "Прочее"
       },
       "familyNames": {
-        "capacity": "Capacity",
-        "halfLife": "Encabulator Speed",
-        "efficiency": "Efficiency",
-        "honeyLuck": "Honey Luck",
-        "requirementReduction": "Purple Bar Size Reduction",
-        "lifetimeHoneyBonuses": "Lifetime Honey Bonuses"
+        "capacity": "Вместимость",
+        "halfLife": "Скорость энкабулатора",
+        "efficiency": "Эффективность",
+        "honeyLuck": "Медовая удача",
+        "requirementReduction": "Уменьшение размера фиолетовой полосы",
+        "lifetimeHoneyBonuses": "Пожизненный бонус меда"
       },
       "level": "{{current}}/{{max}}",
       "maxed": "Maxed!",
@@ -751,45 +751,45 @@
     },
     "upgrades": {
       "tutorial": {
-        "name": "The Purple Guy's Greeting",
+        "name": "Приветствие фиолетового парня",
         "flavor": "You ask for the guy's name. He says \"<i>Not Sure</i>\"...",
         "effectNotMaxed": "<<silver|+{{oldPercent}} →>> <<gold|+{{newPercent}}>> Ambrosia Bar Point and Red Bar Point Generation.",
         "effectMaxed": "<<gold|+{{maxPercent}}>> Ambrosia Bar Point and Red Bar Point Generation."
       },
       "purpleEfficiency1": {
-        "name": "Chroma-Encabulator Efficiency I",
+        "name": "Эффективность Хрома-Энкабулатора I",
         "flavor": "mmm... Purple...",
         "effectNotMaxed": "<<silver|+{{oldPercent}} →>> <<gold|+{{newPercent}}>> Purple Honey from Chroma-Encabulator fusions.",
         "effectMaxed": "<<gold|+{{maxPercent}}>> Purple Honey from Chroma-Encabulator fusions."
       },
       "purpleEfficiency2": {
-        "name": "Chroma-Encabulator Efficiency II",
+        "name": "Эффективность Хрома-Энкабулатора II",
         "flavor": "Let the Sunshine in to get more Honey from your Purple Bar Points!"
       },
       "purpleEfficiency3": {
-        "name": "Chroma-Encabulator Efficiency III",
+        "name": "Эффективность Хрома-Энкабулатора III",
         "flavor": "Where does Purple Honey come from? Purple Bees!"
       },
       "purpleEfficiency4": {
-        "name": "Chroma-Encabulator Efficiency IV",
+        "name": "Эффективность Хрома-Энкабулатора IV",
         "flavor": "Orange you glad I didn't say... Purple?"
       },
       "purpleHoneyLuck1": {
-        "name": "Purple Honey Luck I",
+        "name": "Удача фиолетового мёда I",
         "flavor": "I'm feeling lucky.",
         "effectNotMaxed": "<<silver|+{{oldValue}} →>> <<gold|+{{newValue}}>> Purple Honey Luck.",
         "effectMaxed": "<<gold|+{{maxValue}}>> Purple Honey Luck."
       },
       "purpleHoneyLuck2": {
-        "name": "Purple Honey Luck II",
+        "name": "Удача фиолетового мёда II",
         "flavor": "Everyone needs a lucky break sometimes."
       },
       "purpleHoneyLuck3": {
-        "name": "Purple Honey Luck III",
+        "name": "Удача фиолетового мёда III",
         "flavor": "It's as though you can predict when more Purple Honey is synthesized."
       },
       "purpleHoneyLuck4": {
-        "name": "Purple Honey Luck IV",
+        "name": "Удача фиолетового мёда IV",
         "flavor": "Everyone has that third, Purple eye."
       },
       "purpleHalfLife1": {
@@ -799,15 +799,15 @@
         "effectMaxed": "<<gold|+{{maxValue}}>> Encabulator Speed."
       },
       "purpleHalfLife2": {
-        "name": "All-Natural, Organic Catalyzer II",
+        "name": "Натуральный органический катализатор II",
         "flavor": "What takes minutes, now takes fewer minutes!"
       },
       "purpleHalfLife3": {
-        "name": "All-Natural, Organic Catalyzer III",
+        "name": "Натуральный органический катализатор III",
         "flavor": "I don't need to say it... right?"
       },
       "purpleHalfLife4": {
-        "name": "All-Natural, Organic Catalyzer IV",
+        "name": "Натуральный органический катализатор IV",
         "flavor": "The One With the Really Fast Reaction"
       },
       "paperweight": {
@@ -817,7 +817,7 @@
         "effectMaxed": "Yup. Still nothing but AP."
       },
       "purpleCapacityExpander1": {
-        "name": "Reactant Storage Expansion I",
+        "name": "Расширение хранилища реагентов I",
         "flavor": "More storage means potentially more Purple Honey creation!",
         "effectNotMaxedAmbrosia": "<<silver|+{{oldValue}} →>> <<gold|+{{newValue}}>> Ambrosia Bar Point storage capacity.",
         "effectNotMaxedRed": "<<silver|+{{oldValue}} →>> <<gold|+{{newValue}}>> Red Bar Point storage capacity.",
@@ -825,7 +825,7 @@
         "effectMaxedRed": "<<gold|+{{maxValue}}>> Red Bar Point storage capacity."
       },
       "purpleCapacityExpander2": {
-        "name": "Reactant Storage Expansion II",
+        "name": "Расширение хранилища реагентов II",
         "flavor": "Storage does grow on trees!"
       },
       "purpleCapacityExpander3": {
@@ -2704,7 +2704,7 @@
     "rebornTalismanShardMult": "<<turquoise|↳>> <<lightgray | Фрагменты талисманов>> <<gold|x{{x}}>>",
     "rebornELOGainSpeed": "<<turquoise|↳>> <<#00DDFF|Скорость создания ELO возрождения>> <<gold|x{{x}}>>",
     "rebornELOPerSecond": "<<#00DDFF|{{x}}>> в секунду",
-    "rebornELOPerSecondWithLotus": "<<#00DDFF|∞>> в секунду (активирован лотос)",
+    "rebornELOPerSecondWithLotus": "<<#00DDFF|∞>> в секунду (активирован Лотос)",
     "rebornELOTimeToMax": "Примерное время до максимума: <<gold|{{x}}>> секунд",
     "immortalELOUntilGain": "Получите ещё <<gold | {{x}}>> <<orchid | муравьиного ELO>>, чтобы получить <<crimson | бессмертных ELO>>",
     "immortalELOGain": "Получите <<gold | +{{x}}>> <<crimson | бессмертных ELO>>",
@@ -3537,7 +3537,7 @@
       "offeringEX2": "+1% Подношений за каждый уровень за каждую Сингулярность. Вывод индустрии Дебаффов Сингулярности из бизнеса.",
       "powderAuto": "Вашим бабушке и дедушке пришлось целый день ждать порошок, но не вам! За каждый уровень прибавляется +1% от преобразования сфер в порошок в зависимости от коэффициента конверсии.",
       "seasonPassLost": "Я бы посоветовал не прикасаться к этому. +0.1% Октерактов за каждый уровень, чем бы они ни были...",
-      "challenge15Auto": "Ваши предки должны были сгибать измерения ради рейтинга Испытания 15, но это в прошлом! Обновляет Экспоненту Испытания 15 каждый такт нахождения в испытании 15!",
+      "challenge15Auto": "Вашим предкам пришлось искривить измерения ради очков Испытания 15, а вам — нет! Обновляет Экспоненту Испытания 15 каждый тик во время Испытания 15!",
       "extraWarp": "\"Hey dude, get in this portal I built up last night in my shed!\" said the Quack Merchant. <<crimson|Your Primary Quark Warp gives +1 more to its multiplier.>>",
       "autoWarp": "With the power of Quacks, the Warp machine can now run itself.",
       "improveQuarkHept": "That exponent on your Quark Hepteracts is nice, but what if it was better? Gain +0.01 power per level to the Quark Hept Exponent!",
@@ -5182,7 +5182,7 @@
       "reincarnationChallengeProgress": "Reincarnation Challenge progress",
       "ascensionChallengeProgress": "Ascension Challenge progress",
       "happyHourBell": "Happy Hour Bell",
-      "lotus": "Lotus Timer",
+      "lotus": "Таймер Лотоса",
       "blueberries": "Blueberries",
       "dailyCode": "Daily Code",
       "addCode": "Add Code",
@@ -5195,8 +5195,8 @@
     }
   },
   "tabs": {
-    "hideTab": "Hide tab",
-    "showTab": "Show tab",
+    "hideTab": "Скрыть вкладку",
+    "showTab": "Показать вкладку",
     "doneEditing": "Готово",
     "main": {
       "buildings": "Строения",
@@ -5207,7 +5207,7 @@
       "research": "Исследования",
       "antHill": "Муравейник",
       "wowCubes": "WOW! Кубы",
-      "ascensions": "Ascensions",
+      "ascensions": "Вознесение",
       "singularity": "Сингулярность",
       "settings": "Настройки",
       "shop": "Магазин",
@@ -5256,7 +5256,7 @@
       "perks-penalties": "Привилегии / Штрафы",
       "octeracts": "Октеракты",
       "ambrosia": "Амброзия",
-      "purple": "The Purple"
+      "purple": "Фиолетовый"
     },
     "settings": {
       "languages": "🌐 Языки 🌐",
@@ -5283,19 +5283,19 @@
       "subscriptions": "Подписки",
       "upgrades": "Купить Улучшения",
       "consumables": "Расходники и События",
-      "checkout": "Checkout",
+      "checkout": "Проверить",
       "checkoutStripe": "Оплатить через Stripe",
-      "checkoutXsolla": "Checkout",
+      "checkoutXsolla": "Проверить",
       "support": "Нужна помощь?",
-      "termsOfService": "Terms of Service",
-      "privacyPolicy": "Privacy Policy",
+      "termsOfService": "Пользовательское Соглашение",
+      "privacyPolicy": "Политика конфиденциальности",
       "khafraDiscord": "Написать Khafra в Discord",
       "platonicDiscord": "Написать Platonic в Discord",
-      "agreeTOS": "You must accept the terms of service first!"
+      "agreeTOS": "Сначала вы должны принять условия предоставления услуг!"
     },
     "shop": {
-      "shop": "Shop",
-      "quarkLedger": "Ledger"
+      "shop": "Магазин",
+      "quarkLedger": "Бухгалтерская книга"
     }
   },
   "offlineProgress": {
@@ -5799,15 +5799,15 @@
           "moveUp": "Move rule up",
           "moveDown": "Move rule down",
           "errors": {
-            "invalidNumber": "Fix the highlighted numbers first.",
-            "emptyCondition": "Add at least one comparison to the condition.",
-            "noProtocol": "Choose what this rule does.",
-            "noSlots": "All of your rule slots are in use.",
-            "nameTooLong": "Rule names can be at most 20 characters long.",
-            "nameNotAscii": "Rule names can only use English letters, numbers, spaces and standard keyboard symbols.",
-            "incompleteRule": "Finish the rule before copying it.",
-            "copyFailed": "Could not copy the rule to the clipboard.",
-            "pasteFailed": "Could not read the clipboard. Paste into the rule text box instead."
+            "invalidNumber": "Сначала исправьте выделенные числа.",
+            "emptyCondition": "Добавьте хотя бы одно сравнение с условием.",
+            "noProtocol": "Выберите, что делает это правило.",
+            "noSlots": "Все слоты ваших правил используются.",
+            "nameTooLong": "Названия правил могут быть не более 20 символов.",
+            "nameNotAscii": "Названия правил могут использовать только английские буквы, цифры, пробелы и стандартные символы.",
+            "incompleteRule": "Закончите правило перед копированием.",
+            "copyFailed": "Не удалось скопировать правило в буфер обмена.",
+            "pasteFailed": "Не удалось прочитать буфер обмена. Вставьте правило в текстовое поле."
           }
         },
         "errors": {
@@ -6973,7 +6973,7 @@
       "offeringMult": "Множители Подношений",
       "salvage": "Утилизация",
       "construction": "Строительство",
-      "freeAccelMult": "Free Accels & Mults",
+      "freeAccelMult": "Бесплатные Ускорители и Множители",
       "baseObtainium": "Базовый Обтаниум",
       "runeEffectMult": "Сила рун",
       "obtIgnoreDR": "Чистый Обтаниум",
@@ -6989,8 +6989,8 @@
       "talismanRuneBonusMult": "Сила талисманов",
       "ascMult": "Множители Скорости Возн.",
       "ascCountMult": "Множ. количества вознесения",
-      "freeCorruptionLevels": "Free Corruption Levels",
-      "cubeBank": "Cube Bank",
+      "freeCorruptionLevels": "Бесплатные уровни порчи",
+      "cubeBank": "Банк Кубов",
       "globalCubeMult": "Глобальные Множители Кубов",
       "cubeMult": "Множители Кубов",
       "tessMult": "Множители Тессерактов",
@@ -6999,7 +6999,7 @@
       "heptMult": "Множители Гептерактов",
       "orbPowderMult": "Множители Сфер в Порошок",
       "gqMult": "Множители Золотых Кварков",
-      "gqCost": "Golden Quark Stock Price",
+      "gqCost": "Цена золотого кварка",
       "addStats": "Статистика Кода Add",
       "octMult": "Множители Октерактов",
       "ambrosiaAdditiveLuckMult": "Множ. Удачи Амброзии",
@@ -7009,10 +7009,10 @@
       "luckConversion": "Конверсия Удачи",
       "redAmbrosiaLuck": "Красная удача",
       "redAmbrosiaGenMult": "Red Bar Points",
-      "purpleHoneyEfficiency": "Purple Honey Efficiency",
-      "purpleHalfLife": "Encabulator Speed",
+      "purpleHoneyEfficiency": "Эффективность фиолетового меда",
+      "purpleHalfLife": "Скорость энкабулатора",
       "purpleReactantCapacity": "Ambrosia Bar Point Capacity",
-      "purpleHoneyLuck": "Purple Honey Luck",
+      "purpleHoneyLuck": "Удача фиолетового мёда",
       "purpleHoneyProgressRequirement": "Purple Bar Points Required",
       "shopVouchers": "Купоны Магазина",
       "coins": "Производство монет",
@@ -8775,9 +8775,9 @@
     "logoutLabel": "Logout",
     "logoutConfirm": "Are you sure you want to log out?",
     "loggedInBut": "You are logged in, but your profile couldn't be retrieved.",
-    "loggedInButError": "You are logged in, but retrieving your profile yielded the following error: {{error}}",
+    "loggedInButError": "Вы вошли в систему, но при получении доступа к профилю возникла следующая ошибка: {{error}}",
     "loginNotAvailable": "Login is not available here, go to <a href=\"https://synergism.cc\">https://synergism.cc</a> instead!",
-    "linkedAccounts": "Linked accounts: {{accounts}}",
+    "linkedAccounts": "Связанные аккаунты: {{accounts}}",
     "platforms": {
       "email": "Email",
       "discord": "Discord",
@@ -8809,7 +8809,7 @@
       "sendVerificationEmail": "Send Verification Email",
       "changePassword": "Change Password",
       "completeCaptcha": "Please complete the captcha first.",
-      "requestFailed": "Could not submit the account form: {{error}}"
+      "requestFailed": "Не удалось отправить форму учётной записи: {{error}}"
     },
     "bonuses": {
       "transcendedBaller": "Transcended Baller <<gold|(or higher)>>",
@@ -8857,37 +8857,37 @@
       "joined": "The following consumables are active:"
     },
     "link": {
-      "discord": "Link Discord",
-      "patreon": "Link Patreon",
-      "steam": "Link Steam"
+      "discord": "Привязать Discord",
+      "patreon": "Привязать Patreon",
+      "steam": "Привязать Steam"
     },
     "unlink": {
-      "discord": "Unlink Discord",
-      "patreon": "Unlink Patreon"
+      "discord": "Отвязать Discord",
+      "patreon": "Отвязать Patreon"
     },
     "unlinkConfirm": {
-      "discord": "Are you sure you want to unlink your Discord account? You will lose your Discord role bonuses and any active Discord subscription benefits.",
-      "patreon": "Are you sure you want to unlink your Patreon account? You will lose any active Patreon subscription benefits.",
-      "default": "Are you sure you want to unlink your {{platform}} account?"
+      "discord": "Вы уверены, что хотите отвязать свой аккаунт Discord? Вы потеряете свои бонусы в роли Discord и любые активные преимущества подписки Discord.",
+      "patreon": "Вы уверены, что хотите отвязать ваш аккаунт Patreon? Вы потеряете любые привилегии от подписки Patreon.",
+      "default": "Вы уверены, что хотите отвязать ваш аккаунт {{platform}}?"
     },
-    "unlinkSuccess": "Your {{platform}} account has been unlinked.",
+    "unlinkSuccess": "Ваш аккаунт {{platform}} отсоединен.",
     "unlinkFailed": "Failed to unlink your {{platform}} account. Please try again."
   },
   "mobile": {
     "updates": {
-      "check": "Check for Updates",
-      "checking": "Checking for updates...",
-      "upToDate": "Your app is up to date.",
-      "available": "Update {{version}} is available.",
-      "confirm": "Update {{version}} is available. Download and install it now? Your progress will be saved and the app will reload.",
-      "confirmRecovery": "Update {{version}} is available. Download and install it now? The app will reload and try to load your save again.",
-      "downloading": "Downloading update...",
-      "installing": "Saving progress and applying update...",
-      "applying": "Applying update...",
-      "storeUpdateRequired": "Please update Synergism from your app store to get the latest version.",
-      "unavailable": "This update is not currently available for your app. Please try again later.",
-      "saveFailed": "Your progress could not be saved. Please try updating again after the game has finished loading.",
-      "failed": "Could not check for or apply an update. Please check your connection and try again."
+      "check": "Проверить наличие обновлений",
+      "checking": "Проверка обновлений...",
+      "upToDate": "Установлена актуальная версия.",
+      "available": "Обновление {{version}} доступно.",
+      "confirm": "Обновление {{version}} доступно. Загрузите и установите его сейчас? Ваш прогресс будет сохранён и приложение будет перезагружено.",
+      "confirmRecovery": "Обновление {{version}} доступно. Загрузить и установить его сейчас? Приложение перезагрузится и попытается загрузить ваше сохранение снова.",
+      "downloading": "Загрузка обновления...",
+      "installing": "Сохранение прогресса и применение обновления...",
+      "applying": "Применение обновления...",
+      "storeUpdateRequired": "Пожалуйста, обновите Synergism из магазина приложений для получения последней версии.",
+      "unavailable": "Это обновление в настоящее время недоступно для вашего приложения. Пожалуйста, повторите попытку позже.",
+      "saveFailed": "Ваш прогресс не может быть сохранен. Пожалуйста, повторите попытку после загрузки игры.",
+      "failed": "Не удалось проверить или применить обновление. Проверьте подключение и повторите попытку."
     },
     "header": {
       "resize": "Resize header"
@@ -8897,9 +8897,9 @@
     },
     "purchases": {
       "productUnavailable": "This product isn't available right now. Please try again later.",
-      "orderFailed": "Could not start the purchase: {{error}}",
+      "orderFailed": "Не удалось начать покупку: {{error}}",
       "accountUnavailable": "Your account could not be verified. Please try again.",
-      "verifyFailed": "Could not verify your purchase: {{error}}",
+      "verifyFailed": "Не удалось подтвердить покупку: {{error}}",
       "success": "Purchase successful! Your PseudoCoins have been credited.",
       "subscriptionSuccess": "Subscription successful! Your perks have been applied."
     }
@@ -8916,7 +8916,7 @@
       "lotus": "Лотос:",
       "loadingPseudoCoins": "Loading PseudoCoins",
       "refresh": "Refresh PseudoCoin balance",
-      "loadingLotus": "Loading Lotus"
+      "loadingLotus": "Загрузка Лотоса"
     },
     "buyButton": "Купить! <<gold|-{{amount}} ПсевдоМонет>>",
     "currEffect": "Текущий Уровень:",
@@ -8925,7 +8925,7 @@
     "manageSubscription": "Manage Subscription",
     "subscriptionUpdated": "Your subscription and its bonuses have been updated!",
     "subscriptionSubscribe": "Subscribe - {{price}}",
-    "subscriptionSubscribeSteam": "Subscribe with Steam - {{price}}",
+    "subscriptionSubscribeSteam": "Подписаться в Steam - {{price}}",
     "subscriptionUpgradePrice": "↑ (+{{price}})",
     "subscriptionRenews": "Renews: {{date}}",
     "subscriptionYouAreHere": "Вы находитесь здесь!",
@@ -8964,7 +8964,7 @@
         "title": "Пропуск Времени Амброзии",
         "description": "Fast-forward real-life time on your Ambrosia and Red Bar Points!"
       },
-      "duration": "+{{time}} hours",
+      "duration": "+{{time}} часов",
       "warning": "<<gold | ⚠>> После покупки потребуется несколько секунд, чтобы активировать! <<gold | ⚠>>",
       "connectionLost": "Lost connection while buying your time skip. It will finish the next time you load the game."
     },
@@ -8977,22 +8977,22 @@
       "boxText1": "Не нравится ждать ELO возрождения?",
       "boxText2": "Используйте лотос, чтобы пропустить ожидание!",
       "boxText3": "Каждый лотос длится 5 минут.",
-      "useLotus": "Используйте лотос!",
-      "collapseSection": "Collapse Lotus section",
-      "expandSection": "Expand Lotus section",
-      "amount": "+{{amount}} Lotus",
-      "buyConfirm": "You are about to buy a {{name}} for {{cost}} PseudoCoins. Continue?",
-      "useConfirm": "You are about to use a Lotus of Rejuvenation. This will consume one of your Loti and activate its effect for 5 minutes, granting you Reborn ELO without having to wait. Continue?",
-      "useConfirmMulti": "Since you have this effect active, consuming a Lotus will add 5 minutes to the remaining time.",
-      "noLotus": "You do not currently possess a Lotus. Buy some at the PseudoCoins shop!",
-      "status": "Время лотоса: {{time}}",
+      "useLotus": "Используйте Лотос!",
+      "collapseSection": "Свернуть раздел Лотоса",
+      "expandSection": "Развернуть секцию Лотоса",
+      "amount": "+{{amount}} Лотос",
+      "buyConfirm": "Вы собираетесь купить {{name}} за {{cost}} ПсевдоМонет. Продолжить?",
+      "useConfirm": "Вы собираетесь использовать лотос омоложения. Это расходует один из ваших Лоти и активирует его на 5 минут, давая вам право возрождения ELO без ожидания. Продолжить?",
+      "useConfirmMulti": "Поскольку этот эффект активен, употребление «Лотоса» добавит 5 минут к оставшемуся времени.",
+      "noLotus": "У вас в данный момент нет Лотоса. Приобретите его в магазине ПсевдоМонет!",
+      "status": "Время Лотоса: {{time}}",
       "lotusActive": "Вы использовали Лотос! Следующие 5 минут вы будете получить ELO возрождения из ваших бессмертных ELO без ожиданий!"
     },
     "error": {
-      "paypalGeneric": "An error with PayPal happened. More info is available in the console (CTRL+SHIFT+I). {{error}}",
-      "paypalNotSynergismCC": "Please migrate to https://synergism.cc to make a purchase! Thank you for supporting the game!",
-      "checkoutGeneric": "There was an error checking out: {{error}}",
-      "checkoutNotSynergismCC": "Please migrate to https://synergism.cc to checkout! Thank you for supporting the game!"
+      "paypalGeneric": "Произошла ошибка PayPal. В консоли доступна дополнительная информация (CTRL+SHIFT+I). {{error}}",
+      "paypalNotSynergismCC": "Перейдите на https://synergism.cc, для покупки! Спасибо за поддержку игры!",
+      "checkoutGeneric": "Произошла ошибка при оформлении заказа: {{error}}",
+      "checkoutNotSynergismCC": "Перейдите на https://synergism.cc, для покупки! Спасибо за поддержку игры!"
     }
   },
   "feedback": {
