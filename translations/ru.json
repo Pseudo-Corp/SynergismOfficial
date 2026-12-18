@@ -4227,7 +4227,7 @@
         "level2": "Gain +0.8 effective levels of the 'Infinity CO.' Quark Upgrades per highest Singularity, minus 200, rounded down! Currently: {{amt}}"
       },
       "taxReduction": {
-        "name": "Accountants Clicking at Your Desktop",
+        "name": "Бухгалтеры нажимают на Вашем рабочем столе",
         "default": "Уменьшить налогообложение на 50%!"
       },
       "recycledContent": {
@@ -5751,10 +5751,10 @@
           "ambrosiaLoadoutSlot": "Ambrosia Loadout {{slot}}",
           "ambrosiaLoadoutWrite": "Ambrosia Loadout {{slot}} loaded",
           "ruleWriteActions": {
-            "enable": "Turn on",
-            "disable": "Turn off",
-            "cooldown": "Cooldown (real seconds)",
-            "clearCooldown": "Clear cooldown"
+            "enable": "Включить",
+            "disable": "Выключить",
+            "cooldown": "Перезарядка (реальные секунды)",
+            "clearCooldown": "Очистить откат"
           },
           "ruleWrites": {
             "enable": "Rule {{slot}} turned on",
@@ -6918,12 +6918,12 @@
     "joinDiscord": "Нажмите на изображение ниже, чтобы присоединиться к Discord!",
     "joinPatreon": "Поддержите разработку на Patreon!",
     "platforms": {
-      "title": "Synergism доступен через:",
+      "title": "Synergism доступен на:",
       "web": "Web",
       "steam": "Steam",
       "ios": "iOS",
       "android": "Android",
-      "cloudSaves": "Log in to use your Cloud Saves on any of them."
+      "cloudSaves": "Войдите, чтобы использовать облачные сохранения."
     },
     "exportQuarks": "Exporting today gives {{x}} Quarks",
     "exportGoldenQuarks": "Exporting today gives {{x}} Golden Quarks",
@@ -8749,9 +8749,9 @@
     "download": "Скачать",
     "loadSave": "Загрузить сохранение",
     "delete": "Удалить",
-    "rename": "Rename",
-    "refresh": "Refresh",
-    "refreshing": "Refreshing...",
+    "rename": "Переименовать",
+    "refresh": "Обновить",
+    "refreshing": "Обновление...",
     "refreshSavePrompt": "Overwrite \"{{name}}\" with your current save? The existing cloud save will be lost.",
     "refreshedSave": "\"{{name}}\" was overwritten with your current save",
     "notRefreshed": "Your cloud save could not be refreshed. Please try again.",
@@ -8772,11 +8772,11 @@
     "lastButNotLeast": "Последнее, но не менее важное...",
     "helloNoUser": "Привет!",
     "helloUser": "Привет, <<gold|{{username}}>>!",
-    "logoutLabel": "Logout",
-    "logoutConfirm": "Are you sure you want to log out?",
-    "loggedInBut": "You are logged in, but your profile couldn't be retrieved.",
+    "logoutLabel": "Выход",
+    "logoutConfirm": "Вы уверены, что хотите выйти?",
+    "loggedInBut": "Вы вошли в систему, но ваш профиль не может быть восстановлен.",
     "loggedInButError": "Вы вошли в систему, но при получении доступа к профилю возникла следующая ошибка: {{error}}",
-    "loginNotAvailable": "Login is not available here, go to <a href=\"https://synergism.cc\">https://synergism.cc</a> instead!",
+    "loginNotAvailable": "Вход в систему недоступен, перейдите по ссылке <a href=\"https://synergism.cc\">synergism.cc</a>!",
     "linkedAccounts": "Связанные аккаунты: {{accounts}}",
     "platforms": {
       "email": "Email",
@@ -8785,30 +8785,30 @@
       "steam": "Steam"
     },
     "email": {
-      "verified": "<<lime|✔ Email verified>>",
-      "notVerified": "<<orange|⚠ Email not verified>>"
+      "verified": "<lime|✔ Email подтвержден>",
+      "notVerified": "<orange|⚠ Email не подтвержден>"
     },
     "actions": {
-      "login": "Login",
-      "register": "Create Account",
-      "forgotPassword": "Forgot Password",
-      "resendVerification": "Resend Verification Email",
-      "changePassword": "Change Password"
+      "login": "Логин",
+      "register": "Создать Аккаунт",
+      "forgotPassword": "Забыл пароль",
+      "resendVerification": "Отправить повторно письмо с подтверждением",
+      "changePassword": "Изменить пароль"
     },
     "fields": {
-      "email": "Email Address",
-      "password": "Password",
-      "currentPassword": "Current Password",
-      "newPassword": "New Password",
-      "confirmPassword": "Confirm Password"
+      "email": "Адрес эл. почты",
+      "password": "Пароль",
+      "currentPassword": "Текущий пароль",
+      "newPassword": "Новый пароль",
+      "confirmPassword": "Подтверждение пароля"
     },
     "forms": {
-      "register": "Register",
-      "login": "Login",
-      "sendResetPasswordEmail": "Send Reset Password Email",
-      "sendVerificationEmail": "Send Verification Email",
-      "changePassword": "Change Password",
-      "completeCaptcha": "Please complete the captcha first.",
+      "register": "Регистрация",
+      "login": "Логин",
+      "sendResetPasswordEmail": "Выслать письмо для сброса пароля",
+      "sendVerificationEmail": "Отправить письмо для подтверждения",
+      "changePassword": "Изменить пароль",
+      "completeCaptcha": "Пожалуйста, сначала пройдите капчу.",
       "requestFailed": "Не удалось отправить форму учётной записи: {{error}}"
     },
     "bonuses": {
@@ -8823,12 +8823,12 @@
       "conductor2023": "Derpsgiving Conductor (2023)",
       "conductor2024": "Derpsgiving Conductor (2024)",
       "conductor2025": "Derpsgiving Conductor (2025)",
-      "eightLeaf": "The Eight Leaf Clover",
-      "tenLeaf": "The Ten Leaf Clover",
-      "smithIncarnate": "Smith Incarnate",
-      "smithGod": "Smith God",
-      "goldenSmithGod": "Golden Smith God",
-      "diamondSmithMessiah": "Diamond Smith Messiah",
+      "eightLeaf": "Восьмилистный клевер",
+      "tenLeaf": "Десятилистный клевер",
+      "smithIncarnate": "Воплощение Кузнеца",
+      "smithGod": "Кузнечный Бог",
+      "goldenSmithGod": "Золотой Кузнечный Бог",
+      "diamondSmithMessiah": "Алмазный Кузнец Мессия",
       "mythosSmith": "The Mythos Smith SPIRIT OF DERPSMITH",
       "yourself": "Быть собой! (Создание аккаунта Synergism)"
     },
@@ -8846,15 +8846,15 @@
       "confirmOverwrite": "Это действие перепишет ваше имеющееся сохранение Steam Cloud. Продолжить?"
     },
     "steam": {
-      "failedToVerify": "Failed to validate with Steam. Is Steam open?"
+      "failedToVerify": "Не удалось подтвердить данные в Steam. Steam открыт?"
     },
     "consumables": {
       "connectionEstablished": "Соединение установлено!",
-      "connectionFailed": "Could not re-establish your connection. Consumables and events related to Consumables will not work.",
-      "tooManyConnections": "Your account has too many connections open. Close the game in another tab or on another device, then come back here to reconnect.",
-      "ended": "{{consumable}} ended!",
-      "redeemed": "A {{consumable}} has started!",
-      "joined": "The following consumables are active:"
+      "connectionFailed": "Не удалось переустановить соединение. Расходники и события, связанные с расходниками, не будут работать.",
+      "tooManyConnections": "У вашего аккаунта слишком много подключений. Закройте игру в другой вкладке или на другом устройстве, затем вернитесь сюда для повторного подключения.",
+      "ended": "{{consumable}} закончился!",
+      "redeemed": "{{consumable}} начался!",
+      "joined": "Следующие расходники активны:"
     },
     "link": {
       "discord": "Привязать Discord",
@@ -8871,7 +8871,7 @@
       "default": "Вы уверены, что хотите отвязать ваш аккаунт {{platform}}?"
     },
     "unlinkSuccess": "Ваш аккаунт {{platform}} отсоединен.",
-    "unlinkFailed": "Failed to unlink your {{platform}} account. Please try again."
+    "unlinkFailed": "Не удалось отвязать ваш аккаунт {{platform}}. Пожалуйста, попробуйте еще раз."
   },
   "mobile": {
     "updates": {
@@ -8898,7 +8898,7 @@
     "purchases": {
       "productUnavailable": "This product isn't available right now. Please try again later.",
       "orderFailed": "Не удалось начать покупку: {{error}}",
-      "accountUnavailable": "Your account could not be verified. Please try again.",
+      "accountUnavailable": "Ваша учетная запись не может быть проверена. Пожалуйста, попробуйте еще раз.",
       "verifyFailed": "Не удалось подтвердить покупку: {{error}}",
       "success": "Purchase successful! Your PseudoCoins have been credited.",
       "subscriptionSuccess": "Subscription successful! Your perks have been applied."
@@ -8906,9 +8906,9 @@
   },
   "pseudoCoins": {
     "purchaseAuth": {
-      "signInRequiredTitle": "Account Required",
-      "signInRequiredBody": "Sign in or create an account to continue with this purchase. After you finish, the purchase will resume automatically.",
-      "createAccount": "Create Account",
+      "signInRequiredTitle": "Требуется аккаунт",
+      "signInRequiredBody": "Войдите или создайте учетную запись для продолжения этой покупки. После завершения покупка возобновится автоматически.",
+      "createAccount": "Создать Аккаунт",
       "login": "Login"
     },
     "balances": {
@@ -8937,18 +8937,18 @@
       "consumableButton": "Магазин расходников",
       "applyTips": "Использовать Чаевые!",
       "applyTipsPrompt": "How many tips would you like to use? Each tip gives 1 minute of Offline Time. You have {{tips}} tip(s). You may only use up to 1,440 tips at a time.",
-      "confirmActivation": "You are about to activate a {{name}} for {{cost}} PseudoCoins. Continue?",
-      "confirmFreeActivation": "You are about to activate one of your free {{name}}s. No PseudoCoins will be spent. Continue?",
+      "confirmActivation": "Вы собираетесь активировать {{name}} за {{cost}} ПсевдоМонет. Продолжить?",
+      "confirmFreeActivation": "Вы собираетесь активировать бесплатный {{name}}. ПсевдоМонеты не будут потрачены. Продолжить?",
       "cancelled": "Покупка была отменена.",
-      "ascensionTimeSkipBlocked": "Ascension Timeskips cannot be used during EXALT 7 ($t(singularityChallenge.data.limitedTime.name)) or EXALT 10 ($t(singularityChallenge.data.barDependence.name)).",
-      "activate": "Activate",
-      "activateFree": "Activate for Free",
-      "freeBells": "<<green|You have {{x}} free Bell(s)>>",
-      "cost": "<<gold|{{cost}} PseudoCoins>>",
-      "currentAmountNone": "Current Amount: <<#8f8|No active consumable>>",
-      "currentAmountSome": "Current Amount: <<#8f8|{{amount}}>>",
-      "currentTimersNone": "Ends At: <<#8f8|--:--:-->>",
-      "currentTimersSome": "Ends At: <<#8f8|{{timers}}>>",
+      "ascensionTimeSkipBlocked": "Пропуск Вознесения не может быть использован во время EXALT 7 ($t(singularityChallenge.data.limitedTime.name)) или EXALT 10 ($t(singularityChallenge.data.barDependence.name)).",
+      "activate": "Активировать",
+      "activateFree": "Активировать бесплатно",
+      "freeBells": "<<green|У Вас есть {{x}} бесплатных Колокола>>",
+      "cost": "<<gold|{{cost}} ПсевдоМонеты>>",
+      "currentAmountNone": "Текущая сумма: <<#8f8|Нет активных расходников>>",
+      "currentAmountSome": "Текущая сумма: <#8f8|{{amount}}>>",
+      "currentTimersNone": "Завершается в: <<#8f8|--:--:-->>",
+      "currentTimersSome": "Завершается в: <<#8f8|{{timers}}>>",
       "globalEvent": "Глобальное Событие",
       "globalEventActive": "Глобальное Событие: {{events}}",
       "globalEventNone": "Оставшееся время: <#8f8|--:--:-->>",
