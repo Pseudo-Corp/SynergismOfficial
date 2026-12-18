@@ -6227,27 +6227,27 @@
       "octeractAmbrosiaLuck4": {
         "name": "Ягоды Десятилистного Клевера",
         "description": "Totally not a reskin of the blueberry! Adds +5 Ambrosial Luck per level. And it's mega expensive somehow.",
-        "effect": "+{{n}} Ambrosia Luck!"
+        "effect": "+{{n}} Удачи Амброзии!"
       },
       "octeractAmbrosiaGeneration2": {
         "name": "Часы Мелочей",
-        "description": "A somewhat primitive hourglass which somehow grants +1% faster Ambrosia Bar Point creation per level...",
-        "effect": "Ambrosia Bar Point creation is +{{n}}% faster!"
+        "description": "Несколько примитивные песочные часы, которые каким-то образом ускоряют создание очков шкалы Амброзии на +1% за уровень...",
+        "effect": "Создание очков шкалы Амброзии на +{{n}}% быстрее!"
       },
       "octeractAmbrosiaGeneration3": {
         "name": "Часы Миопатии",
-        "description": "An hourglass which is still primitive, though somehow less so. +1% faster Ambrosia Bar Point creation per level",
-        "effect": "Ambrosia Bar Point creation is +{{n}}% faster!"
+        "description": "Песочные часы, всё ещё примитивные, но каким-то образом уже меньше. +1% к скорости создания очков шкалы Амброзии за уровень.",
+        "effect": "Создание очков шкалы Амброзии на +{{n}}% быстрее!"
       },
       "octeractAmbrosiaGeneration": {
         "name": "Часы Бесконечности",
         "description": "Don't get it twisted, this hourglass is really primitive. But it gives +1% faster Ambrosia Bar Point creation per level and is infinitely levelable!",
-        "effect": "Ambrosia Bar Point creation is +{{n}}% faster!"
+        "effect": "Создание очков шкалы Амброзии на +{{n}}% быстрее!"
       },
       "octeractAmbrosiaGeneration4": {
         "name": "Часы Реальности",
-        "description": "An hourglass which is nonprimitive and 'more timely'- whatever that means. +2% faster Ambrosia Bar Point creation per level.",
-        "effect": "Ambrosia Bar Point creation is +{{n}}% faster!"
+        "description": "Песочные часы, уже непримитивные и «более своевременные» — что бы это ни значило. +2% к скорости создания очков шкалы Амброзии за уровень.",
+        "effect": "Создание очков шкалы Амброзии на +{{n}}% быстрее!"
       },
       "octeractBlueberries": {
         "name": "Голубая Голубика!",
@@ -6256,40 +6256,40 @@
       },
       "octeractInfiniteShopUpgrades": {
         "name": "Купоны Магазина Бесконечностей Зелёного цвета",
-        "description": "A Shop Voucher, printed on a green tablet. Each grants +1 effective level of the 'Infinity CO.' Quark Upgrades.",
-        "effect": "You own {{n}} Green Infinity Shop Vouchers!"
+        "description": "Ваучер магазина, напечатанный на зелёной табличке. Каждый даёт +1 эффективный уровень Кварковых улучшений «Infinity CO».",
+        "effect": "У вас есть зелёные ваучеры Бесконечного магазина: {{n}}!"
       },
       "octeractTalismanLevelCap1": {
-        "name": "Talisman Level Cap Increaser Talisman",
-        "description": "You can't wear this Talisman, but it will give you an extra level to (most) Talisman level caps per level!",
-        "effect": "Talisman level cap is increased by {{n}}"
+        "name": "Талисман увеличения предела уровней талисманов",
+        "description": "Вы не можете носить этот талисман, но он даёт дополнительный уровень к пределу уровней (большинства) талисманов за каждый уровень!",
+        "effect": "Предел уровня талисманов увеличен на {{n}}"
       },
       "octeractTalismanLevelCap2": {
-        "name": "Talisman Level Cap Increaser Talisman - UNCOMMON Rarity",
-        "description": "By increasing the rarity of this unwearable Talisman, you gain an extra level to (most) Talisman level caps per level!",
-        "effect": "Talisman level cap is increased by {{n}}"
+        "name": "Талисман увеличения предела уровней талисманов — НЕОБЫЧНАЯ редкость",
+        "description": "Повышая редкость этого неносимого талисмана, вы получаете дополнительный уровень к пределу уровней (большинства) талисманов за каждый уровень!",
+        "effect": "Предел уровня талисманов увеличен на {{n}}"
       },
       "octeractTalismanLevelCap3": {
-        "name": "Talisman Level Cap Increaser Talisman - EPIC Rarity",
-        "description": "Gain another extra level to (most) Talisman level caps per level!",
-        "effect": "Talisman level cap is increased by {{n}}"
+        "name": "Талисман увеличения предела уровней талисманов — ЭПИЧНАЯ редкость",
+        "description": "Даёт ещё один дополнительный уровень к пределу уровней (большинства) талисманов за каждый уровень!",
+        "effect": "Предел уровня талисманов увеличен на {{n}}"
       },
       "octeractTalismanLevelCap4": {
-        "name": "Talisman Level Cap Increaser Talisman - MYTHIC Rarity",
+        "name": "Талисман увеличения предела уровней талисманов — МИФИЧЕСКАЯ редкость",
         "description": "Думаю, ты угадаешь какая будет <<crimson | ✎>> Подпись у этого Талисмана...",
-        "effect": "Talisman level cap is increased by {{n}}"
+        "effect": "Предел уровня талисманов увеличен на {{n}}"
       }
     },
     "amount": "У вас {{octeracts}} Октерактов!",
     "secondsPerOcteract": "+1 за <<var(--orchid-text-color)|{{seconds}}>> секунд",
     "octeractsPerSecond": "<<yellow|{{octeracts}}>> в секунду",
     "totalGenerated": "Всего Создано: <<var(--lightseagreen-text-color)|{{octeracts}}>> Октерактов!",
-    "unspent": "Unspent: <<var(--lightseagreen-text-color)|{{octeracts}}>> Octeracts!",
+    "unspent": "Не потрачено: <<var(--lightseagreen-text-color)|{{octeracts}}>> Октерактов!",
     "generatedCubeBonus": "3-7 Мерные Кубы <<yellow|+{{cubeBonus}}%>>",
     "generatedQuarkBonus": "Кварки <<cyan|+{{quarkBonus}}%>>",
     "generatedOfferingBonus": "Подношения <<orange|+{{offeringBonus}}%>>",
     "generatedObtainiumBonus": "Обтаниум <<pink|+{{obtainiumBonus}}%>>",
-    "generatedLuckBonus": "Ambrosia Luck <<lime|+{{luckBonus}}>>"
+    "generatedLuckBonus": "Удача Амброзии <<lime|+{{luckBonus}}>>"
   },
   "runes": {
     "runeName": "Руна <b><<{{color}}|{{name}}>></b>",
@@ -6367,13 +6367,13 @@
       "name": "Антикварии Муравьиного Бога",
       "description": "Монета в восемь реалов, которую давно считали утраченной, больше не потеряна. Она сходила туда и обратно.",
       "lockedDescription": "Эта руна ещё не открыта! Чтобы её открыть, вам необходимо купить что-то, что вы должны оставить не купленным.",
-      "singularityUnlock": "Something <span class=\"rainbowText\">singular</span> that's unlocked at Level 1: {{symbol}}",
+      "singularityUnlock": "Нечто <span class=\"rainbowText\">сингулярное</span>, что открывается на 1-м уровне: {{symbol}}",
       "offeringBonus": "<<orange | Прирост Подношений x{{val}}>> (x10 за ед. Силы)",
       "obtainiumBonus": "<<pink | Прирост Обтаниума x{{val}}>> (x10 за ед. Силы)",
-      "addCode": "<<lightgray | 'Add' Code Refresh Interval {{val}}>> (-20% at 1 Power, up to -50%)",
+      "addCode": "<<lightgray|Интервал обновления кода 'Add' ({{val}})>> (-20% при 1 Силе, до -50%)",
       "cubeBonus": "<<white | Wow! Cube Gain +{{val}}>> (1.01x per level (max 5), times your current... Singularity?)",
-      "values": "Level 1 unlocks something <span class=\"rainbowText\">special</span>! Each level gives 10x Offerings, 10x <<cyan | Immaculate>> Obtainium and makes code 'Add' regenerate faster.",
-      "effect": "Offerings x{{val}}, <<cyan | Immaculate>> Obtainium x{{val2}}, 'Add' code regeneration interval is {{val3}}% as long."
+      "values": "1-й уровень открывает нечто <span class=\"rainbowText\">особенное</span>! Каждый уровень даёт x10 Подношений, x10 <<cyan | безупречного>> Обтаниума и ускоряет восстановление кода 'Add'.",
+      "effect": "Подношения x{{val}}, <<cyan | безупречный>> Обтаниум x{{val2}}, интервал регенерации кода 'Add' составляет {{val3}}% от прежнего."
     },
     "horseShoe": {
       "name": "Лошадиная подкова",
@@ -6507,20 +6507,20 @@
         "signature": "<<crimson|Подпись>>: Эффект от Источников негативной утилизации снижен на <<crimson|{{val}}>>."
       },
       "cookieGrandma": {
-        "name": "Freshly-Baked Cookie",
-        "description": "Kinda burns your neck. Thanks Grandma!",
+        "name": "Свежеиспечённое печенье",
+        "description": "Слегка печёт шею. Спасибо, бабушка!",
         "inscription": "<<gold|Надпись>>: <<gold|+{{val}}>> к бесплатным Уровням Порчи!",
         "signature": "<<crimson|Подпись>>: Оказывается, на этих печеньях писать нельзя."
       },
       "horseShoe": {
-        "name": "The Horse's Boot",
-        "description": "It's an actual horse shoe!",
+        "name": "Лошадиная подкова",
+        "description": "Это настоящая подкова!",
         "inscription": "<<gold|Надпись>>: Прирост <<gold|+{{val}}%>> к Удачи Амброзии.",
         "signature": "<<crimson|Подпись>>: Прирост <<crimson|+{{val}}>> к Красной Удаче."
       },
       "purpleGem": {
-        "name": "Purple Gem",
-        "description": "Shines bright like a diamond.",
+        "name": "Фиолетовый Самоцвет",
+        "description": "Сияет ярко, как алмаз.",
         "inscription": "<<gold|Надпись>>: Прирост <<gold|+{{val}}>> к Удачи фиолетового мёда.",
         "signature": "<<crimson|Подпись>>: <<crimson|num:((-20))%>> стоимости синтеза Фиолетовой Амброзии."
       },
@@ -6566,38 +6566,38 @@
         "thrift": "Бонусные Уровни Руны Экономии: <<orange|{{x}}>>",
         "superiorIntellect": "Бонусные Уровни Руны Высшего Разума: <<orange|{{x}}>>",
         "infiniteAscent": "Бонусные Уровни Руны Бесконечного Восхождения: <<orange|{{x}}>>",
-        "antiquities": "Bonus Antiquities of Ant God Rune Levels: <<orange|{{x}}>>",
-        "horseShoe": "Bonus Horse Shoe levels: <<orange|{{x}}>>"
+        "antiquities": "Бонусные уровни руны Древности Бога Муравьёв: <<orange|{{x}}>>",
+        "horseShoe": "Бонусные уровни подковы: <<orange|{{x}}>>"
       },
       "mobile": {
         "currentRarity": "Текущая Редкость: {{rarity}} (Ранг {{num}})",
         "nextRarity": "Следующая Редкость: {{rarity}} на уровне {{level}}",
         "maxRarity": "Вы достигли наивысшего уровня редкости для этого Талисмана!",
-        "beforeMythical": "Get to Mythical rarity (Tier 6) to unlock the Talisman's Signature!",
+        "beforeMythical": "Достигните мифической редкости (Ранг 6), чтобы разблокировать Подпись талисмана!",
         "freeRuneLevels": "Бесплатные Уровни Рун",
         "nextLevelCost": "Стоимость следующего уровня"
       }
     },
     "blessings": {
       "blessingName": "Благословение руны <b><<{{color}}|{{name}}>></b>",
-      "buyAmountOne": "One Blessing Level",
-      "buyAmountMax": "Max Blessing Levels",
-      "buyAll": "Buy ALL Blessing",
-      "blessingLevel": "Blessing level <<orchid | {{amount}}>>",
-      "blessingPower": "Blessing Power: <<turquoise|{{value}}>> =-=-= Effect: {{desc}}",
+      "buyAmountOne": "Один уровень Благословения",
+      "buyAmountMax": "Макс. уровней Благословения",
+      "buyAll": "Купить ВСЕ Благословения",
+      "blessingLevel": "Уровень Благословения <<orchid | {{amount}}>>",
+      "blessingPower": "Сила Благословения: <<turquoise|{{value}}>> =-=-= Эффект: {{desc}}",
       "rewards": {
         "speed": "Глобальная Скорость {{effect}}x",
-        "duplication": "{{effect}}x Multiplier Boosts",
-        "prism": "{{effect}}x Ant Sacrifice Rewards",
-        "thrift": "{{effect}}x Accelerator Boost Cost Delays",
+        "duplication": "Усиления множителей {{effect}}х",
+        "prism": "Награды за Жертвоприношение муравьёв x{{effect}}",
+        "thrift": "Задержки стоимости усилений ускорителей x{{effect}}",
         "superiorIntellect": "Скорость муравьев умножается на Обтаниум^{{effect}} || Скорость муравьев x{{effect2}}"
       },
-      "effectiveBlessingPower": "<b>Effective Blessing Power: <<orchid | {{power}}>></b>",
-      "baseBlessingPower": "{{level}} <<orchid | (Blessing Level)>>",
-      "runePowerMult": "* {{level}} <<orange | ({{name}} Rune Level + Free Levels)>>",
-      "otherPowerMult": "* {{mult}} (Other Bonuses)",
-      "runeCoefficientText": "Rune Coefficient: {{val}}",
-      "blessingEXP": "<b>Blessing EXP: {{exp}}</b> <<orange | (+{{perEXP}} per Offering)>>",
+      "effectiveBlessingPower": "<b>Эффективная Сила Благословения: <<orchid | {{power}}>></b>",
+      "baseBlessingPower": "{{level}} <<orchid | (Уровень Благословения)>>",
+      "runePowerMult": "* {{level}} <<orange | ({{name}} Уровень руны + Бесплатные уровни)>>",
+      "otherPowerMult": "* {{mult}} (Прочие бонусы)",
+      "runeCoefficientText": "Коэффициент руны: {{val}}",
+      "blessingEXP": "<b>Опыт Благословения: {{exp}}</b> <<orange | (+{{perEXP}} за ед. Подношений)>>",
       "speed": {
         "description": "A few times, it's been around this track.",
         "globalSpeed": "<<royalblue | Global Speed +{{val}}>> (+1% per 10,000 Blessing Power)"
