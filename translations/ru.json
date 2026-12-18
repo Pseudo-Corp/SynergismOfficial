@@ -918,7 +918,7 @@
     }
   },
   "achievements": {
-    "showProgressDetails": "Show achievement progress details",
+    "showProgressDetails": "Показать подробности прогресса достижений",
     "descriptions": {
       "0": "Охотник за Достижениями: Откройте Экран Достижений.",
       "1": "Верный Сотрудник: Наймите вашего первого Работника.",
@@ -1209,13 +1209,13 @@
       "286": "... когда ТЫ и есть рынок: Купите 1 Миллиард инвестиций.",
       "287": "Офисная зона: Купите 10 000 000 принтеров.",
       "288": "Чтоб лежало у меня на столе к субботе: Купите 100 000 000 принтеров.",
-      "289": "If you could do that, it'd be greaaaat: Purchase 5 Billion Printers.",
+      "289": "Если бы вы могли это сделать, было бы превосхоооодно: Купите 5 миллиардов Принтеров.",
       "290": "Состояние: Только с чеканки: Купите 100 000 000 Монетных Дворов.",
       "291": "Шоколадных монеток не желаете? Купите 1 Миллиард монетных дворов.",
-      "292": "A good clean feeling, no matter what: Purchase 20 Billion Coin Mints.",
+      "292": "Приятное чувство чистоты, несмотря ни на что: Купите 20 миллиардов Монетных дворов.",
       "293": "Альфа Восстановление: Создать 1 Миллиард Алхимий.",
-      "294": "Citrinitas Synthesis: Create 20 Billion Alchemies.",
-      "295": "The Philosopher's Stone: Create 1 Trillion Alchemies.",
+      "294": "Синтез Цитринита: Создайте 20 миллиардов Алхимий.",
+      "295": "Философский камень: Создайте 1 триллион Алхимий.",
       "296": "Престиж...?: Престиж хотя бы ради num:((1e10000000)) Алмазов.",
       "297": "Блести ярко как...: Престиж хотя бы ради num:((1e10000000000)) алмазов.",
       "298": "Алмазы вечны: Престиж хотя бы ради num:((1e10000000000000)) алмазов.",
@@ -1564,7 +1564,7 @@
         "taxReduction": "Масштабирование налогов уменьшено на 5%"
       },
       "118": {
-        "taxReduction": "Multiply Tax scaling by num:((0.9925))x for every Reincarnation Challenge completion"
+        "taxReduction": "Умножает рост налогов на num:((0.9925))x за каждое завершение Испытания Реинкарнации"
       },
       "120": {
         "diamondUpgrade18": "Открывает 18-ое улучшение алмазов!"
@@ -1768,7 +1768,7 @@
         "wowHepteractGain": "Прирост гептерактов x1.1"
       },
       "259": {
-        "cubesBanked": "Banked Cubes based on Abyss Hepteract expansions [+num:((50)) per expansion]"
+        "cubesBanked": "Накопленные кубы в зависимости от расширений Бездны гептерактов [+num:((50)) за расширение]"
       },
       "260": {
         "ascensionCountMultiplier": "Счётчик Вознесений x1.1"
@@ -1780,7 +1780,7 @@
         "quarkGain": "Множитель получения кварков зависит от количества вознесений [вплоть до х1.1 при 1e15 количестве вознесений]"
       },
       "267": {
-        "cubesBanked": "Banked Cubes based on Constant [+1 per num:((50)) Constant exponent, up to +num:((2000))]"
+        "cubesBanked": "Накопленные кубы в зависимости от Константы [+1 за каждые num:((50)) показателя степени Константы, до +num:((2000))]"
       },
       "270": {
         "wowHepteractGain": "Множитель получения гептерактов зависит от постоянной [вплоть до х2 при 1е1000000 постоянной]",
@@ -1809,7 +1809,7 @@
         "transcensionCountMultiplier": "Получайте вплоть до 4х количества запредельности в зависимости от вашего таймера престижа (достигает максимума при 10 секундах)"
       },
       "452": {
-        "transcensionCountMultiplier": "Gain +100% more Transcension Count per digit in your Transcension Count!"
+        "transcensionCountMultiplier": "Получайте на +100% больше Счетчика Выхода за пределы за каждую цифру в вашем Счетчике Выхода за пределы!"
       },
       "453": {
         "salvage": "Получайте 2 очка Спасения за каждый знак в Количестве Выходов за пределы!"
@@ -1824,11 +1824,11 @@
         "reincarnationCountMultiplier": "Получайте вплоть до 4х количества реинкарнации в зависимости от вашего таймера престижа (достигает максимума при num:((1000)) секунд)"
       },
       "467": {
-        "reincarnationCountMultiplier": "Gain +100% more Reincarnation Count per digit in your Reincarnation Count!",
-        "obtainiumTimerMultiplier": "Gain +100% more Obtainium every 10 seconds in your current Reincarnation, increasing continuously!"
+        "reincarnationCountMultiplier": "Получайте на +100% больше Счетчика Реинкарнации за каждую цифру в вашем Счетчике Реинкарнации!",
+        "obtainiumTimerMultiplier": "Получайте на +100% больше Обтаниума каждые 10 секунд в вашей текущей Реинкарнации с непрерывным увеличением!"
       },
       "468": {
-        "obtainiumBonus": "Gain +2% more Obtainium per digit in your Reincarnation Count!"
+        "obtainiumBonus": "Получайте на +2% больше Обтаниума за каждую цифру в вашем Счетчике Реинкарнации!"
       },
       "470": {
         "thriftRuneUnlock": "Навсегда открывает руну Экономии!"
@@ -1967,7 +1967,7 @@
       "wowHypercubeGain": "Получение Вау! гиперкубов x{{val}}",
       "wowPlatonicGain": "Получения Вау! Платонических кубов x{{val}}",
       "wowHepteractGain": "Получение Вау! Гептерактов x{{val}}",
-      "cubesBanked": "• Banked Cubes +{{val}}",
+      "cubesBanked": "• Накопленные кубы +{{val}}",
       "ascensionRewardScaling": "• Масштабирование награды вознесения {{unlock}}",
       "constUpgrade1Buff": "• Бафф улучшения константы 1 +{{val}}",
       "constUpgrade2Buff": "• Бафф улучшения константы 2 +{{val}}",
@@ -1980,7 +1980,7 @@
       "overfluxConversionRate": "• Коэффициент конверсии порошка изобильного потока x{{val}}"
     },
     "levelPreview": {
-      "levelsUntilUnlock": "Unlocks in <<gold|{{count}}>> more Synergism Levels."
+      "levelsUntilUnlock": "Откроется ещё через <<gold|{{count}}>> уровней Синергии."
     },
     "levelRewards": {
       "minLevel": "Минимальный Требуемый Уровень: {{level}}",
@@ -2051,14 +2051,14 @@
         "effect": "Текущий Эффект: +{{luck}} красной удачи"
       },
       "redAmbrosiaGeneration": {
-        "name": "Red Ambrosia Generation",
-        "description": "For each level past 279, gain +1% Red Bar Point production! I like stats with symbols next to them.",
-        "effect": "Current Effect: +{{percent}} Red Ambrosia Generation"
+        "name": "Генерация красной Амброзии",
+        "description": "За каждый уровень свыше 279 получайте +1% к производству очков красной шкалы! Люблю характеристики со значками рядом.",
+        "effect": "Текущий эффект: +{{percent}} к генерации красной Амброзии"
       },
       "purpleHoneyLuck": {
-        "name": "Purple Honey Luck",
-        "description": "For each level past 299, gain +1 Purple Honey Luck!",
-        "effect": "Current Effect: +{{luck}} Purple Honey Luck"
+        "name": "Удача фиолетового мёда",
+        "description": "За каждый уровень свыше 299 получайте +1 к Удаче фиолетового мёда!",
+        "effect": "Текущий эффект: +{{luck}} к Удаче фиолетового мёда"
       }
     },
     "levelMilestones": {
@@ -2134,8 +2134,8 @@
       },
       "runeAutobuyImprover": {
         "name": "Автопокупщик рун DX",
-        "description": "The Auto Rune feature now works 10% faster, plus 1% per Synergism level above 130. Woah!",
-        "effect": "Current Effect: Rune Autobuyer is {{mult}} faster"
+        "description": "Функция Автоматизация рун теперь работает на 10% быстрее плюс 1% за каждый уровень Синергии выше 130. Вау!",
+        "effect": "Текущий эффект: автопокупщик рун работает в {{mult}} быстрее"
       },
       "salvageChallengeBuff": {
         "name": "Усиление утилизации в испытаниях",
@@ -2175,9 +2175,9 @@
         "apSource": "Получайте +1 ОД за 250 бесплатных уровней рун, вплоть до 25000 уровней. <br> Получайте +1 ОД за 750 бесплатных уровней рун, вплоть до 150000 уровней. <br> Получайте +1 ОД за 2500 бесплатных уровней рун, вплоть до 500000 уровней."
       },
       "quarkUpgrades": {
-        "name": "Progressive Achievement - Quark Upgrades",
-        "description": "Gain AP for each Quark upgrade you've maxxed!",
-        "apSource": "For each upgrade leveled to the max: +4 AP"
+        "name": "Прогрессивное достижение — Улучшения кварков",
+        "description": "Получайте ОД за каждое улучшение кварков, доведённое до максимума!",
+        "apSource": "За каждое улучшение, прокачанное до максимума: +4 ОД"
       },
       "antMasteries": {
         "name": "Прогрессивное достижение - Мастерство муравьёв",
@@ -2230,9 +2230,9 @@
         "apSource": "Получайте +5 ОД за каждую редкость. Открытые талисманы имеют минимум 1 редкость."
       },
       "purpleHoneyUpgrades": {
-        "name": "Progressive Achievement - Purple Honey Upgrades",
-        "description": "Gain various AP for each Purple Honey upgrade maxxed, or levels purchased!",
-        "apSource": "Check out <i>The Purple</i> Subtab in Singularity for more info. AP is rounded down."
+        "name": "Прогрессивное достижение — Улучшения фиолетового мёда",
+        "description": "Получайте различное количество ОД за каждое улучшение фиолетового мёда, доведённое до максимума, или за купленные уровни!",
+        "apSource": "Подробнее см. во вкладке <i>Фиолетовое</i> внутри Сингулярности. ОД округляется вниз."
       },
       "purpleAmbrosiaUpgrades": {
         "name": "Progressive Achievement - Purple Ambrosia Upgrades",
@@ -3479,7 +3479,7 @@
     "hover": "Hover over the grid to get details about Research!",
     "resets": "Сбрасывается при следующем ранге сброса.",
     "resetsOnAscension": "Resets upon <<orange|Ascension>>.",
-    "resetsOnSingularity": "Resets upon <span class=\"rainbowText\">Singularity</span>.",
+    "resetsOnSingularity": "Сбрасывается при <span class=\"rainbowText\">Сингулярности</span>.",
     "doesNotReset": "НИКОГДА не сбрасывается!"
   },
   "shop": {
@@ -3645,7 +3645,7 @@
       "offeringPotion": "Мгновенно даёт <<orange|{{amount}}>> Подношений. Так как вы выпили <<gold|{{amount2}}>> зелий, вы навсегда получаете <<orange|+{{amount3}}>> Базовых Подношений. Выпейте ещё <<gold|{{amount4}}>>, чтобы увеличить бонус на 1.",
       "obtainiumPotion": "Мгновенно даёт <<pink|{{amount}}>> Обтаниума. Так как вы выпили <<gold|{{amount2}}>> зелий, вы навсегда получаете <<pink|+{{amount3}}>> Базового Обтаниума. Выпейте ещё <<gold|{{amount4}}>>, чтобы увеличить бонус на 1.",
       "offeringEX": "Вы получаете  на <<goldenrod|{{amount}}>> больше подношений!",
-      "offeringAuto": "Автоматизация рун: {{amount}}, Скорость авто-рун +{{amount2}}",
+      "offeringAuto": "Автоматизация рун: {{amount}}, Скорость автоматизации рун +{{amount2}}",
       "obtainiumEX": "Вы получаете на <<pink|{{amount}}>> больше обтаниума!",
       "obtainiumAuto": "Пытаться улучшать Исследования каждый тик со стоимостью исследований <pink|{{amount}}>.",
       "instantChallenge": "Даже для премиум магазина это довольно очевидно, не так ли?",
@@ -5988,7 +5988,7 @@
     "eachMultiplierBoost": "Каждый Усилитель Множителей увеличивает базовый эффект всех Множителей на num:((0.02)).",
     "costMythos": "Стоимость: {{mythos}} Мифов",
     "requiresMythos": "Requires {{mythos}} Mythos",
-    "atomsYouHave": "У вас <<white|{{atoms}}>> Атомов, что даёт вам <<gold|{{power}}>> Степеней Построек.<br>Каждый купленный Производитель Монет умножает Производство Монет в <<gold|{{power}}>> раз.<br>Множитель к Производству Монет: <<gold|{{mult}}>><br><<orange|Этот множитель не учивыается в Налогообложении и вдобавок увеличивает Предел Налогов.>>",
+    "atomsYouHave": "У вас <<white|{{atoms}}>> Атомов, что даёт вам <<gold|{{power}}>> Степеней Построек.<br>Каждый купленный Производитель Монет умножает Производство Монет в <<gold|{{power}}>> раз.<br>Множитель к Производству Монет: <<gold|{{mult}}>><br><<orange|Этот множитель не учитывается в Налогообложении и вдобавок увеличивает Предел Налогов.>>",
     "costParticles": "Стоимость: {{particles}} Частиц",
     "requiresParticles": "Requires {{particles}} Particles",
     "autoReincarnate": "{{name}} когда автотаймер достигнет как минимум {{amount}} реальных секунд. [Изменить число выше]. Текущее время: {{timer}}с.",
@@ -6730,8 +6730,8 @@
       "noSingularityUpgrades": {
         "name": "No Golden Quark Upgrades",
         "description": "Простыми словами, вам нужно пройти целевую Сингулярность без (большинства) Улучшений Золотых Кварков.<br/>Октеракты, Привилегии и <b>Улучшения Кварков Качества Жизни</b> сохранены.",
-        "ScalingReward1": "+100% increase to <<yellow|ALL Cube>> gain",
-        "ScalingReward2": "15 Achievement Points!",
+        "ScalingReward1": "+100% к получению <<yellow|ВСЕХ Кубов>>",
+        "ScalingReward2": "15 Очков достижений!",
         "UniqueReward1": "1-ое - +12% <<gold|Золотых Кварков>>!",
         "UniqueReward2": "1st - Three free <<var(--blueberry-box-color)|Blueberries>>! Also, unlock <<var(--amber-text-color)|Ambrosia>>!",
         "UniqueReward3": "10th - A new <<orchid|Quark>> upgrade!",
@@ -6743,7 +6743,7 @@
         "description": "Beat the target Singularity, but the first 14 Challenges have a cap of only 1!",
         "ScalingReward1": "+0.05 increase to <<var(--red-text-color)|Corrupt Multiplier>> values",
         "ScalingReward2": "+1.66% <<var(--blueberry-box-color)|Ambrosia Bar Points>> gained",
-        "ScalingReward3": "15 Achievement Points!",
+        "ScalingReward3": "15 Очков достижений!",
         "UniqueReward1": "1-ое - +3 к лимиту выполнений <<green|Испытаний Реинкарнации>>!",
         "UniqueReward2": "12th - +1 Free <<var(--red-text-color)|Corruption Level>>",
         "UniqueReward3": "5th - A new <<orchid|Quark>> upgrade!",
@@ -6767,7 +6767,7 @@
         "effectMod2": "<<gold|⚠>> После {{ascensions}}-о Вознесения и выше, Скорость Вознесения сокращается в 2 раза.",
         "effectMod3": "Platonic DELTA is disabled, and Ascensions only grant 1 Ascension Count.",
         "ScalingReward1": "<<orange|+0.25% Ascension Speed>> per Digit in your <<orange|Ascension Count!>>",
-        "ScalingReward2": "30 Achievement Points!",
+        "ScalingReward2": "30 Очков достижений!",
         "UniqueReward1": "1-ое - Навсегда бесплатно удваивает лимит <<Pink|всех Гептерактов>>!!! (Это отличная награда!)",
         "UniqueReward2": "8th - A new <<orchid|Quark>> upgrade!",
         "UniqueReward3": "10th - A new <<orchid|Quark>> Calculator, amazing!"
@@ -6918,7 +6918,7 @@
     "joinDiscord": "Нажмите на изображение ниже, чтобы присоединиться к Discord!",
     "joinPatreon": "Поддержите разработку на Patreon!",
     "platforms": {
-      "title": "Synergism is available on:",
+      "title": "Synergism доступен через:",
       "web": "Web",
       "steam": "Steam",
       "ios": "iOS",
@@ -8996,31 +8996,31 @@
     }
   },
   "feedback": {
-    "title": "Send Feedback",
-    "message": "Found a bug or have an idea? Tell us about it!",
-    "screenshot": "Screenshot (optional, up to 4 MB)",
-    "save": "Save file (optional, up to 4 MB)",
-    "attachCurrentSave": "Use my current save",
-    "submit": "Send",
-    "sending": "Sending...",
-    "sent": "Thank you! Your feedback was sent.",
-    "fileTooLarge": "Screenshots and save files can be up to 4 MB each.",
-    "failed": "Could not send your feedback: {{error}}"
+    "title": "Отправить отзыв",
+    "message": "Нашли ошибку или у вас есть идея? Расскажите нам об этом!",
+    "screenshot": "Скриншот (необязательно, до 4 МБ)",
+    "save": "Файл сохранения (необязательно, до 4 МБ)",
+    "attachCurrentSave": "Использовать мое текущее сохранение",
+    "submit": "Отправить",
+    "sending": "Идет отправка...",
+    "sent": "Спасибо! Ваш отзыв отправлен.",
+    "fileTooLarge": "Скриншоты и сохранения файлов могут составлять до 4 МБ каждый.",
+    "failed": "Не удалось отправить ваш отзыв: {{error}}"
   },
   "hotkeys": {
-    "note1": "SHIFT + 1 to SHIFT + 8 load Corruption Loadouts 1 to 8 for the next Ascension, and CTRL + SHIFT + 1 to CTRL + SHIFT + 8 load Corruption Loadouts 9 to 16 once unlocked. SHIFT + 9, SHIFT + 0 and SHIFT + BACKQUOTE set the next Ascension to Corruption level 0. You can't change these!",
-    "note2": "Why don't you try clicking on one of the item's <span style=\"color:var(--gold-color);\">gold</span> text above to get started? You can always cancel!",
+    "note1": "SHIFT + 1 — SHIFT + 8 загружают наборы Порчи с 1 по 8 для следующего Вознесения, а CTRL + SHIFT + 1 — CTRL + SHIFT + 8 загружают наборы Порчи с 9 по 16 после их разблокировки. SHIFT + 9, SHIFT + 0 и SHIFT + BACKQUOTE устанавливают для следующего Вознесения уровень Порчи 0. Вы не можете их изменить!",
+    "note2": "Для начала, почему бы вам не попробовать кликнуть на один из <span style=\"color:var(--gold-color);\">золотых</span> текстов выше? Вы всегда можете отменить этого действие!",
     "reset": "Сброс Горячих Клавиш",
     "mobile": {
-      "open": "Open mobile hotkeys",
-      "close": "Close mobile hotkeys",
-      "title": "Hotkeys",
-      "move": "Move hotkeys: drag, use arrow keys, or tap for the next corner",
-      "moveHint": "Drag to a corner. Swipe sideways to tuck away.",
-      "dock": "Tuck hotkeys into the side of the screen",
-      "restore": "Restore hotkeys: tap or swipe inward",
-      "shortcutOn": "Hotkey Shortcut: ON",
-      "shortcutOff": "Hotkey Shortcut: OFF"
+      "open": "Открыть мобильные горячие клавиши",
+      "close": "Закрыть мобильные горячие клавиши",
+      "title": "Горячие клавиши",
+      "move": "Перемещение горячих клавиш: перетащите, используйте стрелки или нажмите для перехода в следующий угол",
+      "moveHint": "Перетащите в угол. Смахните в сторону, чтобы спрятать.",
+      "dock": "Прятать горячие клавиши к краю экрана",
+      "restore": "Вернуть горячие клавиши: нажмите или смахните внутрь",
+      "shortcutOn": "Ярлык горячих клавиш: ВКЛ",
+      "shortcutOff": "Ярлык горячих клавиш: ВЫКЛ"
     },
     "names": {
       "buyAccelerators": "Купить Ускорители",
@@ -9049,7 +9049,7 @@
     },
     "hotkeysON": "Горячие Клавиши: ВКЛ",
     "hotkeysOFF": "Горячие Клавиши: ВЫКЛ",
-    "invalidKey": "That key can't be used as a hotkey! Try a standard keyboard key instead."
+    "invalidKey": "Эта клавиша не может быть использована как горячая клавиша! Попробуйте вместо нее стандартную клавишу клавиатуры."
   },
   "versionChangeAnnouncements": {
     "ants": "Муравьи были сильно переработаны/сбалансированны. Исходя из этого ваш прогресс муравейника был изменён!",
