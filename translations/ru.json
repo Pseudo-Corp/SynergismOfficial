@@ -8276,7 +8276,7 @@
     "gameStage": "Current Game Section: {{stage}}"
   },
   "wowCubes": {
-    "greenText": "Вы также можете потратить их на улучшения, которые сохраняются при вознесениях.",
+    "greenText": "Вы можете потратить их на улучшения, которые сохраняются при Вознесении.",
     "open1": "Открыть х1",
     "open10%": "Открыть 10%",
     "open50%": "Открыть 50%",
@@ -8295,7 +8295,7 @@
       "nextRewardValue": "{{opened}}/{{target}}",
       "quarksPerReward": "Quarks per Reward",
       "quarksEarned": "Quarks Earned",
-      "rewardInfo": "Get +1 Reward per digit in the amount of Cubes you've opened!"
+      "rewardInfo": "Получите +1 награду за цифру в количестве открытых Кубов!"
     },
     "cubes": {
       "intro": "Вы испытываете чувство гордости и завершения... и жажду власти.",
