@@ -204,8 +204,8 @@
       },
       "ambrosiaHyperflux": {
         "name": "惊奇方盒终极工业生产",
-        "description": "每购买1级PLATONIC方盒升级4x4，就使所有类型的方盒和立方获取数量变为原来的 (1 + num:((0.01)) × 等级 倍！",
-        "effect": "该模块使所有类型的方盒、立方和方块获取数量增加{{amount}}%！"
+        "description": "每购买1级PLATONIC方盒升级4x4，就使所有类型的方盒和立方获取数量变为原来的 (1 + num:((0.01)) × 等级) 倍！",
+        "effect": "该模块使所有类型的方盒和立方获取数量增加{{amount}}%！"
       },
       "ambrosiaBaseObtainium1": {
         "name": "基础难得素加成",
@@ -3569,7 +3569,7 @@
       "shopRedLuck2": "这个看起来似乎重心偏移了，不知道发生了什么。每级使红运增加num:((0.075))。每20级还会使神肴之运转换成红运的比率减少num:((0.01))。",
       "shopRedLuck3": "拾取时，该骰子暂时从现实中消失，然后以六点朝上的状态重新出现。每级使红运增加num:((0.1))。每20级还会使神肴之运转换成红运的比率减少num:((0.01))。",
       "shopRedLuck4": "您甚至不用触碰这颗骰子。它会立刻模拟出一个您掷出六点的世界。每级使红运增加num:((0.2))。每100级还会使神肴之运转换成红运的比率减少num:((0.01))。",
-      "shopPurpleHoneyLuck": "[由无限公司提供]每级可以使紫蜜之运增加num:((0.01))%！",
+      "shopPurpleHoneyLuck": "[由无限公司提供]每级可以使紫蜜之运增加num:((0.01))！",
       "shopPurpleHoneyLuckFreeLevels": "每级使“紫蜜之运”类型的夸克升级免费等级增加1！",
       "shopFreeQuarkUpgrades": "每级使“夸克”类型的夸克升级免费等级增加0.1！",
       "shopCorruptionScalingReduction": "灯光全开！使所有腐化的难度增长速度减少1%。",
