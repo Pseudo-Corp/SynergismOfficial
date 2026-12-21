@@ -3440,12 +3440,12 @@
       "177": "[8x2] +Log10(Крошки)% к Скорости Муравьёв за уровень. Довольно крутой бафф, не правда ли?",
       "178": "[8x3] +666 базового ELO за уровень! Жуткое число дьявола.",
       "179": "[8x4] +num:((0.04))% к Подношениям за каждый уровень этого исследования и за каждый уровень Талисмана Мидаса!",
-      "180": "[8x5] +4% Miscellaneous Quarks per level, yet again.",
+      "180": "[8x5] +4% к прочим кваркам за уровень, снова.",
       "181": "[8x6] +num:((0.6))% к Глобальной скорости за уровень, а почему бы и нет? Вы уже и так движетесь со скоростью света.",
       "182": "[8x7] +num:((0.7))% к кубам в банке Вознесения за уровень — из дивидендов по Вау! Акциям.",
       "183": "[8x8] При открытии Гиперкуба, также получите 100 Тессерактов! (Если вам интересно, это работает с 7х3.)",
       "184": "[8x9] Здания Тессерактов на +5% быстрее за уровень. ВОЗНЕСЁННЫЙ.",
-      "185": "[8x10] Tome 4 of 4: How to Train your Ascendant. e100m divisor!",
+      "185": "[8x10] Том 4 из 4: Как приручить Вознесённого. Делит на e100m!",
       "186": "[8x11] Что-то там, что-то сям, +num:((0.2))% к ускорителям за уровень... довольно круто!",
       "187": "[8x12] Что-то где-то, +num:((0.2))% к усилениям ускорителей за уровень.",
       "188": "[8x13] Ты — ДУБЛИКАТ. +num:((0.2))% к множителям за уровень",
@@ -3778,7 +3778,7 @@
       "shopMindPalace": "The MIND Palace",
       "shopFreeRuneLevels": "The MIND Altar",
       "seasonPass": "Сезонный Пропуск",
-      "challengeExtension": "Reincarnation Challenge EX",
+      "challengeExtension": "Испытания Реинкарнации EX",
       "challengeTome": "Challenge 10 Requirement Reduce",
       "cubeToQuark": "Quark-Enriched Wow! Cubes",
       "tesseractToQuark": "Quark-Enriched Wow! Tesseracts",
@@ -8625,22 +8625,22 @@
       "khafra": "Khafra благословил вас {{x}} Кварками!",
       "daily": {
         "message": "Спасибо, что играли сегодня! \nМуравьиный Бог дарует вам подарок:",
-        "message2": "Feeling especially generous, the Ant God has also given you free levels of the following Golden Quark upgrades:",
-        "reward1": "{{quarks}} Quarks",
-        "reward2": "{{gq}} Golden Quarks"
+        "message2": "Проявив особую щедрость, Бог Муравьёв также даровал вам бесплатные уровни следующих улучшений золотых кварков:",
+        "reward1": "{{quarks}} Кварков",
+        "reward2": "{{gq}} Золотых кварков"
       },
       "add": {
-        "calculator3": "Благодаря ПЛ-АТ Ω вы также получаете {{x}} реальных секунд к вашему Таймеру Вознесения!",
-        "calculator5": "Thanks to PL-AT Γ, today's Miscellaneous Quark multiplier is now <<cyan|x{{x}}>>!",
-        "calculator6": "Наконец, благодаря PL-AT _ вы получаете {{x}} секунд к созданию Октерактов!",
-        "calculator7": "Наконец, благодаря PL-AT Ω, вы получили {{x}} реальных секунд Очков Шкалы Амброзии!",
+        "calculator3": "Благодаря PL-AT Ω вы также получаете {{x}} реальных секунд к вашему таймеру Вознесения!",
+        "calculator5": "Благодаря PL-AT Γ сегодняшний множитель прочих кварков теперь равен <<cyan|x{{x}}>>!",
+        "calculator6": "Благодаря PL-AT _ вы получаете {{x}} секунд к созданию Октерактов!",
+        "calculator7": "Благодаря PL-AT Ω, вы получаете {{x}} реальных секунд Очков Шкалы Амброзии!",
         "calculatorSolution": "За {{w}} Кварков или ничего: Сколько будет {{x}} + {{y}}? В соответствии с вашим калькулятором, ответ {{z}}.",
         "calculatorPrompt": "За {{w}} Кварков или ничего: Сколько будет {{x}} + {{y}}?",
-        "calculatorMaxedQuarks": "Your calculator figured out that {{a}} + {{b}} = {{c}} on its own, so you were awarded {{d}} Quarks!",
+        "calculatorMaxedQuarks": "Ваш калькулятор самостоятельно вычислил, что {{a}} + {{b}} = {{c}}, поэтому вы получили в награду {{d}} кварков!",
         "freeLevel": "Более того, +{{x}} бесплатных уровней ЗК1 и {{y}} бесплатных уровней ЗК3!!!",
         "cancelled": "Не волнуйтесь, вы не потеряли ни одного из ваших использований! Возвращайтесь позже!",
-        "rewardQuarks": "You were awarded {{x}} Quarks!",
-        "usesRemaining": "You have {{x}} uses of Add. You will gain 1 in {{y}} seconds.",
+        "rewardQuarks": "Вы получили {{x}} Кварков!",
+        "usesRemaining": "У вас {{x}} использований Add. Вы получите 1 через {{y}} секунд.",
         "wrong": "Вы сказали {{w}}, но ответ был {{x}}. У вас {{y}} использований Add. Вы получите 1 через {{z}} секунд."
       },
       "sub": {
@@ -8648,15 +8648,15 @@
         "gave": "Я дал вам {{x}} Кварков дабы я мог забрать {{y}}."
       },
       "time": {
-        "wait": "You have already used Code 'time' today. Try again tomorrow.",
-        "prepare": "Are you a bona fide time teller? Let's find out. If you can click the button between {{start}} and {{end}} seconds after pressing 'OK', You win {{quarks}} Quarks!",
-        "prepareGoldenQuarks": "Are you a bona fide time teller? Let's find out. If you can click the button between {{start}} and {{end}} seconds after pressing 'OK', You win {{quarks}} Quarks and {{goldenQuarks}} Golden Quarks!",
-        "confirm": "Press the button when you feel the time is right. Between {{start}} and {{end}} seconds, please!",
-        "maxedCookie": "Because Cx11 is maxed, you will always get the rewards from this code. Just have some fun!",
-        "cancelled": "Всё хорошо! Попробуйте снова как заходите.",
-        "won": "You clicked 'OK' in {{time}} seconds! Congratulations! [+{{x}} Quarkies]",
-        "lost": "You clicked 'OK' in {{time}} seconds! Unfortunately, you did not win this time. You can try again at any time!",
-        "goldenQuarks": "[+{{x}} Golden Quarks]",
+        "wait": "Сегодня вы уже использовали код 'time'. Попробуйте завтра.",
+        "prepare": "Вы настоящий знаток времени? Сейчас проверим. Если вы сможете нажать кнопку в интервале от {{start}} до {{end}} секунд после нажатия 'OK', вы выиграете {{quarks}} кварков!",
+        "prepareGoldenQuarks": "Вы настоящий знаток времени? Сейчас проверим. Если вы сможете нажать кнопку в интервале от {{start}} до {{end}} секунд после нажатия 'OK', вы выиграете {{quarks}} Кварков и {{goldenQuarks}} Золотых кварков!",
+        "confirm": "Нажмите кнопку, когда почувствуете подходящий момент. Пожалуйста, уложитесь в интервал от {{start}} до {{end}} секунд!",
+        "maxedCookie": "Поскольку Cx11 прокачано до максимума, вы всегда будете получать награды за этот код. Просто развлекайтесь!",
+        "cancelled": "Не переживайте! Попробуйте ещё раз, когда захотите.",
+        "won": "Вы нажали 'OK' за {{time}} секунд! Поздравляем! [+{{x}} Кварков]",
+        "lost": "Вы нажали 'OK' за {{time}} секунд! К сожалению, на этот раз вы не выиграли. Вы можете попробовать снова в любое время!",
+        "goldenQuarks": "[+{{x}} Золотых кварков]",
         "ambrosia": "Между вашей голубикой происходит небольшой резонанс, дающий {{blueberryTime}} реальных секунд Очков Шкалы Амброзии."
       },
       "spoiler": {
@@ -8670,8 +8670,8 @@
         "thanks": "Поблагодарите Alonso (в Дискорде) за взятку."
       },
       "ascensionComp": {
-        "reward": "You gained 24 real-life hours of Ascension Timer!",
-        "unavailable": "This code can't be used in your current EXALT. Try again after leaving it!"
+        "reward": "Вы получили 24 часа реального времени к таймеру Вознесения!",
+        "unavailable": "Этот код нельзя использовать в вашем текущем EXALT. Попробуйте снова после выхода из него!"
       }
     }
   },
