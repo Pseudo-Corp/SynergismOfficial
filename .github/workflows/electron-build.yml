@@ -2,13 +2,23 @@ name: Electron Build
 
 on:
   push:
+    branches: master
     paths-ignore:
       - '*.md'
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  AWS_ENDPOINT_URL: https://bd22ac056a23329365c8a57927490701.r2.cloudflarestorage.com
+  AWS_DEFAULT_REGION: auto
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
 
     strategy:
       fail-fast: false
@@ -16,10 +26,16 @@ jobs:
         include:
           - os: windows-latest
             platform: win
+            depot: windows
+            package: cd release && 7z a ../steam.zip *.exe
           - os: macos-latest
             platform: mac
+            depot: mac
+            package: cp release/*.zip steam.zip
           - os: ubuntu-latest
             platform: linux
+            depot: linux
+            package: cd release/linux-unpacked && zip -qr ../../steam.zip .
 
     steps:
       - name: Checkout repository
@@ -41,28 +57,34 @@ jobs:
           AZURE_CLIENT_ID: 55dc3d06-84c5-49a8-b945-651d85dc94df
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
 
-      - name: Upload Windows artifacts
-        if: matrix.platform == 'win'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: synergism-windows
-          path: |
-            release/*.exe
-          if-no-files-found: error
+      - name: Package for Steam
+        if: github.event_name == 'push'
+        shell: bash
+        run: ${{ matrix.package }}
 
-      - name: Upload macOS artifacts
-        if: matrix.platform == 'mac'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: synergism-macos
-          path: |
-            release/*.zip
-          if-no-files-found: error
+      - name: Upload to R2
+        if: github.event_name == 'push'
+        shell: bash
+        run: aws s3 cp steam.zip "s3://synergism-steam-builds/$GITHUB_SHA/${{ matrix.depot }}.zip"
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
 
-      - name: Upload Linux artifacts
-        if: matrix.platform == 'linux'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: synergism-linux
-          path: release/linux-unpacked/
-          if-no-files-found: error
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Point latest at this build
+        run: echo "{\"sha\":\"$GITHUB_SHA\"}" | aws s3 cp - s3://synergism-steam-builds/latest.json --content-type application/json
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+      - name: Remove older builds
+        run: aws s3 rm s3://synergism-steam-builds/ --recursive --exclude latest.json --exclude "$GITHUB_SHA/*"
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
