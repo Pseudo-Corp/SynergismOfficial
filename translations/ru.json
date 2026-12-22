@@ -14,7 +14,7 @@
     "recoveryImport": "Загрузить из файла"
   },
   "ambrosia": {
-    "upgradeAP": "Red & Purple Ambrosia Upgrade AP: <<gold|{{current}}/{{max}}>>",
+    "upgradeAP": "ОД за улучшения красной и фиолетовой Амброзии: <<gold|{{current}}/{{max}}>>",
     "ambrosia": "Амброзия",
     "upgradeUnlockHints": {
       "red": "Откройте больше улучшений за выполнение ВОЗВЫШЕНИЙ <<red|$t(singularityChallenge.data.noAmbrosiaUpgrades.name), Ранг 1>>.",
@@ -28,7 +28,7 @@
       "upgradeRedAmbrosia": "Доступно Красной Амброзии: {{amount}}",
       "upgradePurpleAmbrosia": "Доступно Фиолетовой Амброзии: {{amount}}",
       "perFill": "<<var(--amber-text-color)|+{{guaranteed}}>> (<<var(--amber-text-color)|{{extraChance}}%>> шанс заполнить 1 дополнительную Амброзию)",
-      "redPerFill": "<<red|+{{guaranteed}}>> Red Ambrosia on fill (<<red|{{extraChance}}%>> chance for 1 more)",
+      "redPerFill": "<<red|+{{guaranteed}}>> Красной Амброзии при заполнении (шанс <<red|{{extraChance}}%>> получить ещё 1)",
       "luck": "<<lime|{{luck}}>> Удача Амброзии",
       "redLuck": "<<red|{{luck}}>> Красной Удачи",
       "luckModifiers": "<<var(--amber-text-color)|{{base}}>> база + <<var(--amber-text-color)|{{percent}}%>>",
@@ -45,13 +45,13 @@
       "ambrosiaProgress": "Прогресс формирования Амброзии",
       "redAmbrosiaProgress": "Прогресс формирования Красной Амброзии",
       "progress": "{{current}} / {{required}} (+{{rate}}/с)",
-      "progressPoints": "{{current}} / {{required}} Bar Points (+{{rate}}/s)",
+      "progressPoints": "{{current}} / {{required}} очков шкалы (+{{rate}}/с)",
       "generationLocked": "Формирование заблокировано",
       "leoBonus": "Удача Амброзии <<lime|+{{luck}}>>",
       "leoInactive": "Лео <<gray|inactive>> (требуется 5 непотраченных)",
       "virgoBonus": "Утилизация <<lime|+{{salvage}}>>",
       "honeyBonus": "Базовый фиолетовый мед за извлечение <<var(--purple-text-color)|+{{honey}}>>",
-      "barBonus": "Bar Points <<lightblue|+{{percent}}>>"
+      "barBonus": "Очки шкалы <<lightblue|+{{percent}}>>"
     },
     "generatedCubeBonus": "Кубы <<yellow|+{{cubeBonus}}>>",
     "generatedQuarkBonus": "Кварки <<cyan|+{{quarkBonus}}>>",
@@ -72,44 +72,44 @@
     "ignoreEXALT": "[<<white|♔>>] Это улучшение активно даже когда ВОЗВЫШЕНИЕ упоминает обратное!",
     "moduleActive": "<<gold|[Активирован]>>",
     "moduleInactive": "<<gold|[Неактивирован]>>",
-    "moduleAugmented": "<<red|[Augmented]>>",
+    "moduleAugmented": "<<red|[Аугментированный]>>",
     "notUnlocked": "Завершите Без Улучшений Золотых Кварков, 1 Ранга!",
     "ambrosiaCost": "Стоимость следующего уровня: <<orange | {{amount}}>> Амброзии",
     "purpleAmbrosia": {
-      "amount": "Purple Ambrosia: <<var(--purple-text-color)|{{amount}}>>",
-      "enchantment": "Purple Ambrosia Enchantment",
-      "level": "Enchantment Level {{level}}/{{maxLevel}}",
-      "freeLevelsEffectNotMaxed": "<<silver|+{{oldValue}} →>> <<gold|+{{newValue}}>> levels of this Blueberry Module.",
-      "freeLevelsEffectMaxed": "<<gold|+{{maxValue}}>> levels of this Blueberry Module.",
-      "blueberryCostReductionEffectNotMaxed": "This Module requires <<silver|{{oldValue}} →>> <<gold|{{newValue}}>> fewer Blueberries to activate.",
-      "blueberryCostReductionEffectMaxed": "This Module requires <<gold|{{maxValue}}>> fewer Blueberries to activate.",
+      "amount": "Фиолетовая Амброзия: <<var(--purple-text-color)|{{amount}}>>",
+      "enchantment": "Зачарование фиолетовой Амброзии",
+      "level": "Уровень зачарования {{level}}/{{maxLevel}}",
+      "freeLevelsEffectNotMaxed": "<<silver|+{{oldValue}} →>> <<gold|+{{newValue}}>> уровней этого Черничного модуля.",
+      "freeLevelsEffectMaxed": "<<gold|+{{maxValue}}>> уровней этого Черничного модуля.",
+      "blueberryCostReductionEffectNotMaxed": "Этому модулю требуется на <<silver|{{oldValue}} →>> <<gold|{{newValue}}>> меньше черники для активации.",
+      "blueberryCostReductionEffectMaxed": "Этому модулю требуется на <<gold|{{maxValue}}>> меньше черники для активации.",
       "activeRequirement": "<<gold | ⚠>> Применяется только при активации этого модуля!",
-      "cost": "Cost for next enchantment level: <<var(--purple-text-color)|{{amount}}>> Purple Ambrosia",
-      "spent": "Purple Ambrosia Spent: <<var(--purple-text-color)|{{curr}}/{{max}}>>",
-      "buy": "Enchant",
-      "desktopBuy": "Click the Purple Ambrosia badge on this upgrade to enchant it.",
-      "alreadyMaxed": "This Purple Ambrosia enchantment is already maxed.",
-      "notEnough": "You do not have enough Purple Ambrosia for this enchantment."
+      "cost": "Стоимость следующего уровня зачарования: <<var(--purple-text-color)|{{amount}}>> фиолетовой Амброзии",
+      "spent": "Потрачено фиолетовой Амброзии: <<var(--purple-text-color)|{{curr}}/{{max}}>>",
+      "buy": "Зачаровать",
+      "desktopBuy": "Нажмите на значок фиолетовой Амброзии на этом улучшении, чтобы зачаровать его.",
+      "alreadyMaxed": "Это зачарование фиолетовой Амброзии уже максимальное.",
+      "notEnough": "У вас недостаточно фиолетовой Амброзии для этого зачарования."
     },
     "data": {
       "ambrosiaTutorial": {
         "name": "Тренировочный Модуль Амброзии",
-        "description": "Голубика со временем создаёт Амброзию. Потратьте её в дереве Амброзии! +5% Кубов за уровень, +1% Кварков за уровень",
-        "effect": "Этот тренировочный модуль увеличивает получение Кубов на {{cubeAmount}}% и Кварков на {{quarkAmount}}%"
+        "description": "Черника со временем создаёт Амброзию. Потратьте её в дереве Амброзии! +5% к кубам за уровень, +1% к кваркам за уровень",
+        "effect": "Этот обучающий модуль увеличивает прирост кубов на {{cubeAmount}}% и кварков на {{quarkAmount}}%"
       },
       "ambrosiaQuarks1": {
         "name": "Модуль Амброзии: Кварки I",
-        "description": "Поздравляем с завершением Тренировочного модуля. Он нужен максимального уровня, чтобы купить уровень этого. +1% Кварков за уровень.",
+        "description": "Поздравляем с завершением обучающего модуля. Чтобы покупать уровни этого улучшения, его нужно прокачать до максимума. +1% кварков за уровень.",
         "effect": "Этот модуль Кварков увеличивает получение Кварков на {{amount}}%"
       },
       "ambrosiaCubes1": {
         "name": "Модуль Амброзии: Кубы I",
-        "description": "Поздравляем с завершением Тренировочного модуля. Он нужен максимального уровня, чтобы купить уровень этого. +5% Кубов за уровень. Каждые 5 уровней дают 1.1х Кубов.",
+        "description": "Поздравляем с завершением обучающего модуля. Чтобы покупать уровни этого улучшения, его нужно прокачать до максимума. +5% к кубам за уровень. Каждые 5 уровней дают num:((1.1))x к кубам.",
         "effect": "Этот модуль Кубов увеличивает получение Кубов на {{amount}}%"
       },
       "ambrosiaLuck1": {
         "name": "Модуль Амброзии: Удача I",
-        "description": "Поздравляем с завершением Тренировочного модуля. Он нужен максимального уровня, чтобы купить уровень этого. +2 к Удаче Амброзии за уровень. Каждые 10 уровней дают ещё +12!",
+        "description": "Поздравляем с завершением обучающего модуля. Чтобы покупать уровни этого улучшения, его нужно прокачать до максимума. +2 к удаче Амброзии за уровень. Каждые 10 уровней дают ещё +12!",
         "effect": "Этот модуль удачи увеличивает Удачу Амброзии на {{amount}}"
       },
       "ambrosiaCubeQuark1": {
@@ -119,42 +119,42 @@
       },
       "ambrosiaLuckQuark1": {
         "name": "Гибридный Модуль Амброзии: Удача-Кварки I",
-        "description": "Гибридный модуль первого поколения. Увеличивает Кварки на +0.01% за уровень за 1 Удачу Амброзии! Убывающая полезность после 1,000 Удачи.",
+        "description": "Гибридный модуль первого поколения. Увеличивает Кварки на +num:((0.01))% за уровень за 1 Удачу Амброзии! Убывающая полезность после num:((1000)) Удачи.",
         "effect": "Этот гибридный модуль первого поколения увеличивает получение Кварков на {{amount}}%"
       },
       "ambrosiaQuarkCube1": {
         "name": "Гибридный Модуль Амброзии: Кварки-Кубы I",
-        "description": "Гибридный модуль первого поколения. Увеличивает получение Кубов на +0.1% за уровень за квадрат количества знаков вашего баланса Кварков!",
+        "description": "Гибридный модуль первого поколения. +num:((0.1))% к приросту кубов за уровень за каждую цифру в вашем балансе кварков, возведённую в квадрат!",
         "effect": "Этот гибридный модуль первого поколения увеличивает получение Кубов на {{amount}}%"
       },
       "ambrosiaLuckCube1": {
         "name": "Гибридный Модуль Амброзии: Удача-Кубы I",
-        "description": "Гибридный модуль первого поколения. Увеличивает получение Кубов на +0.05% за уровень за 1 Удачу Амброзии!",
+        "description": "Гибридный модуль первого поколения. Увеличивает получение Кубов на +num:((0.05))% за уровень за 1 Удачу Амброзии!",
         "effect": "Этот гибридный модуль первого поколения увеличивает получение Кубов на {{amount}}%"
       },
       "ambrosiaCubeLuck1": {
         "name": "Гибридный Модуль Амброзии: Кубы-Удача I",
-        "description": "Гибридный модуль первого поколения. Даёт +0.02 Удачи Амброзии за уровень за цифру в количестве всех видов кубов.",
+        "description": "Гибридный модуль первого поколения. Получайте +num:((0.02)) к удаче Амброзии за уровень за каждую цифру в значениях всех типов кубов.",
         "effect": "Этот гибридный модуль первого поколения увеличивает Удачу Амброзии на {{amount}}"
       },
       "ambrosiaQuarkLuck1": {
         "name": "Гибридный Модуль Амброзии: Кварки-Удача I",
-        "description": "Гибридный модуль первого поколения. Даёт +0.02 Удачи Амброзии за уровень за квадрат количества знаков вашего баланса Кварков.",
+        "description": "Гибридный модуль первого поколения. Получайте +num:((0.02)) к удаче Амброзии за уровень за каждую цифру в вашем балансе кварков, возведённую в квадрат.",
         "effect": "Этот гибридный модуль первого поколения увеличивает Удачу Амброзии на {{amount}}"
       },
       "ambrosiaQuarks2": {
         "name": "Модуль Амброзии: Кварки II",
-        "description": "Само-Синергии! +1% Кварков за уровень, +0.1% за каждые 10 уровней Модуля Амброзии: Кварки I.",
+        "description": "Само-Синергии! +1% Кварков за уровень, +num:((0.1))% за каждые 10 уровней Модуля Амброзии: Кварки I.",
         "effect": "Этот модуль Кварков второго поколения увеличивает получение Кварков на {{amount}}%"
       },
       "ambrosiaCubes2": {
         "name": "Модуль Амброзии: Кубы II",
-        "description": "Само-Синергии! +10% кубов за уровень, +1% за каждые 10 уровней Модуля Амброзии: Кубы I. Каждые 5 уровней дают 1.15х к Кубам.",
+        "description": "Само-Синергии! +10% кубов за уровень, +1% за каждые 10 уровней Модуля Амброзии: Кубы I. Каждые 5 уровней дают num:((1.15))x к Кубам.",
         "effect": "Этот модуль Кубов второго поколения увеличивает получение Кубов на {{amount}}%"
       },
       "ambrosiaLuck2": {
         "name": "Модуль Амброзии: Удача II",
-        "description": "Само-Синергии! +3 Удачи Амброзии за уровень, +0.3 за каждые 10 уровней Модуля Амброзии: Удача I. Каждые 10 уровней дают ещё +40!",
+        "description": "Само-Синергии! +3 Удачи Амброзии за уровень, +num:((0.3)) за каждые 10 уровней Модуля Амброзии: Удача I. Каждые 10 уровней дают ещё +40!",
         "effect": "Этот модуль Удачи второго поколения увеличивает Удачу Амброзии на {{amount}}"
       },
       "ambrosiaQuarks3": {
@@ -163,9 +163,9 @@
         "effect": "Этот модуль Кварков третьего поколения увеличивает получение Кварков на {{amount}}%"
       },
       "ambrosiaQuarks4": {
-        "name": "Ambrosia Quark Capstone",
-        "description": "+1% Quarks per level, as simple as it gets.",
-        "effect": "This fourth generation Quark module increases Quark gain by {{amount}}"
+        "name": "Венец кварков Амброзии",
+        "description": "+1% к кваркам за уровень — проще некуда.",
+        "effect": "Этот модуль кварков четвёртого поколения увеличивает прирост кварков на {{amount}}"
       },
       "ambrosiaCubes3": {
         "name": "Модуль Амброзии: Кубы III",
@@ -174,8 +174,8 @@
       },
       "ambrosiaCubes4": {
         "name": "Куб Амброзии^4",
-        "description": "Not too different from the Four Dimensional Time Cube... +1% Cubes per level, num:((1.3))x Cubes every 5 levels.",
-        "effect": "This fourth generation Cube module increases Cube gain by {{amount}}"
+        "description": "Не слишком отличается от Четырёхмерного Временного Куба... +1% к кубам за уровень, num:((1.3))x кубов каждые 5 уровней.",
+        "effect": "Этот модуль кубов четвёртого поколения увеличивает прирост кубов на {{amount}}"
       },
       "ambrosiaLuck3": {
         "name": "Модуль Амброзии: Удача III",
@@ -184,7 +184,7 @@
       },
       "ambrosiaLuck4": {
         "name": "Восьмилистный клевер",
-        "description": "<span class=\"rainbowText\">Мои магические талисманы на удачу!</span> +0.01% удачи амброзии за уровень; эффект умножается на количество цифр ваших амброзий и красных амброзий за всё время!",
+        "description": "<span class=\"rainbowText\">Мои магические талисманы на удачу!</span> +num:((0.01))% удачи амброзии за уровень; эффект умножается на количество цифр ваших амброзий и красных амброзий за всё время!",
         "effect": "Этот модуль Удачи четвёртого поколения увеличивает удачу амброзии на <span class=\"rainbowText\">{{amount}}</span>"
       },
       "ambrosiaPatreon": {
@@ -194,12 +194,12 @@
       },
       "ambrosiaObtainium1": {
         "name": "Усилитель обтаниума основанный на RNG",
-        "description": "Gain +num:((0.1))% Obtainium per Ambrosia Luck per level!",
+        "description": "Получайте +num:((0.1))% к Обтаниуму за уровень (умножается на удачу Амброзии)!",
         "effect": "Этот модуль увеличивает получение Обтаниума на {{amount}}%!"
       },
       "ambrosiaOffering1": {
         "name": "Усилитель подношений основанный на RNG",
-        "description": "Gain +num:((0.1))% Offerings per Ambrosia Luck per level!",
+        "description": "Получайте +num:((0.1))% к Подношениям за уровень (умножается на удачу Амброзии)!",
         "effect": "Этот модуль увеличивает получение Подношений на {{amount}}%!"
       },
       "ambrosiaHyperflux": {
@@ -304,40 +304,40 @@
       },
       "twoMind": {
         "name": "ДВОЙНОЙ РАЗУМ",
-        "description": "Съешь Голубика. Съешь. Ты должен!",
+        "description": "Съешь Чернику. Съешь. Ты должен!",
         "descriptionAmbrosia": "Fix the Ambrosia Bar to require <<var(--blueberry-text-color)|10,000,000>> Ambrosia Bar Points.",
         "descriptionRedAmbrosia": "Fix the Red Bar to require <<red|7,500>> Red Ambrosia Bar Points.",
         "descriptionPurpleHoney": "Fix the Purple Bar to require <<var(--purple-text-color)|125,000>> Purple Bar Points.",
         "descriptionSummary": "<b>Luck used for Bar rewards is multiplied by the ratio of the fixed requirement to the expected requirement (without TWO MIND). Luck used for all other effects is unchanged.</b>",
-        "effectDisabled": "Вы еще не съели Голубику.",
+        "effectDisabled": "Вы еще не съели Чернику.",
         "effectEnabled": "Вы съели чернику и чувствуете, что ваш разум очистился от токсинов."
       }
     },
     "loadouts": {
-      "load": "РЕЖИМ: ЗАГРУЗКА ЗАГОТОВКИ",
-      "save": "РЕЖИМ: СОХРАНЕНИЕ ЗАГОТОВКИ",
-      "none": "В этом слоте заготовки нет!",
-      "loadout": "Заготовка",
+      "load": "РЕЖИМ: ЗАГРУЗКА НАБОРА",
+      "save": "РЕЖИМ: СОХРАНЕНИЕ НАБОРА",
+      "none": "В этом слоте нет сохранённого набора!",
+      "loadout": "Набор",
       "confirmation": "Сохранение в этот слот перезапишет сборку. Вы уверены?",
-      "imported": "Импортированная заготовка",
-      "quickSave": "СОХРАНИТЬ В СЛОТ: {{n}}",
-      "quickSaveEmpty": "СОХРАНИТЬ В СЛОТ: -",
-      "quickSaveNone": "Load or save a loadout slot first, then this button will overwrite that same slot!",
-      "invalidCleared": "Loadout {{n}} is invalid and has been cleared."
+      "imported": "Импортированный набор",
+      "quickSave": "СОХРАНИТЬ В НАБОР: {{n}}",
+      "quickSaveEmpty": "СОХРАНИТЬ В НАБОР: -",
+      "quickSaveNone": "Сначала загрузите или сохраните слот набора, после чего эта кнопка перезапишет этот же слот!",
+      "invalidCleared": "Набор {{n}} недействителен и был очищен."
     },
     "edit": {
       "enter": "ИЗМЕНИТЬ УРОВНИ",
       "exit": "ВЫЙТИ ИЗ РЕДАКТИРОВАНИЯ",
-      "level": "Level <<white|{{level}}>> / {{max}}",
-      "levelChange": "Level <<white|{{from}}>> → <<gold|{{to}}>> / {{max}}",
+      "level": "Уровень <<white|{{level}}>> / {{max}}",
+      "levelChange": "Уровень <<white|{{from}}>> → <<gold|{{to}}>> / {{max}}",
       "cost": "Стоимость: <<orange||{{amount}}>> Амброзии",
       "refund": "Возврат: <<lime||{{amount}}>> Амброзии",
       "noChange": "Никаких ожидаемых изменений.",
       "blueberryCharge": "Активация этого модуля использует <<blue|{{amount}}>> Черники.",
       "blueberryRefund": "Деактивация этого модуля возвращает <<blue|{{amount}}>> Черники.",
-      "lockedBy": "Cannot drop below level <<red|{{level}}>>: required by <<orange|{{name}}>>.",
+      "lockedBy": "Нельзя опуститься ниже уровня <<red|{{level}}>>: этого требует <<orange|{{name}}>>.",
       "prereqBlocked": "<<red|Требования не выполнены, добавление уровней невозможно.>>",
-      "twoMindReset": "<<red|Activating this module also resets Ambrosia, Red, and Purple Bar progress!>>",
+      "twoMindReset": "<<red|Активация этого модуля также сбрасывает прогресс шкал Амброзии, красной и фиолетовой!>>",
       "invalid": "Эти уровни больше не действительны. Изменения не были внесены.",
       "max": "МАКС",
       "save": "СОХРАНИТЬ",
@@ -345,8 +345,8 @@
     },
     "importTree": {
       "success": "Дерево успешно импортировано!",
-      "failure": "Не удалось импортировать дерево, так в нём ошибка!",
-      "error": "Не удалось прочесть предложенный файл! Перепроверьте, что это файл с заготовкой Дерева Голубики."
+      "failure": "Не удалось импортировать дерево, так как в нём ошибка!",
+      "error": "Не удалось распознать загруженный файл! Проверьте, что это файл набора Черничного дерева."
     },
     "exportTree": {
       "exportButton": "Экспорт"
@@ -1013,7 +1013,7 @@
       "90": "Планковская длина преодолена: Выполните [Без Ускорителей] пятьдесят раз.",
       "91": "Увеличение по Обратному Акерманну: Выполните [Без Ускорителей] семьдесят пять раз.",
       "92": "Нетронутый: Выполните [Без Осколков] один раз.",
-      "93": "Улучшения - это глупо!: Выполните [Без Осколков] три раза.",
+      "93": "Аугменты — это тупо!: Завершите [Без осколков] три раза.",
       "94": "Грандмастера великолепны!: Выполните [Без Осколков] пять раз.",
       "95": "Нужно сделать Грандмастеров сильнее: Выполните [Без Осколков] десять раз.",
       "96": "Призыв Зачарований: Выполните [Без Осколков] двадцать раз.",
@@ -1759,10 +1759,10 @@
       },
       "256": {
         "wowPlatonicGain": "Платоновы кубы х1.1",
-        "overfluxConversionRate": "Преобразование порошка изобильного потока x1.05"
+        "overfluxConversionRate": "Преобразование порошка Переполнения xnum:((1.05))"
       },
       "257": {
-        "overfluxConversionRate": "Преобразование порошка изобильного потока x1.05"
+        "overfluxConversionRate": "Преобразование порошка Переполнения xnum:((1.05))"
       },
       "258": {
         "wowHepteractGain": "Прирост гептерактов x1.1"
@@ -1977,7 +1977,7 @@
       "diamondUpgrade18": "• Улучшение алмазов 4x3 {{unlock}}",
       "diamondUpgrade19": "• Улучшение алмазов 4x4 {{unlock}}",
       "diamondUpgrade20": "• Улучшение алмазов 4x5 {{unlock}}",
-      "overfluxConversionRate": "• Коэффициент конверсии порошка изобильного потока x{{val}}"
+      "overfluxConversionRate": "• Коэффициент преобразования порошка Переполнения x{{val}}"
     },
     "levelPreview": {
       "levelsUntilUnlock": "Откроется ещё через <<gold|{{count}}>> уровней Синергии."
@@ -2776,7 +2776,7 @@
       "name": "Испытание Без осколков || {{- value}} Выполнений",
       "progressName": "Испытание Без осколков",
       "flavor": "Итак. Теперь вы задумались: \"А как же я могу сделать игру ещё сложнее\"?",
-      "restrictions": "Выйдите за пределы и достигните цели, учитывая что вы не производите кристаллы и осколки мифов. <br> ☆ Переработчики не производят кристаллы <br> ☆ Улучшения не производят осколки мифов. <br> ☆ Сила ускорителей выше 1 уменьшена на <<gold|50%>> ",
+      "restrictions": "Выйдите за пределы и достигните цели, учитывая что вы не производите кристаллы и осколки мифов. <br> ☆ Переработчики не производят кристаллы <br> ☆ Аугменты не производят осколки мифов. <br> ☆ Сила ускорителей выше 1 уменьшена на <<gold|50%>> ",
       "goal": "Цель: Заработать {{value}} Монет в испытании.",
       "per": {
         "1": "+0.04 к степени конвертации кристаллы --> монеты! Текущая: ",
@@ -3519,7 +3519,7 @@
       "calculator6": "Модель PL-AT _ была изготовлена Кукузнецом до того, как он был навсегда изгнан из индустрии. Получите 1 секунду Октерактов за использование за каждый уровень. Финальный уровень дает 24 дополнительных использования!",
       "calculator7": "Модель PL-AT ΩΩ была изготовлена Кукузнецом Ω до того, как он был навсегда изгнан из индустрии. За каждый уровень, +1 реальная секунда Очков Шкалы Амброзии за использование. Финальный уровень дает 48 дополнительных использований!",
       "constantEX": "У торговца остался последний туз в рукаве: это может незначительно усилить ваше второе улучшение константы, но это будет стоить вам целое состояние! С 10% (11% с учётом достижений), предел будет увеличен на 1% за уровень.",
-      "powderEX": "Platonic сам даёт вам на 2% лучший коэффициент конверсии Сфер Изобильного Потока в Порошок за каждый уровень. Это активируется, когда срок действия Сфер истекает.",
+      "powderEX": "Сам Платон даёт вам на 2% лучший коэффициент конвертации сфер Переполнения в порошок за уровень. Это активируется, когда сферы исчезают.",
       "chronometer2": "Ладно, хорошо. Вот вам ещё +num:((0.6))% к скорости Вознесения за уровень!",
       "chronometer3": "ЛАДНО. ХОРОШО. Вот вам и ЕЩЁ +num:((1.5))% к скорости Вознесения за уровень.",
       "seasonPassY": "Это ещё более безумно, чем предыдущее, но вы всё равно его купите. +num:((0.75))% КО ВСЕМ Кубам за каждый уровень.",
@@ -3528,9 +3528,9 @@
       "instantChallenge2": "Завершение любого Испытания Вознесения, кроме Испытания 15, не приводит к сбросу, если не включено Автовознесение и не достигнут предел завершений.",
       "instantChallenge2Reincarnation": "Получайте все завершения испытаний Выхода за Пределы и Реинкарнации, которые можете себе позволить, каждый тик.",
       "instantChallenge2Research": "Исследования с 3x21 по 3x25 получают все завершения, которые вы можете себе позволить, каждый тик.",
-      "cubeToQuarkAll": "Начнём с простого - почему бы не получать +num:((0.2))% Кварков за открытие Кубов за каждый уровень?",
+      "cubeToQuarkAll": "Первое в меню: почему бы не усилить эффект сфер Переполнения на +num:((0.2))% за уровень?",
       "shopPrimaryQuarkClock": "Когда вы купите это, ваши <<cyan|Первичные Кварки>> больше не будут сбрасываться каждую полночь. В качестве компенсации, если ваша Сингулярность длится дольше 24 часов, вы получаете множитель, который непрерывно увеличивается на <<gold|+1>> каждый последующий день.",
-      "shopPrimaryQuarkClockRoots": "Усиленные <<pink|Корнями из единицы>>, ваши <<cyan|Первичные Кварки>> больше не сбрасываются каждую полночь. В качестве компенсации <<cyan|Первичные Кварки>> умножаются в зависимости от времени вашей Сингулярности. Этот множитель непрерывно растёт на <<gold|+{{perDay}}>> в день при минимальном множителе <<gold|1>>.",
+      "shopPrimaryQuarkClockRoots": "Аугментированные <<pink|Корнями из единицы>>, ваши <<cyan|Первичные Кварки>> больше не сбрасываются каждую полночь. В качестве компенсации <<cyan|Первичные Кварки>> умножаются в зависимости от времени вашей Сингулярности. Этот множитель непрерывно растёт на <<gold|+{{perDay}}>> в день при минимальном множителе <<gold|1>>.",
       "shopPrimaryQuarkClockTimerReset": "<<gold|⚠>> Покупка этого установит текущий таймер Сингулярности на 1 день, если ваша нынешняя Сингулярность уже длится дольше!",
       "cashGrab2": "Это даже не так хорошо, как оригинал. +num:((0.5))% к Подношениям и Обтаниуму за каждый уровень.",
       "chronometerZ": "+num:((0.1))% Скорости Вознесения за каждый уровень за каждую Сингулярность. Для запуска необходимо много топлива.",
@@ -3899,86 +3899,86 @@
       "shopPrestigeCount": "Сбросить счётчики"
     },
     "quarkLedger": {
-      "base": "Base",
-      "multiplier": "Multiplier",
-      "awarded": "Awarded",
-      "total": "Total",
-      "quarksRewarded": "Quarks Rewarded",
+      "base": "База",
+      "multiplier": "Множитель",
+      "awarded": "Начислено",
+      "total": "Всего",
+      "quarksRewarded": "Начислено кварков",
       "multiplierValue": "x{{x}}",
       "primaryReset": {
-        "daily": "Primary Quarks reset in <<gold|{{time}}>>.",
-        "dailyOrSingularity": "Primary Quarks reset in <<gold|{{time}}>>, or on your next Singularity.",
-        "singularity": "<<gold|{{time}}>> → <<gold|x{{x}}>> Primary Quarks. Resets on your next Singularity."
+        "daily": "Первичные кварки сбрасываются через <<gold|{{time}}>>.",
+        "dailyOrSingularity": "Первичные кварки сбрасываются через <<gold|{{time}}>> или при следующей Сингулярности.",
+        "singularity": "<<gold|{{time}}>> → <<gold|x{{x}}>> первичных кварков. Сбрасываются при следующей Сингулярности."
       },
-      "miscellaneousReset": "Miscellaneous Quarks reset in <<gold|{{time}}>>.",
-      "goldenQuarkReset": "Golden Quarks reset in <<gold|{{time}}>>.",
+      "miscellaneousReset": "Прочие кварки сбрасываются через <<gold|{{time}}>>.",
+      "goldenQuarkReset": "Золотые кварки сбрасываются через <<gold|{{time}}>>.",
       "rules": {
-        "baseGain": "1) If you gain Base Quarks from a source, you will gain Quarks equal to that amount times the current Multiplier, no matter what.",
-        "multiplierGrowth": "2) If your Multiplier grows such that Base Quarks * Multiplier exceeds the Awarded value, then you will automatically gain the difference."
+        "baseGain": "1) Если вы получаете Базовые кварки из какого-либо источника, вы получите кварки в размере этой суммы, умноженной на текущий Множитель, независимо ни от чего.",
+        "multiplierGrowth": "2) Если ваш Множитель вырастет настолько, что (Базовые кварки * Множитель) превысит значение Начислено, вы автоматически получите разницу."
       },
       "goldenQuarkRules": {
-        "baseGain": "1) If you gain Base Golden Quarks from a source, you will gain Golden Quarks equal to that amount times the current Multiplier, no matter what.",
-        "multiplierGrowth": "2) If your Multiplier grows such that Base Golden Quarks * Multiplier exceeds the Awarded value, then you will automatically gain the difference."
+        "baseGain": "1) Если вы получаете Базовые золотые кварки из какого-либо источника, вы получите золотые кварки в размере этой суммы, умноженной на текущий Множитель, независимо ни от чего.",
+        "multiplierGrowth": "2) Если ваш Множитель вырастет настолько, что (Базовые золотые кварки * Множитель) превысит значение Начислено, вы автоматически получите разницу."
       },
       "categories": {
-        "primary": "Primary",
-        "miscellaneous": "Miscellaneous",
-        "goldenQuarks": "Golden Quarks"
+        "primary": "Первичные",
+        "miscellaneous": "Прочие",
+        "goldenQuarks": "Золотые кварки"
       },
       "multipliers": {
-        "cubeToQuark": "Quark-Enriched Wow! Cubes: <<cyan|x{{x}}>>",
-        "tesseractToQuark": "Quark-Enriched Wow! Tesseracts: <<cyan|x{{x}}>>",
-        "hypercubeToQuark": "Quark-Enriched Wow! Hypercubes: <<cyan|x{{x}}>>",
-        "overfluxOrbs": "Overflux Orb Effect: <<cyan|x{{x}}>>",
-        "allTimeLeaderboard": "All-Time Ant Leaderboard: <<cyan|x{{x}}>>",
-        "dailyWarp": "Primary Quark Warp: <<cyan|x{{x}}>>",
-        "basicProgression": "Basic Progression Multiplier: <<cyan|x{{x}}>>",
-        "singularityTime": "Singularity Timer (+{{perDay}} per day): <<cyan|x{{x}}>>",
-        "shopSingularitySpeedup": "Singular Clockwork: <<cyan|x{{x}}>>",
-        "subatomicShavings": "Subatomic Shavings: <<cyan|x{{x}}>>",
-        "purpleQuarkGain": "Lab-Grown Quarks: <<cyan|x{{x}}>>",
-        "highestSingularity": "Highest Singularity: <<cyan|x{{x}}>>",
-        "quarkResearches": "Researches 4x24, 4x25, 5x25, 8x5 and 8x20: <<cyan|x{{x}}>>",
-        "octeractExportQuarks": "Improved Download Speeds: <<cyan|x{{x}}>>",
-        "calculator5": "PL-AT Γ calculator: <<cyan|x{{x}}>>",
-        "shopImprovedDaily": "Improved Daily Code 1: <<cyan|x{{x}}>>",
-        "shopImprovedDaily2": "Improved Daily Code 2: <<cyan|x{{x}}>>",
-        "shopImprovedDaily3": "Improved Daily Code 3: <<cyan|x{{x}}>>",
-        "shopImprovedDaily4": "Improved Daily Code 4: <<cyan|x{{x}}>>",
-        "shopImprovedDaily5": "Improved Daily Code 5: <<cyan|x{{x}}>>",
-        "calculator": "PL-AT calculator: <<cyan|x{{x}}>>",
-        "calculator2": "PL-AT X calculator: <<cyan|x{{x}}>>",
-        "calculator3": "PL-AT Ω calculator: <<cyan|x{{x}}>>",
-        "timeCodeHighestSingularity": "Highest Singularity: <<cyan|x{{x}}>>",
-        "cookieUpgrade61": "Wow! A tin of Whoopie Pies: <<cyan|x{{x}}>>",
-        "reincarnationChallenges": "Reincarnation Challenge Completions: <<cyan|x{{x}}>>",
-        "ascensionChallenges": "Ascension Challenge Completions: <<cyan|x{{x}}>>",
-        "globalMultiplier": "Quark Multiplier: <<cyan|x{{x}}>>",
-        "goldenQuarks3": "Golden Quarks III: <<cyan|x{{x}}>>",
-        "goldenRevolution3": "Golden Revolution III: <<cyan|x{{x}}>>",
-        "goldenQuarkMultiplier": "Golden Quark Multiplier: <<cyan|x{{x}}>>",
-        "total": "Total: <<cyan|x{{x}}>>"
+        "cubeToQuark": "Обогащённые кварками Вау! Кубы: <<cyan|x{{x}}>>",
+        "tesseractToQuark": "Обогащённые кварками Вау! Тессеракты: <<cyan|x{{x}}>>",
+        "hypercubeToQuark": "Обогащённые кварками Вау! Гиперкубы: <<cyan|x{{x}}>>",
+        "overfluxOrbs": "Эффект сфер Переполнения: <<cyan|x{{x}}>>",
+        "allTimeLeaderboard": "Таблица лидеров муравьёв за всё время: <<cyan|x{{x}}>>",
+        "dailyWarp": "Варп первичных кварков: <<cyan|x{{x}}>>",
+        "basicProgression": "Множитель базового прогресса: <<cyan|x{{x}}>>",
+        "singularityTime": "Таймер Сингулярности (+{{perDay}} в день): <<cyan|x{{x}}>>",
+        "shopSingularitySpeedup": "Сингулярный часовой механизм: <<cyan|x{{x}}>>",
+        "subatomicShavings": "Субатомная стружка: <<cyan|x{{x}}>>",
+        "purpleQuarkGain": "Выращенные в лаборатории кварки: <<cyan|x{{x}}>>",
+        "highestSingularity": "Наивысшая Сингулярность: <<cyan|x{{x}}>>",
+        "quarkResearches": "Исследования 4x24, 4x25, 5x25, 8x5 и 8x20: <<cyan|x{{x}}>>",
+        "octeractExportQuarks": "Улучшенная скорость загрузки: <<cyan|x{{x}}>>",
+        "calculator5": "Калькулятор PL-AT Γ: <<cyan|x{{x}}>>",
+        "shopImprovedDaily": "Улучшенный код 'daily' 1: <<cyan|x{{x}}>>",
+        "shopImprovedDaily2": "Улучшенный код 'daily' 2: <<cyan|x{{x}}>>",
+        "shopImprovedDaily3": "Улучшенный код 'daily' 3: <<cyan|x{{x}}>>",
+        "shopImprovedDaily4": "Улучшенный код 'daily' 4: <<cyan|x{{x}}>>",
+        "shopImprovedDaily5": "Улучшенный код 'daily' 5: <<cyan|x{{x}}>>",
+        "calculator": "Калькулятор PL-AT: <<cyan|x{{x}}>>",
+        "calculator2": "Калькулятор PL-AT X: <<cyan|x{{x}}>>",
+        "calculator3": "Калькулятор PL-AT Ω: <<cyan|x{{x}}>>",
+        "timeCodeHighestSingularity": "Наивысшая Сингулярность: <<cyan|x{{x}}>>",
+        "cookieUpgrade61": "Вау! Банка пирожных «Вупи-пай»: <<cyan|x{{x}}>>",
+        "reincarnationChallenges": "Завершения Испытаний Реинкарнации: <<cyan|x{{x}}>>",
+        "ascensionChallenges": "Завершения Испытаний Вознесения: <<cyan|x{{x}}>>",
+        "globalMultiplier": "Множитель кварков: <<cyan|x{{x}}>>",
+        "goldenQuarks3": "Золотые кварки III: <<cyan|x{{x}}>>",
+        "goldenRevolution3": "Золотая революция III: <<cyan|x{{x}}>>",
+        "goldenQuarkMultiplier": "Множитель золотых кварков: <<cyan|x{{x}}>>",
+        "total": "Всего: <<cyan|x{{x}}>>"
       },
       "sources": {
-        "cubes": "Opening Wow! Cubes",
-        "tesseracts": "Opening Wow! Tesseracts",
-        "hypercubes": "Opening Wow! Hypercubes",
-        "platonics": "Opening Platonic Cubes",
-        "ants": "Reborn Ant ELO",
-        "export": "Exporting the Game",
-        "dailyCode": "Code 'daily'",
-        "addCode": "Code 'add'",
-        "timeCode": "Code 'time'",
-        "promoCodes": "One-time Promotion Codes",
-        "challenges": "Challenge Completions",
-        "synthesis": "Synthesizing Purple Ambrosia",
-        "purpleReactor": "Creating Purple Honey"
+        "cubes": "Открытие Вау! Кубов",
+        "tesseracts": "Открытие Вау! Тессерактов",
+        "hypercubes": "Открытие Вау! Гиперкубов",
+        "platonics": "Открытие Платоновских кубов",
+        "ants": "ELO Возрождения муравьёв",
+        "export": "Экспорт игры",
+        "dailyCode": "Код 'daily'",
+        "addCode": "Код 'add'",
+        "timeCode": "Код 'time'",
+        "promoCodes": "Одноразовые промокоды",
+        "challenges": "Завершения испытаний",
+        "synthesis": "Синтез фиолетовой Амброзии",
+        "purpleReactor": "Создание фиолетового мёда"
       },
       "goldenQuarkSources": {
-        "export": "Exporting the Game",
-        "dailyCode": "Code 'daily'",
-        "timeCode": "Code 'time'",
-        "purchases": "Golden Quark Stock Market"
+        "export": "Экспорт игры",
+        "dailyCode": "Код 'daily'",
+        "timeCode": "Код 'time'",
+        "purchases": "Биржа золотых кварков"
       }
     }
   },
@@ -4899,7 +4899,7 @@
       "10": "Улучшает Работников в зависимости от первых 750 купленных Инвестиций.",
       "11": "Ускорители улучшают производство генераторов на 2% каждый.",
       "12": "Каждый Престиж умножает производство на num:((1.01)) (Макс: num:((1e4))x).",
-      "13": "Усиления увеличивают производство Инвестиций.",
+      "13": "Аугменты увеличивают производство Инвестиций.",
       "14": "Бесплатные Ускорители увеличивают создание Принтеров.",
       "15": "Бесплатные Ускорители увеличивают создание Дворов.",
       "16": "Множитель Ускорения увеличивает получение Алмазов.",
@@ -4939,7 +4939,7 @@
       "50": "+25% бесплатных Ускорителей и Множителей, но ТОЛЬКО во время Испытаний.",
       "51": "Увеличивает производство всех строений Мифов в зависимости от имеющихся Усилителей Ускорителей.",
       "52": "Степень строений Мифов +num:((0.025)).",
-      "53": "Улучшения производят больше Осколков в зависимости от Множителя Ускорения.",
+      "53": "Аугменты производят больше Осколков в зависимости от Множителя Ускорения.",
       "54": "Волшебники производят больше Зачарований в зависимости от Множителя.",
       "55": "Грандмастеры производят больше Оракулов в зависимости от Силы Строений.",
       "56": "Производство Работников умножено на 1e+5000.",
@@ -4980,7 +4980,7 @@
       "91": "Автоматическая покупка Улучшений Монет.",
       "92": "Автоматическая покупка Улучшений Алмазов.",
       "93": "Генерирует 1% Получения Алмазов от престижа в секунду.",
-      "94": "Если доступны, автоматически покупает Улучшения.",
+      "94": "Если доступны, автоматически покупает Аугменты.",
       "95": "Если доступны, автоматически покупает Зачарования.",
       "96": "Если доступны, автоматически покупает Волшебников.",
       "97": "Если доступны, автоматически покупает Оракулов.",
@@ -4997,11 +4997,11 @@
       "108": "Степень Переработчики -> Алхимии увеличена с num:((0.25)) до num:((0.50))",
       "109": "Степень Переработчики -> Алхимии увеличена с num:((0.50)) до num:((0.75))",
       "110": "Степень Переработчики -> Алхимии увеличена с num:((0.75)) до 1",
-      "111": "Улучшения могут производить Ящики Пандоры в количестве, равном Улучшениям в степени num:((0.08))",
-      "112": "Степень Улучшения -> Ящики увеличена с num:((0.08)) до num:((0.16))",
-      "113": "Степень Улучшения -> Ящики увеличена с num:((0.16)) до num:((0.24))",
-      "114": "Степень Улучшения -> Ящики увеличена с num:((0.24)) до num:((0.32))",
-      "115": "Степень Улучшения -> Ящики увеличена с num:((0.32)) до num:((0.40))",
+      "111": "Аугменты могут производить Ящики Пандоры в количестве, равном Аугментам в степени num:((0.08))",
+      "112": "Степень Аугментов -> Ящики увеличена с num:((0.08)) до num:((0.16))",
+      "113": "Степень Аугментов -> Ящики увеличена с num:((0.16)) до num:((0.24))",
+      "114": "Степень Аугментов -> Ящики увеличена с num:((0.24)) до num:((0.32))",
+      "115": "Степень Аугментов -> Ящики увеличена с num:((0.32)) до num:((0.40))",
       "116": "Протоны могут производить Грандмастеров, равном количеству Протонов в степени num:((0.05))",
       "117": "Степень Протоны -> Грандмастера увеличена с num:((0.05)) до num:((0.10))",
       "118": "Степень Протоны -> Грандмастера увеличена с num:((0.10)) до num:((0.15))",
@@ -5107,7 +5107,7 @@
       "50": "Эффект: Совершенно очевидно, в чём заключается выгода, но вы должны быть в Испытании, чтобы это можно было использовать!",
       "51": "Эффект: Производство производителей Мифов x{{x}}!",
       "52": "Эффект: Производство производителей Мифов x{{x}}! Это как внедрение или что-то в этом роде.",
-      "53": "Эффект: Улучшения будут производить в {{x}}x раз больше Осколков Мифов.",
+      "53": "Эффект: Аугменты будут производить в {{x}}x раз больше Осколков Мифов.",
       "54": "Эффект: Волшебники производят в {{x}}x больше Зачарований; Какие продуктивные духи!",
       "55": "Эффект: Грандмастера производят в {{x}}x больше Оракулов!",
       "56": "Эффект: Это совершенно очевидно, не так ли?",
@@ -5938,7 +5938,7 @@
       "coalRigs": "Угольные Карьеры: {{amount}} [+{{gain}}]",
       "pickaxes": "Кирки {{amount}} [+{{gain}}]",
       "pandorasBoxes": "Ящики Пандоры: {{amount}} [+{{gain}}]",
-      "augments": "Улучшения: {{amount}} [+{{gain}}]",
+      "augments": "Аугменты: {{amount}} [+{{gain}}]",
       "enchantments": "Зачарования: {{amount}} [+{{gain}}]",
       "wizards": "Волшебники: {{amount}} [+{{gain}}]",
       "oracles": "Оракулы: {{amount}} [+{{gain}}]",
@@ -5964,7 +5964,7 @@
       "rigs": "Карьеры/сек: {{amount}}",
       "pickaxes": "Кирки/сек: {{amount}}",
       "shards": "Осколки/сек: {{amount}}",
-      "augments": "Улучшения/сек: {{amount}}",
+      "augments": "Аугменты/сек: {{amount}}",
       "enchantments": "Зачарования/сек: {{amount}}",
       "wizards": "Волшебники/сек: {{amount}}",
       "oracles": "Оракулы/сек: {{amount}}",
@@ -7031,7 +7031,7 @@
       "InfiniteAscent": "Руна Бесконечного Восхождения:",
       "Beta": "Платонова БЕТА:",
       "Omega": "Платонова ОМЕГА:",
-      "Powder": "Порошок Изобильного Потока:",
+      "Powder": "Порошок Переполнения:",
       "SingDebuff": "Штрафы Сингулярности:",
       "Jack": "The Jack of all Trades:",
       "PassY": "Вау Пропуск Y:",
@@ -7361,7 +7361,7 @@
       "CampaignBonus": "Бонус Кампании:",
       "InfiniteAscent": "Бонус Руны Бесконечного Восхождения:",
       "QuarkHepteract": "Бонус Гептеракта Кварков:",
-      "Powder": "Бонус Порошка Изобильного Потока:",
+      "Powder": "Бонус Порошка Переполнения:",
       "SingularityCount": "Бонус Счётчика Сингулярности:",
       "FavoriteUpgrade": "Golden Quark - Favorite Upgrade Bonus:",
       "CookieUpgrade3": "Бонус Улучшения Печенек 3:",
@@ -8423,7 +8423,7 @@
         "acceleratorHepteractUnlocked": "• Гептеракт Ускорителей: Разблокирован!",
         "acceleratorBoostHepteractUnlocked": "• Гептеракт Усилителей Ускорителей: Разблокирован!",
         "multiplierHepteractUnlocked": "• Гептеракт Множителей: Разблокирован!",
-        "freeOrbs": "• Еждневные Бесплатные Сферы Изобильного Потока: +{{amount}} в начале каждого дня",
+        "freeOrbs": "• Ежедневные Бесплатные сферы Переполнения: +{{amount}} в начале каждого дня",
         "ascensionSpeed": "• Скорость Вознесений: +{{amount}}"
       },
       "descriptionBox": {
@@ -8568,16 +8568,16 @@
       "shop": "× {{x}} from Quark Gain Cube Improvement 2"
     },
     "orbsPurchasedToday": "Сфер Куплено Сегодня: {{x}}.",
-    "amalgamate": "Здесь вы можете объединить ваши Сферы Изобильного Потока. [ПРИМЕЧАНИЕ: они истекут в конце текущего дня]",
-    "cost250k": "Стоимость: 250,000 Гептерактов за одну Сферу Изобильного Потока",
+    "amalgamate": "Здесь вы можете объединить ваши сферы Переполнения. [ПРИМЕЧАНИЕ: они истекут в конце текущего дня]",
+    "cost250k": "Стоимость: num:((250000)) Гептерактов за одну сферу Переполнения",
     "craftMaxOrbs": "Будет куплено столько сфер, сколько возможно. \nС вашими гептерактами, вы можете купить до {{x}}. Вы уверены?",
     "hepteractInput": "Как много Сфер вы хотите купить?\n С вашими гептерактами, вы можете купить до {{x}}.",
     "gainedPowder": "Благодаря вашим улучшениям магазина, вы также мгновенно получили {{x}} порошка.",
-    "purchasedOrbs": "Вы купили {{x}} Сфер Изобильного Потока [+{{y}}% к эффекту]. {{z}} Наслаждайтесь!",
+    "purchasedOrbs": "Вы купили {{x}} сфер Переполнения [+{{y}}% к эффекту]. {{z}} Наслаждайтесь!",
     "powderEffect": "Powder effect: ALL Cube Gain +{{x}}%, +{{y}}% Quarks",
     "powderEffectExtended": "Powder effect: ALL Cube Gain +{{x}}%, +{{y}}% Quarks, Ascension Count +{{z}}%, Tesseract Building Production x{{a}} [From Platonic Upgrade 4x1]",
-    "powderLumps": "У вас {{x}} комков Порошка Изобильного Потока.",
-    "expiredOrbs": "Просроченные Сферы Изобильного Потока становятся порошком в отношении {{x}} Сфер за комок порошка!",
+    "powderLumps": "У вас {{x}} комков порошка Переполнения.",
+    "expiredOrbs": "Просроченные сферы Переполнения становятся порошком в отношении {{x}} сфер за комок порошка!",
     "dailyWarpActive": "The Primary Quark Warp is active: Primary Quarks are multiplied by ×{{x}} until midnight.",
     "dailyWarpActiveOrSingularity": "The Primary Quark Warp is active: Primary Quarks are multiplied by ×{{x}} until midnight or your next Singularity.",
     "dailyWarpActiveUntilSingularity": "The Primary Quark Warp is active: Primary Quarks are multiplied by ×{{x}} until your next Singularity.",
