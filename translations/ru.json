@@ -5243,7 +5243,7 @@
     },
     "cubes": {
       "cubeTributes": "Дань Кубов",
-      "tesseract": "Подарки Тессерактов",
+      "tesseract": "Дары Тессерактов",
       "hypercube": "Благословения Гиперкубов",
       "platonic": "Платоновы Статуи",
       "cubeUpgrades": "Улучшения Кубов",
@@ -8286,16 +8286,16 @@
     "autoOn": "Авто Открытие {{percent}}%",
     "unlocked": "Разблокировано!",
     "quarks": {
-      "quarkTitle": "-=- Уголок Кубов в Кварки -=-",
-      "cubes": "Wow! Cubes",
-      "tesseracts": "Wow! Tesseracts",
-      "hypercubes": "Wow! Hypercubes",
-      "platonicCubes": "Platonic Cubes",
-      "nextReward": "Next Reward",
+      "quarkTitle": "-=- Уголок Кубы в Кварки -=-",
+      "cubes": "Вау! Кубы",
+      "tesseracts": "Вау! Тессеракты",
+      "hypercubes": "Вау! Гиперкубы",
+      "platonicCubes": "Платоновские кубы",
+      "nextReward": "Следующая награда",
       "nextRewardValue": "{{opened}}/{{target}}",
-      "quarksPerReward": "Quarks per Reward",
-      "quarksEarned": "Quarks Earned",
-      "rewardInfo": "Получите +1 награду за цифру в количестве открытых Кубов!"
+      "quarksPerReward": "Кварков за награду",
+      "quarksEarned": "Получено кварков",
+      "rewardInfo": "Получайте +1 к награде за каждую цифру в количестве открытых вами кубов!"
     },
     "cubes": {
       "intro": "Вы испытываете чувство гордости и завершения... и жажду власти.",
