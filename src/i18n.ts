@@ -3,7 +3,7 @@ import { DOMCacheGetOrSet } from './Cache/DOM'
 import { storageGetItem, storageSetItem } from './events/storage-events'
 import ColorTextPlugin from './Plugins/ColorText'
 import NumberLocale from './Plugins/NumberLocale'
-import StatSymbolsPlugin from './Plugins/StatSymbols'
+import StatSymbolsPlugin, { stripStatSymbols } from './Plugins/StatSymbols'
 
 // For 'flag': https://emojipedia.org/emoji-flag-sequence/
 // Searching "flag <country>" in their search bar will help verify the code.
@@ -21,6 +21,15 @@ const supported: Record<string, { name: string; flag: string }> = {
 const languageCache = new Map<string, { translation: Resource }>()
 
 const htmlTag = /<[a-z][^>]*>/i
+const lineBreak = /<br\s*\/?>|<\/(?:p|div|li|tr|h[1-6])>/gi
+const entity = /&(?:[a-z]+|#\d+|#x[\da-f]+);/i
+const labelTemplate = document.createElement('template')
+
+export const labelText = (value: string) => {
+  if (!htmlTag.test(value) && !entity.test(value)) return stripStatSymbols(value)
+  labelTemplate.innerHTML = value.replace(lineBreak, '$& ')
+  return stripStatSymbols(labelTemplate.content.textContent).trim()
+}
 
 export const init = async (): Promise<void> => {
   const resources: Record<string, Resource> = {}
@@ -106,21 +115,24 @@ function buildLanguageTab () {
 }
 
 export function translateHTML () {
-  document.querySelectorAll('[i18n]').forEach((element) => {
+  document.documentElement.lang = i18next.language
+  for (const element of document.querySelectorAll('[i18n]')) {
     const key = element.getAttribute('i18n')!
     const value = i18next.t(key)
 
     if (element instanceof HTMLImageElement) {
-      element.setAttribute('alt', value)
+      element.alt = labelText(value)
     } else if (htmlTag.test(value)) {
       element.innerHTML = value
     } else {
       element.textContent = value
     }
-  })
+  }
 
-  document.querySelectorAll('[i18n-aria-label]').forEach((element) => {
+  for (const element of document.querySelectorAll('[i18n-aria-label]')) {
     const key = element.getAttribute('i18n-aria-label')!
-    element.setAttribute('aria-label', i18next.t(key))
-  })
+    const data = element.getAttribute('i18n-aria-label-options')
+    const options: Record<string, string | number> | undefined = data === null ? undefined : JSON.parse(data)
+    element.setAttribute('aria-label', labelText(i18next.t(key, options)))
+  }
 }

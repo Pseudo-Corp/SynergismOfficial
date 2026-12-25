@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { closeDialog, openDialog } from './Accessibility'
 import {
   AchievementId,
   getAchievementReward,
@@ -1125,6 +1126,7 @@ class AsyncQueue {
       item.reject(e as Error)
     } finally {
       this.#pending = false
+      closeDialog(DOMCacheGetOrSet('confirmationBox'))
       this.dequeue()
     }
 
@@ -1152,7 +1154,7 @@ export const Confirm = async (text: string) =>
     confWrap.style.display = 'block'
     overlay.style.display = 'block'
     popup.querySelector('p')!.textContent = text
-    popup.focus()
+    openDialog(conf, popup)
 
     const p = createDeferredPromise<boolean>()
 
@@ -1161,7 +1163,7 @@ export const Confirm = async (text: string) =>
       const targetEl = target as HTMLButtonElement
       ok.removeEventListener('click', listener)
       cancel.removeEventListener('click', listener)
-      popup.removeEventListener('keyup', kbListener)
+      popup.removeEventListener('keydown', kbListener)
 
       conf.style.display = 'none'
       confWrap.style.display = 'none'
@@ -1171,19 +1173,20 @@ export const Confirm = async (text: string) =>
     }
 
     const kbListener = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        const target = e.target instanceof HTMLButtonElement ? e.target : ok
-        return listener({ target })
-      } else if (e.key === 'Escape') {
-        return listener({ target: cancel })
-      }
+      if (e.repeat) return
 
-      return e.preventDefault()
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        const target = e.target instanceof HTMLButtonElement ? e.target : ok
+        listener({ target })
+      } else if (e.key === 'Escape') {
+        listener({ target: cancel })
+      }
     }
 
     ok.addEventListener('click', listener, { once: true })
     cancel.addEventListener('click', listener, { once: true })
-    popup.addEventListener('keyup', kbListener)
+    popup.addEventListener('keydown', kbListener)
 
     return p.promise
   })
@@ -1205,13 +1208,13 @@ export const Alert = (text: string): Promise<void> =>
     alertWrap.style.display = 'block'
     overlay.style.display = 'block'
     popup.querySelector('p')!.innerHTML = text
-    popup.focus()
+    openDialog(conf, popup)
 
     const p = createDeferredPromise<void>()
 
     const listener = () => {
       ok.removeEventListener('click', listener)
-      popup.removeEventListener('keyup', kbListener)
+      popup.removeEventListener('keydown', kbListener)
 
       conf.style.display = 'none'
       alertWrap.style.display = 'none'
@@ -1219,10 +1222,17 @@ export const Alert = (text: string): Promise<void> =>
       p.resolve()
     }
 
-    const kbListener = (e: KeyboardEvent) => (e.key === 'Enter' || e.key === ' ') && listener()
+    const kbListener = (e: KeyboardEvent) => {
+      if (e.repeat || (e.key !== 'Escape' && e.target instanceof HTMLAnchorElement)) return
+
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+        e.preventDefault()
+        listener()
+      }
+    }
 
     ok.addEventListener('click', listener, { once: true })
-    popup.addEventListener('keyup', kbListener)
+    popup.addEventListener('keydown', kbListener)
 
     return p.promise
   })
@@ -1279,7 +1289,7 @@ export const InfoAlert = (title: string, content: string | InfoAlertSection[]): 
     infoWrap.style.display = 'block'
     overlay.style.display = 'block'
     DOMCacheGetOrSet('infoAlertTitle').textContent = title
-    popup.focus()
+    openDialog(conf, popup)
 
     const p = createDeferredPromise<void>()
 
@@ -1292,7 +1302,7 @@ export const InfoAlert = (title: string, content: string | InfoAlertSection[]): 
 
     const listener = () => {
       ok.removeEventListener('click', listener)
-      popup.removeEventListener('keyup', kbListener)
+      popup.removeEventListener('keydown', kbListener)
       sectionBar.removeEventListener('click', sectionListener)
 
       conf.style.display = 'none'
@@ -1304,16 +1314,19 @@ export const InfoAlert = (title: string, content: string | InfoAlertSection[]): 
     }
 
     const kbListener = (e: KeyboardEvent) => {
+      if (e.repeat || (e.key !== 'Escape' && e.target instanceof HTMLAnchorElement)) return
+
       if (e.key !== 'Escape' && e.target instanceof Node && sectionBar.contains(e.target)) {
         return
       }
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+        e.preventDefault()
         listener()
       }
     }
 
     ok.addEventListener('click', listener, { once: true })
-    popup.addEventListener('keyup', kbListener)
+    popup.addEventListener('keydown', kbListener)
     sectionBar.addEventListener('click', sectionListener)
 
     return p.promise
@@ -1340,7 +1353,7 @@ export const Prompt = (text: string, defaultValue?: string): Promise<string | nu
     if (defaultValue) {
       popup.querySelector('input')!.placeholder = defaultValue
     }
-    popup.querySelector('input')!.focus()
+    openDialog(conf, popup.querySelector('input')!)
 
     const p = createDeferredPromise<string | null>()
 
@@ -1351,7 +1364,7 @@ export const Prompt = (text: string, defaultValue?: string): Promise<string | nu
 
       ok.removeEventListener('click', listener)
       cancel.removeEventListener('click', listener)
-      popup.querySelector('input')!.removeEventListener('keyup', kbListener)
+      popup.removeEventListener('keydown', kbListener)
 
       conf.style.display = 'none'
       confWrap.style.display = 'none'
@@ -1364,18 +1377,20 @@ export const Prompt = (text: string, defaultValue?: string): Promise<string | nu
     }
 
     const kbListener = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
-        return listener({ target: ok })
-      } else if (e.key === 'Escape') {
-        return listener({ target: cancel })
-      }
+      if (e.repeat || e.isComposing) return
 
-      return e.preventDefault()
+      if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+        e.preventDefault()
+        listener({ target: ok })
+      } else if (e.key === 'Escape') {
+        e.preventDefault()
+        listener({ target: cancel })
+      }
     }
 
     ok.addEventListener('click', listener, { once: true })
     cancel.addEventListener('click', listener, { once: true })
-    popup.querySelector('input')!.addEventListener('keyup', kbListener)
+    popup.addEventListener('keydown', kbListener)
 
     return p.promise
   })
@@ -1457,7 +1472,7 @@ const openPurchasePrompt = (
     DOMCacheGetOrSet('purchasePromptHint').textContent = text.hint
     DOMCacheGetOrSet('purchasePromptLevelsLabel').textContent = text.amountLabel
     DOMCacheGetOrSet('purchasePromptCostLabel').textContent = text.costLabel
-    levels.focus()
+    openDialog(conf, levels)
 
     const p = createDeferredPromise<SingularityUpgradePurchaseQuote | null>()
     let quote: SingularityUpgradePurchaseQuote | null = null
@@ -1508,8 +1523,7 @@ const openPurchasePrompt = (
 
       ok.removeEventListener('click', listener)
       cancel.removeEventListener('click', listener)
-      levels.removeEventListener('keyup', kbListener)
-      cost.removeEventListener('keyup', kbListener)
+      confWrap.removeEventListener('keydown', kbListener)
       levels.removeEventListener('input', onInput)
       cost.removeEventListener('input', onInput)
       levels.removeEventListener('change', onChange)
@@ -1528,19 +1542,20 @@ const openPurchasePrompt = (
     }
 
     const kbListener = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
-        return listener({ target: ok })
-      } else if (e.key === 'Escape') {
-        return listener({ target: cancel })
-      }
+      if (e.repeat || e.isComposing) return
 
-      return e.preventDefault()
+      if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+        e.preventDefault()
+        listener({ target: ok })
+      } else if (e.key === 'Escape') {
+        e.preventDefault()
+        listener({ target: cancel })
+      }
     }
 
     ok.addEventListener('click', listener, { once: true })
     cancel.addEventListener('click', listener, { once: true })
-    levels.addEventListener('keyup', kbListener)
-    cost.addEventListener('keyup', kbListener)
+    confWrap.addEventListener('keydown', kbListener)
     levels.addEventListener('input', onInput)
     cost.addEventListener('input', onInput)
     levels.addEventListener('change', onChange)
@@ -1687,6 +1702,8 @@ export const Announcement = (title: string, content: string) => {
   const card = document.createElement('div')
   card.className = 'announcement'
   card.setAttribute('role', 'dialog')
+  card.setAttribute('aria-modal', 'true')
+  card.setAttribute('aria-label', title)
   card.tabIndex = -1
 
   const close = document.createElement('button')
@@ -1717,13 +1734,14 @@ export const Announcement = (title: string, content: string) => {
   card.append(close, header, titleNode, body)
   overlay.appendChild(card)
   overlay.style.display = 'flex'
-  card.focus()
+  openDialog(card)
 
   const p = createDeferredPromise<void>()
 
   const listener = () => {
-    card.removeEventListener('keyup', kbListener)
+    card.removeEventListener('keydown', kbListener)
     card.remove()
+    closeDialog(card)
 
     if (overlay.childElementCount === 0) {
       overlay.style.display = 'none'
@@ -1735,7 +1753,7 @@ export const Announcement = (title: string, content: string) => {
   const kbListener = (e: KeyboardEvent) => e.key === 'Escape' && listener()
 
   close.addEventListener('click', listener, { once: true })
-  card.addEventListener('keyup', kbListener)
+  card.addEventListener('keydown', kbListener)
 
   return p.promise
 }
@@ -1753,6 +1771,20 @@ interface ModalOptions {
 
 let id: number | null = null
 let modalEventController: AbortController | null = null
+let modalTarget: HTMLElement | null = null
+let previousDescription: string | null = null
+
+const setModalTarget = (target: HTMLElement | null) => {
+  if (target === modalTarget) return
+  if (modalTarget) {
+    if (previousDescription) modalTarget.setAttribute('aria-describedby', previousDescription)
+    else modalTarget.removeAttribute('aria-describedby')
+  }
+  modalTarget = target
+  previousDescription = target?.getAttribute('aria-describedby') ?? null
+  target?.setAttribute('aria-describedby', previousDescription ? `${previousDescription} modalContent` : 'modalContent')
+}
+
 let modalCloseHandler: { modalId: number; callback: () => void } | null = null
 
 export const MEDIUM_MODAL_UPDATE_TICK = 250
@@ -1888,14 +1920,27 @@ export const Modal = (
     }, { signal })
   }
 
-  const backdropClick = modalOptions.backdropClick ?? (isMobile ? CloseModal : undefined)
-  if (backdropClick) {
+  const isDialog = !!modalOptions.buttonClick || (isMobile && !(modalOptions.targetElement instanceof HTMLInputElement))
+  if (isDialog) {
+    const backdropClick = modalOptions.backdropClick ?? CloseModal
+    modal.setAttribute('role', 'dialog')
+    modal.setAttribute('aria-modal', 'true')
+    modal.setAttribute('aria-label', modalOptions.targetElement?.ariaLabel || i18next.t('general.detailsDialog'))
     modal.addEventListener('click', (event) => {
-      if (event.target === modal) {
+      if (event.target === modal || event.target === DOMCacheGetOrSet('closeModal')) {
+        backdropClick()
+      }
+    }, { signal })
+    modal.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        event.stopPropagation()
         backdropClick()
       }
     }, { signal })
   }
+
+  setModalTarget(isDialog ? null : modalOptions.targetElement ?? null)
 
   const modalId = id = Math.random()
   modalCloseHandler = modalOptions.onClose
@@ -1924,6 +1969,10 @@ export const Modal = (
     const modalRect = modalContent.getBoundingClientRect()
     const viewportWidth = window.innerWidth
     const viewportHeight = window.innerHeight
+    const showModal = () => {
+      modal.style.visibility = 'visible'
+      if (isDialog) openDialog(modal, modalContent, modalOptions.targetElement)
+    }
 
     // If coordinates are at (0,0) or near it, likely a keyboard event
     // Use the target element's position instead
@@ -1946,7 +1995,7 @@ export const Modal = (
       modal.style.removeProperty('left')
       modal.style.removeProperty('top')
       modal.style.removeProperty('transform')
-      modal.style.visibility = 'visible'
+      showModal()
       return
     }
 
@@ -1954,7 +2003,7 @@ export const Modal = (
       modal.style.left = '50%'
       modal.style.top = '50%'
       modal.style.transform = 'translate(-50%, -50%)'
-      modal.style.visibility = 'visible'
+      showModal()
       return
     }
 
@@ -1980,7 +2029,7 @@ export const Modal = (
     modal.style.left = `${modalX}px`
     modal.style.top = `${modalY}px`
 
-    modal.style.visibility = 'visible'
+    showModal()
   })
 }
 
@@ -2003,28 +2052,50 @@ export const CloseModal = () => {
     console.error('Failed to run modal close handler', error)
   }
 
+  setModalTarget(null)
+
   modal.classList.remove('modalBottomSheet')
+  modal.removeAttribute('role')
+  modal.removeAttribute('aria-modal')
+  modal.removeAttribute('aria-label')
+  DOMCacheGetOrSet('modalStatus').textContent = ''
   modalContent.innerHTML = ''
   modal.style.display = 'none'
+  closeDialog(modal)
 }
 
 const getIframeOverlayElements = memoize(() => {
+  const dialog = document.createElement('div')
+  dialog.setAttribute('role', 'dialog')
+  dialog.setAttribute('aria-modal', 'true')
+  dialog.hidden = true
+  document.body.appendChild(dialog)
+
   const wrapper = document.createElement('div')
   wrapper.id = 'iframeOverlayWrapper'
-  document.body.appendChild(wrapper)
+  dialog.appendChild(wrapper)
+
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.textContent = '×'
+  close.addEventListener('click', closeIframeOverlay)
+  wrapper.appendChild(close)
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeIframeOverlay()
+  })
 
   const blur = document.createElement('div')
   blur.id = 'iframeOverlayBlur'
   blur.addEventListener('click', closeIframeOverlay)
-  document.body.appendChild(blur)
+  dialog.appendChild(blur)
 
-  return { wrapper, blur }
+  return { dialog, wrapper, close }
 })
 
 let currentOverlayIframe: HTMLIFrameElement | null = null
 
-export const openIframeOverlay = (url: string) => {
-  const { wrapper, blur } = getIframeOverlayElements()
+export const openIframeOverlay = (url: string, title = i18next.t('general.detailsDialog')) => {
+  const { dialog, wrapper, close } = getIframeOverlayElements()
 
   if (currentOverlayIframe) {
     wrapper.removeChild(currentOverlayIframe)
@@ -2032,20 +2103,22 @@ export const openIframeOverlay = (url: string) => {
 
   const iframe = document.createElement('iframe')
   iframe.src = url
+  iframe.title = title
   iframe.width = '100%'
   iframe.height = '100%'
   wrapper.appendChild(iframe)
   currentOverlayIframe = iframe
 
-  wrapper.style.display = 'block'
-  blur.style.display = 'block'
+  dialog.setAttribute('aria-label', title)
+  close.setAttribute('aria-label', i18next.t('general.closeDetails'))
+  dialog.hidden = false
+  openDialog(dialog, close)
 }
 
 export const closeIframeOverlay = () => {
-  const { wrapper, blur } = getIframeOverlayElements()
-
-  wrapper.style.display = 'none'
-  blur.style.display = 'none'
+  const { dialog, wrapper } = getIframeOverlayElements()
+  dialog.hidden = true
+  closeDialog(dialog)
 
   if (currentOverlayIframe) {
     wrapper.removeChild(currentOverlayIframe)

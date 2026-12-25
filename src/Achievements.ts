@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { makeKeyboardClickable } from './Accessibility'
 import { calculatePurpleEnchantmentAP, maxPurpleEnchantmentAP } from './BlueberryUpgrades'
 import { CoinBuilding } from './Buy'
 import { DOMCacheGetOrSet } from './Cache/DOM'
@@ -56,17 +57,18 @@ const registerAchievementModal = (
 ) => {
   if (!isMobile) {
     img.addEventListener('mousemove', (e: MouseEvent) => {
-      Modal(descriptionHTML, e.clientX, e.clientY, { borderColor })
+      Modal(descriptionHTML, e.clientX, e.clientY, { borderColor }, undefined, img)
     })
     img.addEventListener('focus', () => {
       const elm = img.getBoundingClientRect()
-      Modal(descriptionHTML, elm.x, elm.y + elm.height / 2, { borderColor })
+      Modal(descriptionHTML, elm.x, elm.y + elm.height / 2, { borderColor }, undefined, img)
     })
     img.addEventListener('mouseout', CloseModal)
     img.addEventListener('blur', CloseModal)
     return
   }
 
+  makeKeyboardClickable(img)
   img.addEventListener('click', (event: MouseEvent) => {
     Modal(
       () => createAchievementDetailsModalHTML(img.src, label, descriptionHTML()),
@@ -3625,7 +3627,7 @@ export const generateAchievementHTMLs = memoize(() => {
     const img = document.createElement('img')
     img.id = ungroupedAchievementElementIds[ungrouped]
     img.src = `Pictures/Achievements/Ungrouped/${capitalize(ungroupedAchievements[ungrouped].key)}.png`
-    img.alt = ''
+    img.alt = i18next.t(`achievements.descriptions.${ungroupedAchievements[ungrouped].id}`)
     img.style.cursor = 'pointer'
     img.tabIndex = 0
 

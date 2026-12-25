@@ -360,6 +360,10 @@ export class SingularityChallenge {
   public updateIconHTML (): void {
     const color = player.singularityChallenges[this.HTMLTag].enabled ? 'var(--orchid-background-color)' : ''
     DOMCacheGetOrSet(this.HTMLTag).style.backgroundColor = color
+    DOMCacheGetOrSet(this.HTMLTag).setAttribute(
+      'aria-pressed',
+      `${player.singularityChallenges[this.HTMLTag].enabled}`
+    )
   }
 
   public get rewardAP () {

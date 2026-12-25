@@ -2512,6 +2512,7 @@ export const setLastBlueberryLoadout = (n: number) => {
 
   for (let i = 1; i <= 16; i++) {
     DOMCacheGetOrSet(`blueberryLoadout${i}`).classList.toggle('activeBlueberryLoadout', i === n)
+    DOMCacheGetOrSet(`blueberryLoadout${i}`).setAttribute('aria-pressed', `${i === n}`)
   }
 }
 

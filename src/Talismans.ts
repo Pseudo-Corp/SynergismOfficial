@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { makeKeyboardClickable } from './Accessibility'
 import {
   achievementPoints,
   awardUngroupedAchievement,
@@ -1562,6 +1563,8 @@ export const generateWebLeftTalismanHTML = () => {
 
     const talismanShardContainer = document.createElement('div')
     talismanShardContainer.className = 'talismanShardContainer'
+    talismanShardContainer.setAttribute('role', 'group')
+    talismanShardContainer.setAttribute('i18n-aria-label', `general.resources.${data.i18n}`)
 
     const talismanShardIcon = document.createElement('img')
     talismanShardIcon.className = 'talismanShardIcon'
@@ -1637,17 +1640,21 @@ export const generateWebCenterTalismansHTML = () => {
 
     const talismansIcon = document.createElement('img')
     talismansIcon.id = `${key}Talisman`
-    talismansIcon.alt = `${key} Talisman`
+    talismansIcon.setAttribute('i18n', `runes.talismans.${key}.name`)
     talismansIcon.src = `Pictures/Talismans/${key.charAt(0).toUpperCase() + key.slice(1)}.png`
     talismansIcon.loading = 'lazy'
 
-    talismansIcon.addEventListener(
-      'mouseover',
-      () => {
-        talismanToStringHTML(key)
-        talismanRarityInfo(key)
-      }
-    )
+    talismansDivIndividual.setAttribute('role', 'group')
+    talismansDivIndividual.setAttribute('aria-labelledby', talismansIcon.id)
+
+    const showTalismanInfo = () => {
+      talismanToStringHTML(key)
+      talismanRarityInfo(key)
+    }
+    makeKeyboardClickable(talismansIcon)
+    talismansIcon.addEventListener('mouseover', showTalismanInfo)
+    talismansIcon.addEventListener('focus', showTalismanInfo)
+    talismansIcon.addEventListener('click', showTalismanInfo)
 
     talismanIconDivWrapper.appendChild(talismansIcon)
 
@@ -1676,6 +1683,7 @@ export const generateWebCenterTalismansHTML = () => {
       'mouseover',
       () => updateTalismanCostHTML(key)
     )
+    talismansLevelUpButton.addEventListener('focus', () => updateTalismanCostHTML(key))
 
     talismansDivIndividual.appendChild(talismansLevelUpButton)
 
@@ -1695,6 +1703,7 @@ export const generateWebCenterTalismansHTML = () => {
       'mouseover',
       () => updateTalismanCostHTML(key)
     )
+    talismansLevelUpButton2.addEventListener('focus', () => updateTalismanCostHTML(key))
 
     talismansDivIndividual.appendChild(talismansLevelUpButton2)
 
@@ -1714,6 +1723,7 @@ export const generateWebCenterTalismansHTML = () => {
       'mouseover',
       () => updateTalismanCostHTML(key)
     )
+    talismansLevelUpButton3.addEventListener('focus', () => updateTalismanCostHTML(key))
 
     talismansDivIndividual.appendChild(talismansLevelUpButton3)
 
@@ -1960,6 +1970,7 @@ export const generateWebRightTalismansHTML = () => {
     cell.appendChild(img)
     row.appendChild(cell)
 
+    makeKeyboardClickable(img)
     img.addEventListener('click', () => toggleTalismanBuy(talismanBuyPercents[i]))
   }
 
@@ -2045,6 +2056,7 @@ export const generateMobileTopTalismansHTML = () => {
     cell.appendChild(img)
     row.appendChild(cell)
 
+    makeKeyboardClickable(img)
     img.addEventListener('click', () => toggleTalismanBuy(talismanBuyPercents[i]))
   }
 
@@ -2063,6 +2075,8 @@ export const generateMobileTopTalismansHTML = () => {
 
     const container = document.createElement('div')
     container.className = 'mobileTalismanShardContainer'
+    container.setAttribute('role', 'group')
+    container.setAttribute('i18n-aria-label', `general.resources.${data.i18n}`)
     container.style.border = `2px solid ${data.color}`
 
     const iconAndQuantity = document.createElement('div')
@@ -2095,6 +2109,7 @@ export const generateMobileTopTalismansHTML = () => {
 
     const offeringIcon = document.createElement('img')
     offeringIcon.src = 'Pictures/Default/Offering.png'
+    offeringIcon.setAttribute('i18n', 'general.resources.offering')
     offeringIcon.height = 16
     offeringIcon.width = 16
     toBuyCostOfferingContainer.appendChild(offeringIcon)
@@ -2112,6 +2127,7 @@ export const generateMobileTopTalismansHTML = () => {
 
     const obtainiumIcon = document.createElement('img')
     obtainiumIcon.src = 'Pictures/Default/Obtainium.png'
+    obtainiumIcon.setAttribute('i18n', 'general.resources.obtainium')
     obtainiumIcon.height = 16
     obtainiumIcon.width = 16
     toBuyCostObtainiumContainer.appendChild(obtainiumIcon)
@@ -2174,6 +2190,8 @@ export const generateMobileMainTalismansHTML = () => {
     const talisman = document.createElement('div')
     talisman.className = 'mobileTalismanContainer'
     talisman.id = `${key}TalismanContainer`
+    talisman.setAttribute('role', 'group')
+    talisman.setAttribute('aria-labelledby', `${key}Talisman`)
     talisman.style.border = '2px solid var(--white-color)'
     talisman.style.borderRadius = '8px'
     talisman.style.margin = '2px'
@@ -2183,7 +2201,7 @@ export const generateMobileMainTalismansHTML = () => {
 
     const talismansIcon = document.createElement('img')
     talismansIcon.id = `${key}Talisman`
-    talismansIcon.alt = `${key} Talisman`
+    talismansIcon.setAttribute('i18n', `runes.talismans.${key}.name`)
     talismansIcon.src = `Pictures/Talismans/${key.charAt(0).toUpperCase() + key.slice(1)}.png`
     talismansIcon.width = 32
     talismansIcon.height = 32
@@ -2424,9 +2442,13 @@ export const updateTalismanCostDisplay = (
 
 export const toggleTalismanBuy = (i = player.buyTalismanShardPercent) => {
   DOMCacheGetOrSet('talismanTen').style.backgroundColor = ''
+  DOMCacheGetOrSet('talismanTen').setAttribute('aria-pressed', 'false')
   DOMCacheGetOrSet('talismanTwentyFive').style.backgroundColor = ''
+  DOMCacheGetOrSet('talismanTwentyFive').setAttribute('aria-pressed', 'false')
   DOMCacheGetOrSet('talismanFifty').style.backgroundColor = ''
+  DOMCacheGetOrSet('talismanFifty').setAttribute('aria-pressed', 'false')
   DOMCacheGetOrSet('talismanHundred').style.backgroundColor = ''
+  DOMCacheGetOrSet('talismanHundred').setAttribute('aria-pressed', 'false')
   player.buyTalismanShardPercent = i
   let x = 'Ten'
   if (i === 25) {
@@ -2440,6 +2462,7 @@ export const toggleTalismanBuy = (i = player.buyTalismanShardPercent) => {
   }
 
   DOMCacheGetOrSet(`talisman${x}`).style.backgroundColor = 'var(--green-background-color)'
+  DOMCacheGetOrSet(`talisman${x}`).setAttribute('aria-pressed', 'true')
 }
 
 export const updateTalismanInventory = () => {

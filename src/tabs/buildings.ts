@@ -50,8 +50,9 @@ const renderBuildingDesktop = (b: Building): string => {
   return `<div${wrapper}>`
     + `<img${imgClass} id="${b.imgId}" alt="${b.imgAlt}" src="${b.imgSrc}" loading="lazy">`
     + `<span class="${descClass}"${descStyle}><span class="fitText" id="${b.descId}"></span></span>`
-    + `<button class="${buyClass}" id="${b.buyId}"><span class="fitText" id="${costIdOf(b.buyId)}"></span></button>`
-    + `<button class="${toggleClass}" id="${b.toggleId}"${toggleIdAttr}></button>`
+    + `<button class="${buyClass}" id="${b.buyId}" aria-labelledby="${b.descId} ${b.buyId}" aria-describedby="${b.statsId}">`
+    + `<span class="fitText" id="${costIdOf(b.buyId)}"></span></button>`
+    + `<button class="${toggleClass}" id="${b.toggleId}" aria-labelledby="${b.descId} ${b.toggleId}"${toggleIdAttr}></button>`
     + `<span class="${statsClass}"${statsStyle}><span${statsTextClass} id="${b.statsId}"></span></span>`
     + '</div>'
 }
@@ -72,16 +73,17 @@ const renderBuildingMobile = (b: Building): string => {
   const statsStyle = b.statsStyle ? ` style="${b.statsStyle}"` : ''
   const costClass = joinClasses(b.buyExtraClass, 'cost', 'fitText')
   const buyLabel = i18next.t('buildings.buy')
+  const costId = costIdOf(b.buyId)
 
   return `<div${wrapper}>`
     + `<img${imgClass} id="${b.imgId}" alt="${b.imgAlt}" src="${b.imgSrc}" loading="lazy">`
     + '<div class="textStack">'
     + `<span class="${descClass}"${descStyle}><span class="fitText" id="${b.descId}"></span></span>`
-    + `<span class="${costClass}" id="${costIdOf(b.buyId)}"></span>`
+    + `<span class="${costClass}" id="${costId}"></span>`
     + `<span class="${statsClass}"${statsStyle}><span${statsTextClass} id="${b.statsId}"></span></span>`
     + '</div>'
-    + `<button class="${buyClass}" id="${b.buyId}">${buyLabel}</button>`
-    + `<button class="${toggleClass}" id="${b.toggleId}"${toggleIdAttr}></button>`
+    + `<button class="${buyClass}" id="${b.buyId}" aria-labelledby="${b.descId} ${b.buyId} ${costId}" aria-describedby="${b.statsId}">${buyLabel}</button>`
+    + `<button class="${toggleClass}" id="${b.toggleId}" aria-labelledby="${b.descId} ${b.toggleId}"${toggleIdAttr}></button>`
     + '</div>'
 }
 

@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { makeKeyboardClickable } from './Accessibility'
 import { AchievementGroup, awardAchievementGroup } from './Achievements'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import { inheritanceTokens, singularityBonusTokenMult } from './Calculate'
@@ -320,6 +321,7 @@ const campaignTokenRewardUnlocked = (value: CampaignTokenRewardDisplay) => {
 
 const registerCampaignTokenRewardModal = (icon: HTMLElement, html: () => string, borderColor: string) => {
   if (isMobile) {
+    makeKeyboardClickable(icon)
     icon.addEventListener('click', (event) => {
       Modal(html, event.clientX, event.clientY, { borderColor }, MEDIUM_MODAL_UPDATE_TICK, icon)
     })
@@ -330,6 +332,12 @@ const registerCampaignTokenRewardModal = (icon: HTMLElement, html: () => string,
     Modal(html, event.clientX, event.clientY, { borderColor }, MEDIUM_MODAL_UPDATE_TICK, icon)
   })
   icon.addEventListener('mouseout', CloseModal)
+  icon.tabIndex = 0
+  icon.addEventListener('focus', () => {
+    const rect = icon.getBoundingClientRect()
+    Modal(html, rect.x, rect.y + rect.height / 2, { borderColor }, MEDIUM_MODAL_UPDATE_TICK, icon)
+  })
+  icon.addEventListener('blur', CloseModal)
 }
 
 const campaignTokenRewardSumTexts = () => {

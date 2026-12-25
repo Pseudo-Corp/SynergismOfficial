@@ -211,7 +211,7 @@ import { createDefaultHeaderLayout } from './HeaderLayoutDefaults'
 import { renderHeaderLayout } from './HeaderModules'
 import { defaultHepteractValues, setAutomaticHepteractTexts, toggleAutoBuyOrbs, toggleAutoWarp } from './Hepteracts'
 import { disableHotkeys } from './Hotkeys'
-import { init as i18nInit } from './i18n'
+import { init as i18nInit, translateHTML } from './i18n'
 import { generateLevelMilestoneHTMLS, generateLevelRewardHTMLs, getLevelMilestone } from './Levels'
 import { claimLink, handleLogin, resumePendingTimeSkips } from './Login'
 import { initializeAnnouncements } from './Messages'
@@ -4403,6 +4403,7 @@ window.addEventListener('load', async () => {
   generateAchievementHTMLs()
   generateLevelRewardHTMLs()
   generateLevelMilestoneHTMLS()
+  translateHTML()
 
   // Dynamic Fit certain lines
   createFitties()

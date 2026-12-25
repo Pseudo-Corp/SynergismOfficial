@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { announce } from './Accessibility'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import {
   calculateDailyWarpQuarkMultiplier,
@@ -423,13 +424,14 @@ const createFamilyRow = (family: ShopFamilyData) => {
 
   const familyButton = document.createElement('button')
   familyButton.type = 'button'
+  familyButton.id = `shopFamilyButton-${family.id}`
   familyButton.className = 'shopFamilyButton'
 
   const icon = document.createElement('img')
   icon.id = `shopFamilyRowIcon-${family.id}`
   icon.className = 'shopFamilyRowIcon'
   icon.src = family.tiers[0].icon
-  icon.alt = family.tiers[0].key
+  icon.alt = ''
   icon.loading = 'lazy'
 
   const info = document.createElement('span')
@@ -485,7 +487,7 @@ const createTierChip = (tier: ShopTierData) => {
   const icon = document.createElement('img')
   icon.id = tier.key
   icon.src = tier.icon
-  icon.alt = tier.key
+  icon.alt = shopUpgrades[tier.key].name()
   icon.loading = 'lazy'
 
   const level = document.createElement('span')
@@ -578,6 +580,16 @@ export const generateShopTabHTML = () => {
     }
   }
   DOMCacheGetOrSet('shopDetailBuy').addEventListener('pointerdown', () => buyShopUpgrades(selectedTier))
+  DOMCacheGetOrSet('shopDetailBuy').addEventListener('click', async (event) => {
+    if (event.detail === 0) {
+      await buyShopUpgrades(selectedTier)
+      updateShopTab()
+      announce(DOMCacheGetOrSet('shopDetailLevel').innerHTML)
+      if (DOMCacheGetOrSet('shopDetailBuy').hidden) {
+        DOMCacheGetOrSet(`shopTierChip-${selectedTier}`).focus()
+      }
+    }
+  })
   selectShopFamily(shopSections[0].families[0])
 
   for (const key of quarkSourceKeys) {
@@ -718,6 +730,7 @@ const updateShopDetail = () => {
           continue
         }
         chip.classList.toggle('shopTierSelected', tier.key === selectedTier)
+        chip.setAttribute('aria-pressed', `${tier.key === selectedTier}`)
         chip.classList.toggle('shopTierMaxed', tierMaxed(tier.key))
         chip.classList.toggle('shopTestingOnly', TESTING && !shopUpgrades[tier.key].isUnlocked())
         const levelText = shopUpgrades[tier.key].maxLevel === 1
@@ -784,6 +797,7 @@ export const updateShopTab = () => {
         selectedVisible = true
       }
       row.classList.toggle('shopFamilySelected', family === selectedFamily)
+      DOMCacheGetOrSet(`shopFamilyButton-${family.id}`).setAttribute('aria-pressed', `${family === selectedFamily}`)
 
       const frontier = family.tiers.find((tier) => tierAvailable(tier.key) && !tierMaxed(tier.key))
       const cost = DOMCacheGetOrSet(`shopFamilyRowCost-${family.id}`)

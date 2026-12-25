@@ -9,6 +9,7 @@ import { Globals as G } from './Variables'
 
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { announce, makeKeyboardClickable } from './Accessibility'
 import { AchievementGroup, awardAchievementGroup, getAchievementReward, updateProgressiveCache } from './Achievements'
 import { getAmbrosiaUpgradeEffects } from './BlueberryUpgrades'
 import { DOMCacheGetOrSet } from './Cache/DOM'
@@ -1269,16 +1270,25 @@ export const generateWebRunesHTML = () => {
         Modal(() => focusedRuneHTML(rune), e.clientX, e.clientY, { borderColor: runes[rune].runeHTMLStyle.borderColor })
       }
     )
-    runesDiv.addEventListener('focus', () => {
+    runesDiv.setAttribute('role', 'group')
+    runesDiv.setAttribute('aria-labelledby', `${key}RuneName`)
+    runesDiv.addEventListener('focusin', (event) => {
       const element = DOMCacheGetOrSet(`${key}Rune`)
       const elmRect = element.getBoundingClientRect()
-      Modal(() => focusedRuneHTML(rune), elmRect.x, elmRect.y + elmRect.height / 2, {
-        borderColor: runes[rune].runeHTMLStyle.borderColor
-      })
+      Modal(
+        () => focusedRuneHTML(rune),
+        elmRect.x,
+        elmRect.y + elmRect.height / 2,
+        { borderColor: runes[rune].runeHTMLStyle.borderColor },
+        undefined,
+        event.target as HTMLElement
+      )
     })
+    runesDiv.addEventListener('focusout', CloseModal)
     runesDiv.addEventListener('mouseout', CloseModal)
 
     const runeName = document.createElement('p')
+    runeName.id = `${key}RuneName`
     runeName.className = 'runeTypeElement'
     runeName.setAttribute('i18n', `runes.${key}.name`)
     runeName.innerHTML = i18next.t(`runes.${key}.name`)
@@ -1288,7 +1298,8 @@ export const generateWebRunesHTML = () => {
     const runeIcon = document.createElement('img')
     runeIcon.className = 'runeImage'
     runeIcon.id = `${key}Rune`
-    runeIcon.alt = `${key} Rune`
+    runeIcon.setAttribute('i18n-aria-label', `runes.${key}.name`)
+    makeKeyboardClickable(runeIcon)
     runeIcon.src = `Pictures/Runes/${key.charAt(0).toUpperCase() + key.slice(1)}.png`
     runeIcon.loading = 'lazy'
     runeIcon.addEventListener('click', () => toggleAutoSacrificeRune(rune))
@@ -1321,7 +1332,12 @@ export const generateWebRunesHTML = () => {
     sacrificeButton.id = `${key}RuneSacrifice`
     sacrificeButton.setAttribute('i18n', 'general.sacrificeCapital')
     sacrificeButton.textContent = i18next.t('general.sacrificeCapital')
-    sacrificeButton.addEventListener('click', () => sacrificeOfferings(rune, player.offerings))
+    sacrificeButton.addEventListener('click', (event) => {
+      sacrificeOfferings(rune, player.offerings)
+      if (event.detail === 0) {
+        announce(focusedRuneHTML(rune))
+      }
+    })
 
     runesDiv.appendChild(sacrificeButton)
     runesDiv.appendChild(
@@ -1344,13 +1360,21 @@ export const generateWebRunesHTML = () => {
         Modal(() => focusedRuneLockedHTML(rune), e.clientX, e.clientY, { borderColor: 'var(--gray-color)' })
       }
     )
+    lockedRunesDiv.setAttribute('role', 'group')
+    lockedRunesDiv.setAttribute('i18n-aria-label', 'runes.lockedRune')
+    lockedRunesDiv.tabIndex = 0
     lockedRunesDiv.addEventListener('focus', () => {
-      const element = DOMCacheGetOrSet(`${key}RuneLockedContainer`)
-      const elmRect = element.getBoundingClientRect()
-      Modal(() => focusedRuneLockedHTML(rune), elmRect.x, elmRect.y + elmRect.height / 2, {
-        borderColor: 'var(--gray-color)'
-      })
+      const elmRect = lockedRunesDiv.getBoundingClientRect()
+      Modal(
+        () => focusedRuneLockedHTML(rune),
+        elmRect.x,
+        elmRect.y + elmRect.height / 2,
+        { borderColor: 'var(--gray-color)' },
+        undefined,
+        lockedRunesDiv
+      )
     })
+    lockedRunesDiv.addEventListener('blur', CloseModal)
     lockedRunesDiv.addEventListener('mouseout', CloseModal)
 
     const lockedRuneName = document.createElement('p')
@@ -1363,7 +1387,7 @@ export const generateWebRunesHTML = () => {
     const lockedRuneIcon = document.createElement('img')
     lockedRuneIcon.className = 'runeImage runeImageLocked'
     lockedRuneIcon.id = `${key}RuneLocked`
-    lockedRuneIcon.alt = `${key} Rune - Locked`
+    lockedRuneIcon.alt = ''
     lockedRuneIcon.src = `Pictures/Runes/${key.charAt(0).toUpperCase() + key.slice(1)}.png`
     lockedRuneIcon.loading = 'lazy'
 
@@ -1394,14 +1418,19 @@ export const generateMobileRunesHTML = () => {
     runeIcon.height = 32 // make smaller on mobile versions
     runeIcon.width = 32
     runeIcon.id = `${key}Rune`
-    runeIcon.alt = `${key} Rune`
+    runeIcon.setAttribute('i18n-aria-label', `runes.${key}.name`)
+    makeKeyboardClickable(runeIcon)
     runeIcon.src = `Pictures/Runes/${key.charAt(0).toUpperCase() + key.slice(1)}.png`
     runeIcon.loading = 'lazy'
     runeIcon.addEventListener('click', () => toggleAutoSacrificeRune(rune))
 
     topRow.appendChild(runeIcon)
 
+    runesDiv.setAttribute('role', 'group')
+    runesDiv.setAttribute('aria-labelledby', `${key}RuneName`)
+
     const runeName = document.createElement('p')
+    runeName.id = `${key}RuneName`
     runeName.className = 'runeTypeElementMobile'
     runeName.setAttribute('i18n', `runes.${key}.name`)
     runeName.innerHTML = i18next.t(`runes.${key}.name`)
@@ -1482,7 +1511,7 @@ export const generateMobileRunesHTML = () => {
     const lockedRuneIcon = document.createElement('img')
     lockedRuneIcon.className = 'runeImage runeImageLocked'
     lockedRuneIcon.id = `${key}RuneLocked`
-    lockedRuneIcon.alt = `${key} Rune - Locked`
+    lockedRuneIcon.alt = ''
     lockedRuneIcon.src = `Pictures/Runes/${key.charAt(0).toUpperCase() + key.slice(1)}.png`
     lockedRuneIcon.height = 32
     lockedRuneIcon.width = 32

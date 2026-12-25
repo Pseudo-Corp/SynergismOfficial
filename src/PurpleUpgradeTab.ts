@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { announce, closeDialog, openDialog } from './Accessibility'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import {
   buyPurpleReactorUpgradeLevel,
@@ -257,13 +258,19 @@ export const setPurpleReactorPopupMode = (mode: PurpleReactorPopupMode) => {
   container.hidden = !popupOpen
   container.classList.toggle('purpleSynthesisOpen', synthesisOpen)
   DOMCacheGetOrSet('purpleUpgradeContainer').hidden = !upgradesOpen
-  DOMCacheGetOrSet('purpleSynthesisContainer').hidden = !synthesisOpen
+  const synthesis = DOMCacheGetOrSet('purpleSynthesisContainer')
+  synthesis.hidden = !synthesisOpen
 
   const upgradeToggle = DOMCacheGetOrSet('purpleUpgradeToggle')
   upgradeToggle.setAttribute('aria-expanded', `${upgradesOpen}`)
 
   const synthesisToggle = DOMCacheGetOrSet('purpleSynthesisToggle')
   synthesisToggle.setAttribute('aria-expanded', `${synthesisOpen}`)
+  if (synthesisOpen) {
+    openDialog(synthesis, DOMCacheGetOrSet('purpleSynthesisClose'), synthesisToggle)
+  } else {
+    closeDialog(synthesis)
+  }
 
   DOMCacheGetOrSet('purpleReactantContainers').classList.toggle('purplePopupOpen', popupOpen)
 
@@ -405,8 +412,17 @@ export const generatePurpleUpgradeTabHTML = () => {
   }
 
   for (const { id, amount } of purpleUpgradePurchaseButtons) {
-    DOMCacheGetOrSet(id).addEventListener('click', () => {
-      void buySelectedUpgrade(amount)
+    const button = DOMCacheGetOrSet(id) as HTMLButtonElement
+    button.addEventListener('click', async (event) => {
+      await buySelectedUpgrade(amount)
+      if (event.detail === 0) {
+        updatePurpleUpgradeTab()
+        const chip = DOMCacheGetOrSet(`purpleUpgradeTierChip-${selectedTier}`)
+        announce(chip.getAttribute('aria-label')!)
+        if (button.hidden || button.disabled) {
+          chip.focus()
+        }
+      }
     })
   }
   DOMCacheGetOrSet('purpleUpgradeToggle').addEventListener('click', () => {

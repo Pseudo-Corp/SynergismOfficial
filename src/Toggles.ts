@@ -191,7 +191,9 @@ export const toggleChallenges = (
 export const toggleBuyAmount = (quantity: BuildingBuyAmount, type: typeof buyAmountTypes[number]) => {
   player[buyAmountPlayerKeys[type]] = quantity
   DOMCacheGetOrSet(`${type}one`).style.backgroundColor = quantity === 1 ? 'var(--green-background-color)' : ''
+  DOMCacheGetOrSet(`${type}one`).setAttribute('aria-pressed', `${quantity === 1}`)
   DOMCacheGetOrSet(`${type}max`).style.backgroundColor = quantity === 'max' ? 'var(--green-background-color)' : ''
+  DOMCacheGetOrSet(`${type}max`).setAttribute('aria-pressed', `${quantity === 'max'}`)
 }
 
 export type upgradeAutos = 'coin' | 'prestige' | 'transcend' | 'generators' | 'reincarnate'
@@ -392,6 +394,7 @@ const updateAutoSacrificeRuneHighlight = () => {
     DOMCacheGetOrSet(`${runes[rune].key}Rune`).style.backgroundColor = player.autoSacrificeRune === rune
       ? 'var(--orange-background-color)'
       : ''
+    DOMCacheGetOrSet(`${runes[rune].key}Rune`).setAttribute('aria-pressed', `${player.autoSacrificeRune === rune}`)
   }
 }
 

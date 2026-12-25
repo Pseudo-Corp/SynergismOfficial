@@ -144,6 +144,7 @@ const updateMessagesNotificationBadge = () => {
   if (!badge) {
     // Create the badge if it doesn't exist
     badge = document.createElement('span')
+    badge.id = 'unreadMessageCount'
     badge.className = 'messages-notification-badge'
     badge.style.cssText = `
       background-color: var(--hex-fa3e3e-background-color);
@@ -165,8 +166,12 @@ const updateMessagesNotificationBadge = () => {
   const messageCount = unreadMessages.length
   if (messageCount > 0) {
     badge.textContent = messageCount.toString()
+    if (messagesSubtabButton.hasAttribute('aria-label')) {
+      messagesSubtabButton.setAttribute('aria-labelledby', `${messagesSubtabButton.id} ${badge.id}`)
+    }
     badge.style.display = 'block'
   } else {
+    messagesSubtabButton.removeAttribute('aria-labelledby')
     badge.style.display = 'none'
   }
 }

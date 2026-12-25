@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { makeKeyboardClickable } from './Accessibility'
 import { achievementLevel } from './Achievements'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import { format, formatAsPercentIncrease, player } from './Synergism'
@@ -292,17 +293,18 @@ const registerLevelDetailsModal = (
 ) => {
   if (!isMobile) {
     img.addEventListener('mousemove', (event: MouseEvent) => {
-      Modal(detailsHTML, event.clientX, event.clientY, { borderColor })
+      Modal(detailsHTML, event.clientX, event.clientY, { borderColor }, undefined, img)
     })
     img.addEventListener('focus', () => {
       const rect = img.getBoundingClientRect()
-      Modal(detailsHTML, rect.x, rect.y + rect.height / 2, { borderColor })
+      Modal(detailsHTML, rect.x, rect.y + rect.height / 2, { borderColor }, undefined, img)
     })
     img.addEventListener('mouseout', CloseModal)
     img.addEventListener('blur', CloseModal)
     return
   }
 
+  makeKeyboardClickable(img)
   img.addEventListener('click', (event: MouseEvent) => {
     Modal(
       () =>

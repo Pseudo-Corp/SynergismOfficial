@@ -1,5 +1,6 @@
 import i18next from 'i18next'
 import * as z from 'zod'
+import { makeKeyboardClickable } from '../Accessibility'
 import { DOMCacheGetOrSet } from '../Cache/DOM'
 import { type PseudoCoinUpgradeNames, updatePCoinCache } from '../PseudoCoinUpgrades'
 import { Alert } from '../UpdateHTML'
@@ -198,6 +199,7 @@ function renderUpgradeGrid () {
 
   const upgradesInGrid = tab.querySelectorAll<HTMLElement>('#upgradeGrid > div[data-id]')
   upgradesInGrid.forEach((element) => {
+    makeKeyboardClickable(element)
     element.addEventListener('click', (e) => {
       const upgradeId = Number((e.target as HTMLElement).closest('div')?.getAttribute('data-id'))
 
@@ -212,8 +214,12 @@ function renderUpgradeGrid () {
       }
 
       // Setting an active class here turns the border white due to a CSS rule
-      upgradesInGrid.forEach((u) => u.classList.remove('active'))
+      upgradesInGrid.forEach((u) => {
+        u.classList.remove('active')
+        u.setAttribute('aria-pressed', 'false')
+      })
       element.classList.add('active')
+      element.setAttribute('aria-pressed', 'true')
     })
   })
 
@@ -221,7 +227,9 @@ function renderUpgradeGrid () {
 
   if (activeUpgrade) {
     setActiveUpgrade(activeUpgrade)
-    tab.querySelector(`#upgradeGrid > div[data-id="${activeUpgrade.upgradeId}"]`)!.classList.add('active')
+    const activeElement = tab.querySelector(`#upgradeGrid > div[data-id="${activeUpgrade.upgradeId}"]`)!
+    activeElement.classList.add('active')
+    activeElement.setAttribute('aria-pressed', 'true')
   }
 }
 

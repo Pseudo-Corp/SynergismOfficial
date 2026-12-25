@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { closeDialog, makeKeyboardClickable, openDialog } from './Accessibility'
 import {
   affectsCorruptions,
   ascensionChallenges,
@@ -1114,14 +1115,20 @@ const openEditor = (index: number | null) => {
   renderEditor()
   const dialog = DOMCacheGetOrSet('autoAscendRuleEditor')
   dialog.hidden = false
-  dialog.focus()
+  openDialog(dialog)
 }
 
 const closeEditor = () => {
   closeSelectMenu()
+  const add = DOMCacheGetOrSet('autoAscendAddRule') as HTMLButtonElement
+  const editIndex = draft?.index ?? (add.disabled ? autoAscendRules.list.length - 1 : null)
+  const edit = editIndex === null
+    ? null
+    : DOMCacheGetOrSet('autoAscendRuleList').children[editIndex]?.querySelector<HTMLElement>('.autoAscendEdit')
   draft = null
-  DOMCacheGetOrSet('autoAscendRuleEditor').hidden = true
-  DOMCacheGetOrSet('autoAscendAddRule').focus()
+  const dialog = DOMCacheGetOrSet('autoAscendRuleEditor')
+  dialog.hidden = true
+  closeDialog(dialog, edit ?? add)
 }
 
 const showEditorError = (key: string) => {
@@ -1161,8 +1168,8 @@ const saveDraft = () => {
     autoAscendRules.replace(draft.index, rule)
   }
 
-  closeEditor()
   renderAutoAscendRules()
+  closeEditor()
 }
 
 const moveRule = (index: number, delta: number) => {
@@ -1172,17 +1179,27 @@ const moveRule = (index: number, delta: number) => {
   }
   autoAscendRules.move(index, target)
   renderAutoAscendRules()
+  const row = DOMCacheGetOrSet('autoAscendRuleList').children[target]
+  const move = row.querySelector<HTMLButtonElement>(
+    delta < 0 ? '.autoAscendMoveUp:enabled' : '.autoAscendMoveDown:enabled'
+  )
+  ;(move ?? row.querySelector<HTMLElement>('.autoAscendEdit'))?.focus()
 }
 
 const toggleRule = (index: number) => {
   autoAscendRules.setDisabled(index, !autoAscendRules.list[index].disabled)
   CloseModal()
   renderAutoAscendRules()
+  DOMCacheGetOrSet('autoAscendRuleList').children[index].querySelector<HTMLButtonElement>('.autoAscendRuleState')
+    ?.focus()
 }
 
 const deleteRule = (index: number) => {
   autoAscendRules.remove(index)
   renderAutoAscendRules()
+  const next = DOMCacheGetOrSet('autoAscendRuleList').children[Math.min(index, autoAscendRules.list.length - 1)]
+  const edit = next?.querySelector<HTMLElement>('.autoAscendEdit')
+  ;(edit ?? DOMCacheGetOrSet('autoAscendAddRule')).focus()
 }
 
 const ruleDisplayName = (rule: AutoAscendRule, index: number) =>
@@ -1261,6 +1278,7 @@ const registerRuleModal = (element: HTMLElement, rule: AutoAscendRule, index: nu
   }
 
   if (isMobile) {
+    makeKeyboardClickable(element)
     element.addEventListener('click', (event) => {
       event.stopPropagation()
       Modal(
@@ -1279,12 +1297,26 @@ const registerRuleModal = (element: HTMLElement, rule: AutoAscendRule, index: nu
     Modal(html, event.clientX, event.clientY, { borderColor: 'var(--orange-color)' }, MEDIUM_MODAL_UPDATE_TICK, element)
   })
   element.addEventListener('mouseout', CloseModal)
+  element.tabIndex = 0
+  element.addEventListener('focus', () => {
+    const rect = element.getBoundingClientRect()
+    Modal(
+      html,
+      rect.x,
+      rect.y + rect.height / 2,
+      { borderColor: 'var(--orange-color)' },
+      MEDIUM_MODAL_UPDATE_TICK,
+      element
+    )
+  })
+  element.addEventListener('blur', CloseModal)
 }
 
 const renderRuleItem = (rule: AutoAscendRule, index: number, total: number) => {
   const item = createElement('li', rule.disabled ? 'autoAscendRuleItem autoAscendRuleDisabled' : 'autoAscendRuleItem')
   item.addEventListener('click', () => toggleRule(index))
   const name = createElement('span', 'autoAscendRuleName', ruleDisplayName(rule, index))
+  name.id = `autoAscendRuleName${index}`
   name.setAttribute('aria-description', describeRule(rule))
   registerRuleModal(name, rule, index)
   const state = createElement(
@@ -1293,8 +1325,9 @@ const renderRuleItem = (rule: AutoAscendRule, index: number, total: number) => {
     i18next.t(`${uiKey}.${rule.disabled ? 'ruleOff' : 'ruleOn'}`)
   )
   state.type = 'button'
+  state.id = `autoAscendRuleState${index}`
   state.setAttribute('aria-pressed', String(!rule.disabled))
-  state.setAttribute('aria-label', ruleDisplayName(rule, index))
+  state.setAttribute('aria-labelledby', `${name.id} ${state.id}`)
   item.append(
     createElement('span', 'autoAscendRuleNumber', `${index + 1}.`),
     state,
@@ -1303,9 +1336,11 @@ const renderRuleItem = (rule: AutoAscendRule, index: number, total: number) => {
   )
 
   const actions = createElement('span', 'autoAscendRuleActions')
+  actions.setAttribute('role', 'group')
+  actions.setAttribute('aria-labelledby', name.id)
   actions.addEventListener('click', (event) => event.stopPropagation())
-  const up = createButton('↑', () => moveRule(index, -1))
-  const down = createButton('↓', () => moveRule(index, 1))
+  const up = createButton('↑', () => moveRule(index, -1), 'autoAscendButton autoAscendMoveUp')
+  const down = createButton('↓', () => moveRule(index, 1), 'autoAscendButton autoAscendMoveDown')
   up.disabled = index === 0
   down.disabled = index === total - 1
   up.setAttribute('aria-label', i18next.t(`${uiKey}.moveUp`))
@@ -1313,7 +1348,7 @@ const renderRuleItem = (rule: AutoAscendRule, index: number, total: number) => {
   actions.append(
     up,
     down,
-    createButton(i18next.t(`${uiKey}.edit`), () => openEditor(index)),
+    createButton(i18next.t(`${uiKey}.edit`), () => openEditor(index), 'autoAscendButton autoAscendEdit'),
     createButton(i18next.t(`${uiKey}.delete`), () => deleteRule(index), 'autoAscendButton autoAscendRemove')
   )
   item.append(actions)

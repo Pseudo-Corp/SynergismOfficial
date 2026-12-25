@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { announce, enableUpgradeGrid, makeKeyboardClickable } from './Accessibility'
 import { achievementPoints, getAchievementReward } from './Achievements'
 import { buyAutobuyers, buyGenerator } from './Automation'
 import { buyUpgrades, CoinBuilding, MythosBuilding } from './Buy'
@@ -521,11 +522,6 @@ const upgradeeffects = (i: number): string => {
 
 // TODO: How the fuck do you i18n this
 export const upgradeDescriptionHTML = (i: number) => {
-  // Hover-to-buy toggle.
-  if (player.toggles[9]) {
-    clickUpgrades(i, false)
-  }
-
   let descriptionText = i18next.t(`upgrades.descriptions.${i}`)
   let descColor = 'var(--white-color)'
   if (player.upgrades[i]) {
@@ -986,7 +982,9 @@ const addUpgradeReferenceHeaderIcon = (category: UpgradeCategories) => {
   icon.alt = label
   icon.title = label
   icon.setAttribute('aria-label', label)
+  makeKeyboardClickable(icon)
   icon.addEventListener('click', () => {
+    DOMCacheGetOrSet(data.ariaLabelledBy).focus({ preventScroll: true })
     DOMCacheGetOrSet(`upgrades${category}`).scrollIntoView({ behavior: 'smooth', block: 'start' })
   })
 
@@ -1001,13 +999,14 @@ const createUpgradeSectionTop = (category: UpgradeCategories) => {
   const img = document.createElement('img')
   img.style.border = `2px solid ${data.color}`
   img.classList.add('currency-icon')
-  img.setAttribute('aria-label', `${data.i18n} Upgrade Information`)
+  img.alt = ''
   img.src = `Pictures/Default/${data.mainIconName}.png`
   img.id = `upgrades${category}`
   img.loading = 'lazy'
   div.appendChild(img)
 
   const text = document.createElement('h3')
+  text.tabIndex = -1
   text.id = data.ariaLabelledBy
   text.style.color = data.color
   text.textContent = i18next.t(`upgrades.shopTitles.${data.i18n}`)
@@ -1025,7 +1024,7 @@ const createUpgradeSectionButtons = (category: UpgradeCategories) => {
 
   const buyAllBtn = document.createElement('button')
   buyAllBtn.classList.add('buyAllUpgradeButton')
-  buyAllBtn.setAttribute('i18n-label', `Buy all affordable upgrades in ${data.i18n} section`)
+  buyAllBtn.setAttribute('aria-describedby', data.ariaLabelledBy)
   buyAllBtn.style.border = '2px solid var(--green-color)'
   buyAllBtn.textContent = i18next.t('upgrades.buyAll')
 
@@ -1040,8 +1039,7 @@ const createUpgradeSectionButtons = (category: UpgradeCategories) => {
     if (data.autoToggleExtraClass !== undefined) {
       toggleAutoBtn.classList.add(data.autoToggleExtraClass)
     }
-    toggleAutoBtn.ariaPressed = 'true'
-    toggleAutoBtn.setAttribute('aria-label', `Toggle ${data.autoToggle} auto-upgrader`)
+    toggleAutoBtn.setAttribute('aria-describedby', data.ariaLabelledBy)
     toggleAutoBtn.style.border = '2px solid var(--green-color)'
 
     toggleAutoBtn.addEventListener('click', () => {
@@ -1070,21 +1068,45 @@ const createWebUpgradesTable = (category: UpgradeCategories) => {
         btn.classList.add(upgradeUnlockMap[id])
       }
       btn.id = `upg${id}`
-      btn.setAttribute('i18n-aria-label', i18next.t(`upgrades.descriptions.${id}`))
-      btn.addEventListener('click', () => clickUpgrades(id, false))
+      btn.setAttribute('i18n-aria-label', `upgrades.descriptions.${id}`)
+      btn.addEventListener('click', (event) => {
+        clickUpgrades(id, false)
+        if (event.detail === 0) {
+          announce(upgradeDescriptionHTML(id))
+        }
+      })
 
-      btn.addEventListener('mousemove', (e: MouseEvent) =>
+      btn.addEventListener('mousemove', (e: MouseEvent) => {
         Modal(
-          () => upgradeDescriptionHTML(id),
+          () => {
+            if (player.toggles[9] && btn.matches(':hover')) clickUpgrades(id, false)
+            return upgradeDescriptionHTML(id)
+          },
           e.clientX,
           e.clientY,
-          { borderColor: 'var(--gold-color)' }
-        ))
+          { borderColor: 'var(--gold-color)' },
+          undefined,
+          btn
+        )
+      })
       btn.addEventListener('mouseout', CloseModal)
+      btn.addEventListener('focus', () => {
+        const rect = btn.getBoundingClientRect()
+        Modal(
+          () => upgradeDescriptionHTML(id),
+          rect.x,
+          rect.y + rect.height / 2,
+          { borderColor: 'var(--gold-color)' },
+          undefined,
+          btn
+        )
+      })
+      btn.addEventListener('blur', CloseModal)
 
       const img = document.createElement('img')
       img.id = `upg${id}Image`
       img.src = spritePlaceholder
+      img.alt = ''
 
       btn.appendChild(img)
       columnElm.appendChild(btn)
@@ -1093,6 +1115,8 @@ const createWebUpgradesTable = (category: UpgradeCategories) => {
     table.appendChild(rowElm)
   }
 
+  table.setAttribute('aria-labelledby', data.ariaLabelledBy)
+  enableUpgradeGrid(table)
   return table
 }
 
@@ -1104,14 +1128,13 @@ const createMobileUpgradesDiv = (category: UpgradeCategories) => {
   div.classList.add('mobileUpgradeTabContainer')
   div.style.border = `2px solid ${data.color}`
 
-  data.upgradeIds.forEach((id) => {
+  for (const id of data.upgradeIds) {
     const elm = document.createElement('div')
     elm.id = `upg${id}`
     elm.classList.add('mobileUpgradeBox')
     if (upgradeUnlockMap[id] !== '') {
       elm.classList.add(upgradeUnlockMap[id])
     }
-    elm.setAttribute('i18n-aria-label', i18next.t(`upgrades.descriptions.${id}`))
     elm.addEventListener('click', () => {
       clickUpgrades(id, false)
       updateMobileUpgradeDescription(id)
@@ -1124,16 +1147,14 @@ const createMobileUpgradesDiv = (category: UpgradeCategories) => {
     const img = document.createElement('img')
     img.id = `upg${id}Image`
     img.src = spritePlaceholder
+    img.alt = ''
     img.style.backgroundColor = 'var(--black-background-color)'
     iconAndCostDiv.appendChild(img)
 
     const costButton = document.createElement('button')
     costButton.id = `upg${id}Cost`
-
-    costButton.addEventListener('click', () => {
-      clickUpgrades(id, false)
-      updateMobileUpgradeDescription(id)
-    })
+    costButton.setAttribute('aria-labelledby', `upg${id}Description upg${id}Cost`)
+    costButton.setAttribute('aria-describedby', `upg${id}Effect`)
 
     iconAndCostDiv.appendChild(costButton)
 
@@ -1153,8 +1174,10 @@ const createMobileUpgradesDiv = (category: UpgradeCategories) => {
     elm.appendChild(effectP)
 
     div.appendChild(elm)
-  })
+  }
 
+  div.setAttribute('aria-labelledby', data.ariaLabelledBy)
+  enableUpgradeGrid(div)
   return div
 }
 

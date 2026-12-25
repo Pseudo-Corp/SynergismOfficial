@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { closeDialog, openDialog } from './Accessibility'
 import { awardUngroupedAchievement, getAchievementReward, UngroupedAchievement } from './Achievements'
 import { getAmbrosiaUpgradeEffects } from './BlueberryUpgrades'
 import { DOMCacheGetOrSet } from './Cache/DOM'
@@ -783,16 +784,12 @@ const setExitOfflineVisible = (visible: boolean) => {
   const el = DOMCacheGetOrSet('exitOffline')
   el.style.visibility = visible ? 'visible' : 'hidden'
 
-  if (!visible) {
-    return
+  const container = DOMCacheGetOrSet('offlineContainer')
+  if (visible) {
+    openDialog(container, el)
+  } else {
+    closeDialog(container)
   }
-
-  setTimeout(() => {
-    // The dialog may already have been dismissed in the meantime
-    if (offlineDialogActive) {
-      el.focus()
-    }
-  }, 100)
 }
 
 let offlineQueue: Promise<void> = Promise.resolve()
@@ -1106,12 +1103,12 @@ const runOfflineProgress = async (forceTime: number, fromTips: boolean, generati
   // allow aesthetic offline progress
   if (offlineDialog) {
     offlineDialogActive = true
-    setExitOfflineVisible(true)
     DOMCacheGetOrSet('notificationStack').style.display = 'none'
     document.body.classList.remove('scrollbar')
     document.body.classList.add('loading')
     DOMCacheGetOrSet('offlineContainer').style.display = 'flex'
     DOMCacheGetOrSet('transparentBG').style.display = 'block'
+    setExitOfflineVisible(true)
   } else {
     exitOffline()
   }

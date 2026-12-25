@@ -432,7 +432,7 @@ export const addTimers = (input: TimerInput, time = 0, globalSpeedMult?: () => n
         if (player.autoPotionTimer >= effectiveOfferingThreshold) {
           const amountOfPotions = Math.round(
             (player.autoPotionTimer - (player.autoPotionTimer % effectiveOfferingThreshold))
-            / effectiveOfferingThreshold
+              / effectiveOfferingThreshold
           )
           player.autoPotionTimer %= effectiveOfferingThreshold
           useConsumable(
@@ -447,7 +447,7 @@ export const addTimers = (input: TimerInput, time = 0, globalSpeedMult?: () => n
         if (player.autoPotionTimerObtainium >= effectiveObtainiumThreshold) {
           const amountOfPotions = Math.round(
             (player.autoPotionTimerObtainium - (player.autoPotionTimerObtainium % effectiveObtainiumThreshold))
-            / effectiveObtainiumThreshold
+              / effectiveObtainiumThreshold
           )
           player.autoPotionTimerObtainium %= effectiveObtainiumThreshold
           useConsumable(

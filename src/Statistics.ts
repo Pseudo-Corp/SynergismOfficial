@@ -6507,6 +6507,7 @@ export const displayStats = (btn: HTMLElement) => {
 
   for (const e of children) {
     const statsEl = DOMCacheGetOrSet(associated.get(e.id)!)
+    e.setAttribute('aria-pressed', `${e.id === btn.id}`)
     if (e.id !== btn.id) {
       e.style.backgroundColor = ''
       statsEl.style.display = 'none'
@@ -6728,7 +6729,8 @@ const loadStatistics = (
       statLine.style.border = displayLine ? '' : '1px solid var(--red-color)'
       numberDisplayedLines++
       const accuracy = line.acc ?? 3
-      statNumber.textContent = line.format?.(num) ?? format(num, accuracy, true)
+      const value = line.format?.(num) ?? format(num, accuracy, true)
+      if (statNumber.textContent !== value) statNumber.textContent = value
     } else {
       statLine.style.display = 'none'
     }
@@ -6761,7 +6763,8 @@ const loadStatistics = (
     const statTotalNumber = DOMCacheGetOrSet(statNumTotalHTMLName)
     const total = calcTotalFunc()
     const accuracy = statsObj.acc ?? 3
-    statTotalNumber.textContent = format(total, accuracy, true)
+    const value = format(total, accuracy, true)
+    if (statTotalNumber.textContent !== value) statTotalNumber.textContent = value
   }
 }
 

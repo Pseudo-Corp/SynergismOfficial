@@ -1,7 +1,9 @@
 import i18next from 'i18next'
+import { announce } from './Accessibility'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import { ascensionEffectiveCorruptionLevel } from './Corruptions'
 import { cubes } from './CubeExperimental'
+import { labelText } from './i18n'
 import { calculateSingularityDebuff } from './singularity'
 import { format, player } from './Synergism'
 import { Alert, revealStuff } from './UpdateHTML'
@@ -505,6 +507,19 @@ export const createPlatonicDescription = (index: number) => {
       'wowCubes.platonicUpgrades.descriptionBox.platonicCanBuyMaxed'
     )
   }
+
+  const button = DOMCacheGetOrSet(`platUpg${index}`)
+  const status = resourceCheck.canBuy ? 'modalCanBuy' : 'modalCannotBuy'
+  button.setAttribute(
+    'aria-description',
+    labelText([
+      DOMCacheGetOrSet('platonicUpgradeDescription').innerHTML,
+      DOMCacheGetOrSet('platonicUpgradeLevel').textContent,
+      player.platonicUpgrades[index] < platUpgradeBaseCosts[index].maxLevel
+        ? i18next.t(`wowCubes.platonicUpgrades.descriptionBox.${status}`)
+        : ''
+    ].join(' '))
+  )
 }
 
 export const platonicUpgradeModalHTML = (index: number, iconStyle?: string) => {
@@ -647,6 +662,7 @@ export const updatePlatonicUpgradeBG = (i: number) => {
 
 export const buyPlatonicUpgrades = (index: number, auto = false) => {
   if (index <= 0) return
+  const previousLevel = player.platonicUpgrades[index]
 
   // eslint-disable-next-line no-constant-condition
   while (true) {
@@ -683,6 +699,12 @@ export const buyPlatonicUpgrades = (index: number, auto = false) => {
     }
   }
   createPlatonicDescription(index)
+  if (!auto) {
+    const level = player.platonicUpgrades[index]
+    const max = platUpgradeBaseCosts[index].maxLevel
+    const result = level > previousLevel ? 'purchased' : level >= max ? 'alreadyMaxed' : 'unaffordable'
+    announce(i18next.t(`wowCubes.platonicUpgrades.descriptionBox.${result}`, { index, level, max }))
+  }
   updatePlatonicUpgradeBG(index)
   revealStuff()
 }

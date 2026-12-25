@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { closeDialog, openDialog } from './Accessibility'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import { getStoredSave } from './saves/SaveStorage'
 import { Notification } from './UpdateHTML'
@@ -83,7 +84,7 @@ const submitFeedback = async (form: HTMLFormElement) => {
 
 export const openFeedbackDialog = () => {
   DOMCacheGetOrSet('feedbackDialog').hidden = false
-  DOMCacheGetOrSet('feedbackMessage').focus()
+  openDialog(DOMCacheGetOrSet('feedbackDialog'), DOMCacheGetOrSet('feedbackMessage'), DOMCacheGetOrSet('openFeedback'))
 }
 
 export const registerFeedbackForm = () => {
@@ -108,7 +109,7 @@ export const registerFeedbackForm = () => {
   form.addEventListener('reset', () => {
     DOMCacheGetOrSet('feedbackStatus').textContent = ''
     dialog.hidden = true
-    DOMCacheGetOrSet('openFeedback').focus()
+    closeDialog(dialog)
   })
 
   DOMCacheGetOrSet('feedbackAttachSave').addEventListener('click', () => {

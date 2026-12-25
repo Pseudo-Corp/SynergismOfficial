@@ -321,7 +321,7 @@ html[data-legacyicons="false"] {
 
 html[data-legacyicons="true"] {
     --wowcube-color: #fff200;
-    --tesseract-color: #a349a4;
+    --tesseract-color: #bc64bd;
     --hypercube-color: #ed1c24;
     --platonic-color: lightgoldenrodyellow;
     --hepteract-color: #ffc1d6;
@@ -1503,6 +1503,7 @@ main {
 
 nav button {
     display: block;
+    transition-property: border-color;
     border: 1px solid;
     min-width: 100px;
     min-height: 21px;
@@ -2078,6 +2079,32 @@ p#appearanceSettingsTitle {
     transition: background-color var(--transition-extra), border-color var(--transition-extra);
 }
 
+#importfile:focus-visible + #importFileButton {
+    outline: 2px solid var(--white-color);
+}
+
+#modal:not([role="dialog"]) #closeModal {
+    display: none;
+}
+
+#closeModal {
+    position: absolute;
+    top: calc(4px + env(safe-area-inset-top));
+    right: 4px;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--white-color);
+    background: var(--alert-color);
+    color: var(--white-color);
+    font-size: 20px;
+}
+
+#modal[role="dialog"]:not(.modalBottomSheet) #modalContent {
+    max-height: 90vh;
+    padding-top: 40px;
+    overflow-y: auto;
+}
+
 #importFileButton:hover {
     background-color: var(--hover-color);
 }
@@ -2410,7 +2437,7 @@ p#promocodeStatus {
 
 .buttonRow.mobile > div > .buildingPurchaseBtn:not(.buildingPurchaseBtnAvailable) {
     filter: grayscale(1);
-    opacity: 0.55;
+    opacity: 0.65;
 
     &:hover,
     &:focus,
@@ -7627,7 +7654,6 @@ html:not([data-mobile="true"]) #mainHeader:not(.headerEditMode) .ascensionStats:
 
 #mainHeader.headerEditMode .headerProgress[hidden]:not(.headerModuleLocked) {
     visibility: visible;
-    opacity: 0.6;
 }
 
 #mainHeader.headerEditMode .headerProgress[hidden] > .fitText::before {
@@ -7655,7 +7681,13 @@ html:not([data-mobile="true"]) #mainHeader:not(.headerEditMode) .ascensionStats:
 .headerEditGroup {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 4px;
+}
+
+#headerSelection {
+    text-align: center;
 }
 
 #headerEditToolbar button {
@@ -7707,10 +7739,6 @@ html:not([data-mobile="true"]) #mainHeader:not(.headerEditMode) .ascensionStats:
     flex-basis: 100%;
     color: #ccc;
     font-size: 0.85em;
-}
-
-#headerTray > .headerModule {
-    opacity: 0.6;
 }
 
 #headerTray.headerTrayDropTarget {
@@ -8670,7 +8698,6 @@ html:not([data-mobile="true"]) #mainHeader:not(.headerEditMode) .ascensionStats:
 .ambrosiaResourceModifiers {
     color: var(--text-color);
     font-size: 0.85em;
-    opacity: 0.8;
 }
 
 #purpleAmbrosiaDisplay {
@@ -13121,6 +13148,9 @@ html[data-mobile="true"] .hideOnMobile {
 }
 
 #patchnotes {
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
 }
 
@@ -13128,7 +13158,18 @@ html[data-mobile="true"] .hideOnMobile {
     z-index: 10000;
     position: fixed;
     inset: max(5%, env(safe-area-inset-top)) max(5%, env(safe-area-inset-right)) max(5%, env(safe-area-inset-bottom)) max(5%, env(safe-area-inset-left));
-    display: none;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+
+#iframeOverlayWrapper button {
+    width: 36px;
+    min-height: 36px;
+    border: 2px solid var(--white-color);
+    background: var(--alert-color);
+    color: var(--white-color);
+    font-size: 22px;
 }
 
 #iframeOverlayBlur {
@@ -13141,7 +13182,6 @@ html[data-mobile="true"] .hideOnMobile {
     backdrop-filter: blur(8px);
     background-color: rgb(0 0 0 / 30%);
     pointer-events: all;
-    display: none;
 }
 
 .rainbow-border-highlight {
@@ -15333,12 +15373,6 @@ body.lightTheme .synthesisUpgradeCard {
 
 body.lightTheme .ambrosiaPrerequisite {
     --ambrosia-prerequisite-color: var(--red-color);
-}
-
-body.lightTheme .ambrosiaResourceModifiers,
-body.lightTheme #headerTray > .headerModule,
-body.lightTheme #mainHeader.headerEditMode .headerProgress[hidden]:not(.headerModuleLocked) {
-    opacity: 1;
 }
 
 body.lightTheme .runeTypeLocked,

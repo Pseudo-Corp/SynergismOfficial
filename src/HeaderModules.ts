@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { makeKeyboardClickable } from './Accessibility'
 import { achievementPoints, getAchievementReward } from './Achievements'
 import {
   type AmbrosiaUpgradeNames,
@@ -16,6 +17,7 @@ import {
   HEADER_GRID_COLUMNS,
   HEADER_STACK_CAPACITY,
   type HeaderModuleId,
+  headerModuleIds,
   type HeaderModuleSize,
   headerModuleSizes,
   type HeaderRegionId,
@@ -29,6 +31,7 @@ import {
   type RainbowAmbrosiaModuleId,
   rainbowAmbrosiaModuleIds
 } from './HeaderLayoutDefaults'
+import { labelText } from './i18n'
 import { addCodeAvailableUses, addCodeMaxUses, addCodeTimeToNextUse } from './ImportExport'
 import { allDurableConsumables, getLotusTimeExpiresAt, getOwnedBells, getOwnedLotus } from './Login'
 import { getGlobalBonus } from './Quark'
@@ -137,6 +140,7 @@ const trayDropTarget: HeaderDropTarget = { region: null, index: 0, position: 0, 
 const singleCellSpan: HeaderSpan = { columns: 1, rows: 1 }
 
 let editing = false
+let editOpener: HTMLElement | null = null
 let editingSince = 0
 let holdTimer: number | undefined
 let activePointerId: number | null = null
@@ -232,16 +236,77 @@ const settleWideSlots = (layout: HeaderLayout, region: HeaderRegionId) => {
   }
 }
 
+const moduleName = (id: HeaderModuleId) => {
+  if (isHeaderProgress(id)) return i18next.t(`headerLayout.modules.${id}`)
+  if (id === 'rainbowAmbrosiaHeader') return i18next.t('headerLayout.rainbow')
+  const element = DOMCacheGetOrSet(id)
+  return element.ariaLabel || element.querySelector('img')?.alt || element.textContent
+}
+
+const previousStack = (layout: HeaderLayout, id: HeaderModuleId) => {
+  const location = findSlot(layout, id)
+  if (!location) return -1
+  const slots = layout.regions[location.region]
+  for (let i = location.index - 1; i >= 0; i--) {
+    if (slots[i].some((member) => !layout.hidden.includes(member) && headerModuleUnlocks[member]())) {
+      return canJoinSlot(slots[i], id) ? i : -1
+    }
+  }
+  return -1
+}
+
 const updateEditToolbar = (layout: HeaderLayout) => {
+  if (!editing) return
   const selected = selectedModule
+  const hidden = selected !== null && layout.hidden.includes(selected)
+  const location = selected && findSlot(layout, selected)
+  const slot = location ? layout.regions[location.region][location.index] : []
+  const stacked = slot.length > 1
+  const selection = DOMCacheGetOrSet('headerSelection')
+  let description = i18next.t('headerLayout.chooseModule')
+  if (selected && location) {
+    const name = moduleName(selected)
+    description = hidden ? i18next.t('headerLayout.hiddenSelection', { name }) : i18next.t('headerLayout.selected', {
+      name,
+      region: i18next.t(`headerLayout.${location.region}`),
+      position: location.index + 1,
+      size: sizeOf(layout, selected)
+    })
+    if (stacked) {
+      const names: string[] = []
+      for (const member of slot) {
+        if (member !== selected) names.push(moduleName(member))
+      }
+      description += ` ${i18next.t('headerLayout.inStack', { names: names.join(', ') })}`
+    }
+    if (!hidden && isHeaderButton(selected)) {
+      description += ` ${i18next.t('headerLayout.buttonSlot', { position: (layout.positions[selected] ?? 0) + 1 })}`
+    }
+  }
+  const text = labelText(description)
+  if (selection.textContent !== text) selection.textContent = text
 
   for (const size of headerModuleSizes) {
     const button = DOMCacheGetOrSet(`headerSize${size}`) as HTMLButtonElement
-    button.disabled = selected === null || !isHeaderSizeAllowed(selected, size, layoutKey())
+    button.disabled = selected === null || hidden || !isHeaderSizeAllowed(selected, size, layoutKey())
     button.setAttribute('aria-pressed', `${selected !== null && sizeOf(layout, selected) === size}`)
   }
 
-  ;(DOMCacheGetOrSet('headerHideModule') as HTMLButtonElement).disabled = selected === null
+  const hide = DOMCacheGetOrSet('headerHideModule') as HTMLButtonElement
+  hide.disabled = selected === null
+  hide.textContent = i18next.t(hidden ? 'headerLayout.show' : 'headerLayout.hide')
+  const stack = DOMCacheGetOrSet('headerStack') as HTMLButtonElement
+  stack.textContent = i18next.t(stacked ? 'headerLayout.unstack' : 'headerLayout.stack')
+  stack.disabled = !selected || hidden || (!stacked && previousStack(layout, selected) < 0)
+  DOMCacheGetOrSet('headerEarlier').toggleAttribute('disabled', !location || hidden || location.index === 0)
+  DOMCacheGetOrSet('headerLater').toggleAttribute(
+    'disabled',
+    !location || hidden
+      || (!isHeaderGridRegion(location.region) && location.index === layout.regions[location.region].length - 1)
+  )
+  DOMCacheGetOrSet('headerRegion').toggleAttribute('disabled', !location || hidden)
+  DOMCacheGetOrSet('headerButtonSlot').hidden = !selected || hidden || !isHeaderButton(selected)
+  DOMCacheGetOrSet('headerChooseIcon').hidden = !selected || hidden || !isHeaderLoadout(selected)
 }
 
 const centerButtonRuns = (stacks: HeaderButtonStack[]) => {
@@ -553,6 +618,12 @@ const loadoutSlots = (elementId: string, first: number, last: number, load: (slo
       button.className = 'headerLoadoutSlot'
       button.textContent = `${slot}`
       button.dataset.slot = `${slot}`
+      button.setAttribute('i18n-aria-label', 'corruptions.autoAscend.rules.ui.ambrosiaLoadoutSlot')
+      button.setAttribute('i18n-aria-label-options', JSON.stringify({ slot }))
+      button.setAttribute(
+        'aria-label',
+        i18next.t('corruptions.autoAscend.rules.ui.ambrosiaLoadoutSlot', { slot })
+      )
       button.addEventListener('click', () => load(slot))
       slots.push(button)
     }
@@ -592,25 +663,27 @@ export const updateBlueberryLoadoutIcons = () => {
   }
 }
 
-const openLoadoutIconPicker = <T extends string>(
-  event: PointerEvent,
+const openLoadoutIconPicker = (
+  event: MouseEvent,
   button: HTMLElement,
-  icons: Partial<Record<number, T>>,
-  choices: readonly T[],
-  image: (icon: T) => string
+  icons: Partial<Record<number, AmbrosiaUpgradeNames>>
 ) => {
   const slot = Number(button.dataset.slot)
-  const option = (icon: T | undefined, content: string) =>
-    `<button type="button" data-modal-action="${icon ?? ''}" aria-pressed="${icons[slot] === icon}">${content}</button>`
+  const option = (icon: AmbrosiaUpgradeNames | undefined, content: string) => {
+    const label = icon ? i18next.t(`ambrosia.data.${icon}.name`) : i18next.t('headerLayout.defaultIcon')
+    return `<button type="button" data-modal-action="${icon ?? ''}" aria-pressed="${
+      icons[slot] === icon
+    }">${content}<span class="sr-only">${label}</span></button>`
+  }
   const html = `<p class="headerLoadoutIconTitle">${i18next.t('headerLayout.loadoutIcon', { x: slot })}</p>`
     + `<div class="headerLoadoutIcons">${option(undefined, `${slot}`)}${
-      choices.map((icon) => option(icon, image(icon))).join('')
+      ambrosiaUpgradeNames.map((icon) => option(icon, blueberryIconImage(icon))).join('')
     }</div>`
 
   Modal(() => html, event.clientX, event.clientY, { borderColor: 'var(--gold-color)' }, MEDIUM_MODAL_UPDATE_TICK, {
     targetElement: button,
     buttonClick: (choice) => {
-      const icon = choices.find((candidate) => candidate === choice.dataset.modalAction)
+      const icon = ambrosiaUpgradeNames.find((candidate) => candidate === choice.dataset.modalAction)
       if (icon === undefined) {
         delete icons[slot]
       } else {
@@ -649,6 +722,7 @@ const updateBlueberryLoadoutSlots = (layout: HeaderLayout, elementId: string, fi
   for (let index = 0; index < slots.length; index++) {
     const slotNumber = first + index
     slots[index].classList.toggle('headerLoadoutActive', slotNumber === lastBlueberryLoadout)
+    slots[index].setAttribute('aria-pressed', `${slotNumber === lastBlueberryLoadout}`)
     setLoadoutSlotIcon(
       slots[index],
       slotNumber,
@@ -821,6 +895,7 @@ const enterEditMode = () => {
   }
 
   DOMCacheGetOrSet('mainHeader').classList.add('headerEditMode')
+  updateHeaderLoadouts()
   renderHeaderLayout()
 }
 
@@ -835,6 +910,8 @@ const exitEditMode = () => {
   CloseModal()
   DOMCacheGetOrSet('mainHeader').classList.remove('headerEditMode')
   renderHeaderLayout()
+  editOpener?.focus()
+  editOpener = null
 }
 
 const clearHoldTimer = () => {
@@ -1157,13 +1234,7 @@ const handlePointerUp = (event: PointerEvent) => {
       loadoutSlot !== null
       && (pressedModule === 'ambrosiaLoadoutsHeader' || pressedModule === 'ambrosiaLoadoutPageHeader')
     ) {
-      openLoadoutIconPicker(
-        event,
-        loadoutSlot,
-        layout.loadoutIcons.ambrosiaLoadoutsHeader,
-        ambrosiaUpgradeNames,
-        blueberryIconImage
-      )
+      openLoadoutIconPicker(event, loadoutSlot, layout.loadoutIcons.ambrosiaLoadoutsHeader)
     } else {
       selectedModule = selectedModule === pressedModule ? null : pressedModule
     }
@@ -1198,11 +1269,96 @@ const suppressModuleEvent = (event: Event) => {
   if (editing && event.target instanceof Element && event.target.closest('.headerModule') !== null) {
     event.stopPropagation()
     event.preventDefault()
+    if (event instanceof MouseEvent && event.type === 'click' && event.detail === 0) {
+      const loadout = event.target.closest<HTMLElement>('.headerLoadoutSlot[data-slot]')
+      if (loadout) {
+        openLoadoutIconPicker(event, loadout, currentLayout().loadoutIcons.ambrosiaLoadoutsHeader)
+      } else {
+        selectedModule = moduleFromEventTarget(event.target)
+        renderHeaderLayout()
+        DOMCacheGetOrSet('headerNext').focus()
+      }
+    }
   }
+}
+
+const selectAdjacentModule = (step: number) => {
+  const unlocked = headerModuleIds.filter((id) => headerModuleUnlocks[id]())
+  const current = selectedModule === null ? (step > 0 ? -1 : 0) : unlocked.indexOf(selectedModule)
+  selectedModule = unlocked[(current + step + unlocked.length) % unlocked.length]
+  renderHeaderLayout()
+}
+
+const moveSelectedModule = (action: 'earlier' | 'later' | 'region' | 'stack' | 'slot') => {
+  const id = selectedModule
+  if (!id) return
+  const layout = currentLayout()
+  const location = findSlot(layout, id)
+  if (!location) return
+  let { region, index } = location
+  const slots = layout.regions[region]
+  let position = layout.positions[id] ?? 0
+  const join = action === 'stack' || action === 'slot'
+
+  if (action === 'stack' && slots[index].length > 1) {
+    splitOutModule(layout, id)
+  } else {
+    if (action === 'slot') {
+      position = (position + 1) % buttonGroupCapacity()
+    } else if (action === 'stack') {
+      index = previousStack(layout, id)
+      if (index < 0) return
+      if (isHeaderButton(id)) position = freeButtonPosition(layout.positions, slots[index])
+    } else if (action === 'region') {
+      region = isHeaderGridRegion(region) ? 'ascensionStats' : 'headerGrid'
+      index = isHeaderGridRegion(region) ? firstEmptyCell(layout, region, 0) : layout.regions[region].length
+    } else {
+      const step = action === 'earlier' ? -1 : 1
+      if (isHeaderGridRegion(region)) {
+        const columns = Math.min(moduleSpan(layout, id).columns, gridColumns())
+        index += step
+        while (index >= 0 && index % gridColumns() + columns > gridColumns()) index += step
+        if (step < 0) {
+          while (index >= 0 && isCoveredCell(layout, region, index)) index--
+        }
+      } else {
+        index += step === 1 && slots[index].length === 1 ? 2 : step
+      }
+      if (index < 0) return
+    }
+    moveModule(layout, id, region, { region, index, position, join, indicator: null })
+  }
+  renderHeaderLayout()
+  if (document.activeElement === document.body) DOMCacheGetOrSet('headerNext').focus()
 }
 
 export const registerHeaderLayoutEditing = () => {
   const header = DOMCacheGetOrSet('mainHeader')
+  DOMCacheGetOrSet('editHeader').addEventListener('click', () => {
+    editOpener = DOMCacheGetOrSet('editHeader')
+    selectedModule = headerModuleIds.find((id) => headerModuleUnlocks[id]() && !currentLayout().hidden.includes(id))
+      ?? null
+    enterEditMode()
+    DOMCacheGetOrSet('headerNext').focus()
+  })
+  header.addEventListener('keydown', (event) => {
+    if (editing && event.key === 'Escape') {
+      event.preventDefault()
+      exitEditMode()
+    }
+  })
+  DOMCacheGetOrSet('headerPrevious').addEventListener('click', () => selectAdjacentModule(-1))
+  DOMCacheGetOrSet('headerNext').addEventListener('click', () => selectAdjacentModule(1))
+  DOMCacheGetOrSet('headerEarlier').addEventListener('click', () => moveSelectedModule('earlier'))
+  DOMCacheGetOrSet('headerLater').addEventListener('click', () => moveSelectedModule('later'))
+  DOMCacheGetOrSet('headerRegion').addEventListener('click', () => moveSelectedModule('region'))
+  DOMCacheGetOrSet('headerStack').addEventListener('click', () => moveSelectedModule('stack'))
+  DOMCacheGetOrSet('headerButtonSlot').addEventListener('click', () => moveSelectedModule('slot'))
+  DOMCacheGetOrSet('headerChooseIcon').addEventListener('click', () => {
+    if (selectedModule) {
+      DOMCacheGetOrSet(selectedModule).querySelector<HTMLButtonElement>('.headerLoadoutSlot')?.focus()
+    }
+  })
   header.addEventListener('pointerdown', handlePointerDown)
   header.addEventListener('pointermove', handlePointerMove)
   header.addEventListener('pointerup', handlePointerUp)
@@ -1238,8 +1394,12 @@ export const registerHeaderLayoutEditing = () => {
 
   DOMCacheGetOrSet('headerHideModule').addEventListener('click', () => {
     if (selectedModule !== null) {
-      hideModule(currentLayout(), selectedModule)
-      selectedModule = null
+      const layout = currentLayout()
+      if (layout.hidden.includes(selectedModule)) {
+        layout.hidden = layout.hidden.filter((id) => id !== selectedModule)
+      } else {
+        hideModule(layout, selectedModule)
+      }
       renderHeaderLayout()
     }
   })
@@ -1255,6 +1415,7 @@ export const registerHeaderLayoutEditing = () => {
 
   DOMCacheGetOrSet('headerEditDone').addEventListener('click', exitEditMode)
 
+  makeKeyboardClickable(DOMCacheGetOrSet('rainbowAmbrosiaHeader'))
   DOMCacheGetOrSet('rainbowAmbrosiaHeader').addEventListener('click', () => {
     const layout = currentLayout()
     const unlocked = unlockedRainbowAmbrosia()
@@ -1262,12 +1423,14 @@ export const registerHeaderLayoutEditing = () => {
     updateHeaderAmbrosia()
   })
 
+  makeKeyboardClickable(DOMCacheGetOrSet('octeractHeader'))
   DOMCacheGetOrSet('octeractHeader').addEventListener('click', () => {
     const layout = currentLayout()
     layout.octeractPerSecond = !layout.octeractPerSecond
     updateHeaderInfo()
   })
 
+  makeKeyboardClickable(DOMCacheGetOrSet('ambrosiaLoadoutPageHeader').querySelector('img')!)
   DOMCacheGetOrSet('ambrosiaLoadoutPageHeader').addEventListener('click', (event) => {
     cycleLoadoutPage(event, 'ambrosiaLoadoutPageHeader', getUnlockedBlueberryLoadoutCount())
   })

@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { announce } from './Accessibility'
 import {
   AchievementGroup,
   awardAchievementGroup,
@@ -461,16 +462,25 @@ export const generateWebRuneBlessingsHTML = () => {
         })
       }
     )
-    runesDiv.addEventListener('focus', () => {
+    runesDiv.setAttribute('role', 'group')
+    runesDiv.setAttribute('aria-labelledby', `${key}RuneBlessingName`)
+    runesDiv.addEventListener('focusin', (event) => {
       const element = DOMCacheGetOrSet(`${key}RuneBlessing`)
       const elmRect = element.getBoundingClientRect()
-      Modal(() => focusedRuneBlessingHTML(rune), elmRect.x, elmRect.y + elmRect.height / 2, {
-        borderColor: runes[rune].runeHTMLStyle.borderColor
-      })
+      Modal(
+        () => focusedRuneBlessingHTML(rune),
+        elmRect.x,
+        elmRect.y + elmRect.height / 2,
+        { borderColor: runes[rune].runeHTMLStyle.borderColor },
+        undefined,
+        event.target as HTMLElement
+      )
     })
+    runesDiv.addEventListener('focusout', CloseModal)
     runesDiv.addEventListener('mouseout', CloseModal)
 
     const runeName = document.createElement('p')
+    runeName.id = `${key}RuneBlessingName`
     runeName.className = 'runeTypeElement'
     runeName.setAttribute('i18n', `runes.${key}.name`)
     runeName.textContent = i18next.t(`runes.${key}.name`)
@@ -480,7 +490,7 @@ export const generateWebRuneBlessingsHTML = () => {
     const runeIcon = document.createElement('img')
     runeIcon.className = 'runeImage'
     runeIcon.id = `${key}RuneBlessing`
-    runeIcon.alt = `${key} Rune`
+    runeIcon.alt = ''
     runeIcon.src = spritePlaceholder
     runeIcon.loading = 'lazy'
 
@@ -504,10 +514,12 @@ export const generateWebRuneBlessingsHTML = () => {
     sacrificeButton.id = `${key}RuneBlessingPurchase`
     sacrificeButton.setAttribute('i18n', 'general.blessCapital')
     sacrificeButton.textContent = i18next.t('general.blessCapital')
-    sacrificeButton.addEventListener(
-      'click',
-      () => buyBlessingLevels(rune, player.offerings)
-    )
+    sacrificeButton.addEventListener('click', (event) => {
+      buyBlessingLevels(rune, player.offerings)
+      if (event.detail === 0) {
+        announce(focusedRuneBlessingHTML(rune))
+      }
+    })
 
     runesDiv.appendChild(sacrificeButton)
     runesDiv.appendChild(
@@ -544,13 +556,17 @@ export const generateMobileRuneBlessingsHTML = () => {
     runeIcon.height = 32 // make smaller on mobile versions
     runeIcon.width = 32
     runeIcon.id = `${key}RuneBlessing`
-    runeIcon.alt = `${key} Rune`
+    runeIcon.alt = ''
     runeIcon.src = spritePlaceholder
     runeIcon.loading = 'lazy'
 
     topRow.appendChild(runeIcon)
 
+    runesDiv.setAttribute('role', 'group')
+    runesDiv.setAttribute('aria-labelledby', `${key}RuneBlessingName`)
+
     const runeName = document.createElement('p')
+    runeName.id = `${key}RuneBlessingName`
     runeName.className = 'runeTypeElementMobile'
     runeName.setAttribute('i18n', `runes.${key}.name`)
     runeName.innerHTML = i18next.t(`runes.${key}.name`)

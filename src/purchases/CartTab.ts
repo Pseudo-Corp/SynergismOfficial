@@ -152,8 +152,10 @@ export class CartTab {
     for (const [index, element] of yieldQuerySelectorAll('.subtabSwitcher [id^="cartSubTab"]')) {
       if (getActiveSubTab() === index) {
         element.classList.add('active-subtab')
+        element.setAttribute('aria-current', 'true')
       } else {
         element.classList.remove('active-subtab')
+        element.setAttribute('aria-current', 'false')
       }
     }
 

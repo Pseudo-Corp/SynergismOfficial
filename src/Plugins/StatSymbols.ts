@@ -49,6 +49,9 @@ const KEYWORD_SYMBOLS: Record<string, string> = {
 }
 
 const reg = new RegExp(Object.keys(KEYWORD_SYMBOLS).join('|'), 'g')
+const statSymbols = new RegExp(`(?:${Object.values(KEYWORD_SYMBOLS).join('|')})\u00A0`, 'gu')
+
+export const stripStatSymbols = (value: string) => value.replace(statSymbols, '')
 
 export default {
   type: 'postProcessor',

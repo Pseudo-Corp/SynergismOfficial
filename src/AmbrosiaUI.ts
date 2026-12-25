@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { makeKeyboardClickable } from './Accessibility'
 import { type AmbrosiaUpgradeNames, ambrosiaUpgrades } from './BlueberryUpgrades'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import type { RedAmbrosiaNames } from './RedAmbrosiaUpgrades'
@@ -196,6 +197,7 @@ export const initializeAmbrosiaLedgerModals = () => {
     const styles = { borderColor: modal.color }
 
     if (isMobile) {
+      makeKeyboardClickable(element)
       element.addEventListener('click', (event: MouseEvent) => {
         Modal(html, event.clientX, event.clientY, styles, MEDIUM_MODAL_UPDATE_TICK, element)
       })
@@ -203,11 +205,11 @@ export const initializeAmbrosiaLedgerModals = () => {
     }
 
     element.addEventListener('mousemove', (event: MouseEvent) => {
-      Modal(html, event.clientX, event.clientY, styles, MEDIUM_MODAL_UPDATE_TICK)
+      Modal(html, event.clientX, event.clientY, styles, MEDIUM_MODAL_UPDATE_TICK, element)
     })
     element.addEventListener('focus', () => {
       const rect = element.getBoundingClientRect()
-      Modal(html, rect.x, rect.y + rect.height / 2, styles, MEDIUM_MODAL_UPDATE_TICK)
+      Modal(html, rect.x, rect.y + rect.height / 2, styles, MEDIUM_MODAL_UPDATE_TICK, element)
     })
     // mouseleave rather than mouseout, so moving between the icon and the name does not flicker
     element.addEventListener('mouseleave', CloseModal)

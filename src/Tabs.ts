@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { activeDialog, announce } from './Accessibility'
 import { DOMCacheGetOrSet, DOMCacheHas } from './Cache/DOM'
 import { isAscensionTabUnlocked, isCorruptionUnlocked } from './Corruptions'
 import { storageGetItem, storageRemoveItem, storageSetItem } from './events/storage-events'
@@ -420,6 +421,8 @@ class TabRow extends HTMLDivElement {
   #pointerDownTab: $Tab | null = null
   #draggedTab: $Tab | null = null
   #editDoneButton: HTMLButtonElement | null = null
+  #editOpener: HTMLElement | null = null
+  #openedMenu = false
   #pointerStartX = 0
   #pointerStartY = 0
 
@@ -427,6 +430,26 @@ class TabRow extends HTMLDivElement {
     super()
 
     this.id = 'tabrow'
+    this.addEventListener('keydown', (event) => {
+      if (!this.#isEditing) return
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        this.#exitEditMode()
+        return
+      }
+      const tab = this.#getTabFromEventTarget(event.target)
+      if (!tab?.canMove() || !event.key.startsWith('Arrow')) return
+      event.preventDefault()
+      event.stopPropagation()
+      const tabs = this.#list.filter((item) => item.getClientRects().length > 0)
+      const step = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1
+      const nextIndex = tabs.indexOf(tab) + step
+      const other = tabs[nextIndex]
+      if (!other) return
+      this.#moveTabBefore(tab, step < 0 ? other : this.#getNextVisibleTab(other))
+      tab.focus()
+      announce(i18next.t('tabs.position', { position: nextIndex + 1, total: tabs.length }))
+    })
     this.style.cssText = `
       text-align: center;
       width: 100%;
@@ -664,6 +687,16 @@ class TabRow extends HTMLDivElement {
     }
   }
 
+  editFromSettings (opener: HTMLElement) {
+    this.#editOpener = opener
+    if (mobileMenuToggle.offsetWidth && !navbar?.classList.contains('menu-open')) {
+      toggleMobileMenu()
+      this.#openedMenu = true
+    }
+    this.#enterEditMode()
+    this.#currentTab.focus()
+  }
+
   #enterEditMode () {
     if (this.#isEditing) {
       return
@@ -672,10 +705,10 @@ class TabRow extends HTMLDivElement {
     this.#isEditing = true
     this.classList.add('tab-edit-mode')
     this.replaceChildren(...this.#list)
-    this.#list.forEach((tab) => {
-      tab.setAttribute('aria-grabbed', 'false')
+    for (const tab of this.#list) {
+      tab.setAttribute('aria-describedby', tab.canBeRemoved() ? 'tabEditHelp' : 'tabMoveHelp')
       tab.showCloseButton()
-    })
+    }
 
     this.#showEditDoneButton()
   }
@@ -711,16 +744,21 @@ class TabRow extends HTMLDivElement {
       this.#draggedTab = null
     }
 
-    this.#list.forEach((tab) => {
+    for (const tab of this.#list) {
+      tab.removeAttribute('aria-describedby')
       tab.removeAttribute('aria-grabbed')
       tab.hideCloseButton()
 
       if (tab.isHidden()) {
         tab.remove()
       }
-    })
+    }
 
-    storageSetItem(TAB_HIDDEN_KEY, JSON.stringify(this.#list.filter((tab) => tab.isHidden()).map((tab) => tab.id)))
+    const hidden: string[] = []
+    for (const tab of this.#list) {
+      if (tab.isHidden()) hidden.push(tab.id)
+    }
+    storageSetItem(TAB_HIDDEN_KEY, JSON.stringify(hidden))
 
     if (this.#currentTab.isHidden()) {
       const nextTab = this.#getNextUnlockedTab(this.#currentTab)
@@ -735,6 +773,12 @@ class TabRow extends HTMLDivElement {
 
     this.#activePointerId = null
     this.#pointerDownTab = null
+    if (this.#editOpener) {
+      if (this.#openedMenu && navbar?.classList.contains('menu-open')) toggleMobileMenu()
+      this.#openedMenu = false
+      this.#editOpener.focus()
+      this.#editOpener = null
+    }
   }
 
   #beginDrag (tab: $Tab, pointerId: number) {
@@ -879,7 +923,7 @@ class $Tab extends HTMLButtonElement {
         event.preventDefault()
         event.stopPropagation()
 
-        if (this.#removeable && this.isCloseButtonHit(event)) {
+        if (this.#removeable && (event.detail === 0 || this.isCloseButtonHit(event))) {
           tabRow.toggleTabHidden(this)
         }
 
@@ -971,12 +1015,13 @@ class $Tab extends HTMLButtonElement {
     const closeButton = document.createElement('span')
     closeButton.classList.add('tabCloseButton')
     closeButton.textContent = '×'
-    closeButton.setAttribute('role', 'button')
+    closeButton.setAttribute('aria-hidden', 'true')
     this.appendChild(closeButton)
     this.#updateCloseButtonState()
   }
 
   hideCloseButton () {
+    this.removeAttribute('aria-pressed')
     this.getElementsByClassName('tabCloseButton').item(0)?.remove()
   }
 
@@ -1009,9 +1054,8 @@ class $Tab extends HTMLButtonElement {
     const translationKey = this.#hidden ? 'tabs.showTab' : 'tabs.hideTab'
     closeButton.textContent = this.#hidden ? '+' : '×'
     closeButton.classList.toggle('tabCloseButtonToggled', this.#hidden)
-    closeButton.setAttribute('aria-pressed', String(this.#hidden))
-    closeButton.setAttribute('aria-label', i18next.t(translationKey))
-    closeButton.setAttribute('i18n-aria-label', translationKey)
+    this.setAttribute('aria-pressed', String(!this.#hidden))
+    closeButton.title = i18next.t(translationKey)
   }
 }
 
@@ -1181,6 +1225,10 @@ const toggleMobileMenu = () => {
 
 mobileMenuToggle.addEventListener('click', toggleMobileMenu)
 
+DOMCacheGetOrSet('editTabs').addEventListener('click', () => {
+  tabRow.editFromSettings(DOMCacheGetOrSet('editTabs'))
+})
+
 // Close mobile menu when a tab is clicked
 tabRow.addEventListener('click', (e) => {
   const target = e.target instanceof Element ? e.target.closest('#tabrow > button') : null
@@ -1238,6 +1286,7 @@ const switchSubTab = (tab: $Tab, { page, step }: SubTabSwitchOptions) => {
 
   for (const candidate of subTabs.subTabList) {
     const element = DOMCacheGetOrSet(candidate.buttonID)
+    element.setAttribute('aria-current', `${candidate === subTab}`)
 
     if (candidate === subTab) {
       element.classList.add('active-subtab')
@@ -1280,7 +1329,9 @@ export const changeTab = (tabs: Tabs, step?: number) => {
 
   revealStuff()
   CloseModal()
-  ;(document.activeElement as HTMLElement | null)?.blur()
+  if (!activeDialog() && !document.querySelector(':focus-visible')) {
+    ;(document.activeElement as HTMLElement | null)?.blur()
+  }
 
   updateSubTabVisibility()
   createFitties()

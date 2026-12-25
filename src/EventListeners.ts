@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import { announce, enableUpgradeGrid, makeKeyboardClickable } from './Accessibility'
 import { displayAchievementProgress, resetAchievementProgressDisplay } from './Achievements'
 import { initializeAmbrosiaLedgerModals, initializeAmbrosiaUpgradeLayout } from './AmbrosiaUI'
 import {
@@ -30,7 +31,7 @@ import {
 import { boostAccelerator, buyBuilding, buyCrystalUpgrades, buyTesseractBuilding } from './Buy'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import { dailyReset, exitOffline, timeWarp } from './Calculate'
-import { setChallengeFocus, toggleRetryChallenges } from './Challenges'
+import { challengeDisplay, setChallengeFocus, toggleRetryChallenges } from './Challenges'
 import {
   changeNextCorruptionLevel,
   cleanseCorruptions,
@@ -431,7 +432,7 @@ const corruptionLevelSteps = [
 const registerIframeOverlayLink = (id: string, url: string) => {
   DOMCacheGetOrSet(id).addEventListener('click', (event) => {
     event.preventDefault()
-    openIframeOverlay(url)
+    openIframeOverlay(url, DOMCacheGetOrSet(id).textContent)
   })
 }
 
@@ -496,7 +497,12 @@ const registerPurchasableModal = ({
     onOpen?.()
   }
 
+  if (!(element instanceof HTMLButtonElement)) {
+    makeKeyboardClickable(element)
+  }
+
   if (isMobile) {
+    element.setAttribute('aria-haspopup', 'dialog')
     element.addEventListener('click', (event) => {
       if (disabled?.()) return
       showMobileModal(event)
@@ -521,10 +527,17 @@ const registerPurchasableModal = ({
     if (disabled?.()) return
     CloseModal()
   })
-  element.addEventListener('click', (event) => {
+  element.addEventListener('click', async (event) => {
     if (disabled?.()) return
-    void buy(event)
+    const purchase = buy(event)
     showDesktopModal(event.clientX, event.clientY)
+
+    if (event.detail === 0) {
+      await purchase
+      if (document.activeElement === element) {
+        announce(html())
+      }
+    }
   })
 }
 
@@ -540,8 +553,6 @@ const createMobileIcon = (sourceButton: HTMLButtonElement, src: string, classNam
   icon.loading = 'lazy'
   icon.width = 32
   icon.height = 32
-  icon.role = 'button'
-  icon.tabIndex = 0
 
   const i18nKey = getSubTabI18nKey(sourceButton)
   if (i18nKey !== null) {
@@ -559,14 +570,7 @@ const createMobileIcon = (sourceButton: HTMLButtonElement, src: string, classNam
     }
   }
 
-  icon.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') {
-      return
-    }
-
-    event.preventDefault()
-    icon.click()
-  })
+  makeKeyboardClickable(icon)
 
   return icon
 }
@@ -582,8 +586,6 @@ const createMobileIconContainer = (sourceButton: HTMLButtonElement, icon: HTMLIm
   container.removeAttribute('i18n')
   container.classList.remove('active-subtab')
   container.classList.add('mobileSubTabIconContainer')
-  container.role = 'button'
-  container.tabIndex = 0
 
   const i18nKey = getSubTabI18nKey(sourceButton)
   if (i18nKey !== null) {
@@ -601,14 +603,7 @@ const createMobileIconContainer = (sourceButton: HTMLButtonElement, icon: HTMLIm
   icon.classList.remove('active-subtab')
 
   container.appendChild(icon)
-  container.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') {
-      return
-    }
-
-    event.preventDefault()
-    container.click()
-  })
+  makeKeyboardClickable(container)
 
   return container
 }
@@ -752,6 +747,37 @@ const registerMobileHeaderResize = () => {
   let activePointerId: number | null = null
   let dragStartY = 0
   let dragStartHeight = 0
+
+  handle.addEventListener('focus', () => {
+    updateMobileHeaderResizeHandleValue(
+      handle,
+      content.getBoundingClientRect().height,
+      getMobileHeaderContentMaxHeight(content)
+    )
+  })
+
+  handle.addEventListener('keydown', (event) => {
+    let height = content.getBoundingClientRect().height
+    switch (event.key) {
+      case 'ArrowUp':
+        height -= 16
+        break
+      case 'ArrowDown':
+        height += 16
+        break
+      case 'Home':
+        height = 0
+        break
+      case 'End':
+        height = getMobileHeaderContentMaxHeight(content)
+        break
+      default:
+        return
+    }
+    event.preventDefault()
+    event.stopPropagation()
+    setMobileHeaderContentHeight(content, handle, height, true)
+  })
 
   handle.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) {
@@ -920,12 +946,7 @@ const bindShopConsumableModal = (
   }
 
   icon.addEventListener('click', (event) => showModal(event.clientX, event.clientY))
-  icon.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      icon.click()
-    }
-  })
+  makeKeyboardClickable(icon)
 
   if (!isMobile) {
     container.addEventListener('mousemove', (event) => showModal(event.clientX, event.clientY))
@@ -944,14 +965,35 @@ const bindLedgerModal = (id: string, html: () => string, borderColor: string) =>
     Modal(html, x, y, { borderColor }, MEDIUM_MODAL_UPDATE_TICK, element)
   }
 
+  makeKeyboardClickable(element)
   element.addEventListener('click', (event) => showLedgerModal(event.clientX, event.clientY))
   if (!isMobile) {
     element.addEventListener('mousemove', (event) => showLedgerModal(event.clientX, event.clientY))
     element.addEventListener('mouseleave', CloseModal)
+    element.addEventListener('focus', () => {
+      const rect = element.getBoundingClientRect()
+      showLedgerModal(rect.x, rect.y + rect.height / 2)
+    })
+    element.addEventListener('blur', CloseModal)
   }
 }
 
+const showAmbrosiaLevels = () => {
+  displayLevelsBlueberry()
+  displayRedAmbrosiaLevels()
+  displayPurpleAmbrosiaLevels()
+}
+
+const hideAmbrosiaLevels = () => {
+  resetLoadoutOnlyDisplay()
+  resetRedAmbrosiaDisplay()
+  resetPurpleAmbrosiaDisplay()
+}
+
 export const generateEventHandlers = () => {
+  enableUpgradeGrid(DOMCacheGetOrSet('researchtable'))
+  enableUpgradeGrid(DOMCacheGetOrSet('cubeUpgradeTable'))
+  enableUpgradeGrid(DOMCacheGetOrSet('platonicUpgradePics'))
   registerMobileSubTabIcons()
   registerMobileStatsIcons()
   registerMobileHotkeyPanel()
@@ -1000,6 +1042,18 @@ export const generateEventHandlers = () => {
 
   // UPPER UI ELEMENTS
   // Prelude: Cube/Tesseract/Hypercube/Platonic display UIs (Onclicks)
+  for (
+    const id of [
+      'ascCubeStats',
+      'ascTessStats',
+      'ascHyperStats',
+      'ascPlatonicStats',
+      'ascHepteractStats',
+      'ascTimeTakenStats'
+    ]
+  ) {
+    makeKeyboardClickable(DOMCacheGetOrSet(id))
+  }
   DOMCacheGetOrSet('ascCubeStats').addEventListener('click', () => toggleAscStatPerSecond(1))
   DOMCacheGetOrSet('ascTessStats').addEventListener('click', () => toggleAscStatPerSecond(2))
   DOMCacheGetOrSet('ascHyperStats').addEventListener('click', () => toggleAscStatPerSecond(3))
@@ -1107,6 +1161,8 @@ export const generateEventHandlers = () => {
   // BUILDINGS TAB
   // Part 2: Building Amount Toggles
   for (const type of buyAmountTypes) {
+    makeKeyboardClickable(DOMCacheGetOrSet(`${type}one`))
+    makeKeyboardClickable(DOMCacheGetOrSet(`${type}max`))
     DOMCacheGetOrSet(`${type}one`).addEventListener('click', () => toggleBuyAmount(1, type))
     DOMCacheGetOrSet(`${type}max`).addEventListener('click', () => toggleBuyAmount('max', type))
   }
@@ -1120,8 +1176,13 @@ export const generateEventHandlers = () => {
   const buildingTypesAlternate2 = ['coin', 'diamond', 'mythos'] as const
   buildingTypesAlternate2.forEach((type) => {
     for (let index2 = 1; index2 <= 5; index2++) {
-      DOMCacheGetOrSet(`buy${type}${index2}`)
-        .addEventListener('pointerdown', () => buyBuilding(type, undefined, index2 - 1 as ZeroToFour))
+      const buyButton = DOMCacheGetOrSet(`buy${type}${index2}`)
+      buyButton.addEventListener('pointerdown', () => buyBuilding(type, undefined, index2 - 1 as ZeroToFour))
+      buyButton.addEventListener('click', (event) => {
+        if (event.detail === 0) {
+          buyBuilding(type, undefined, index2 - 1 as ZeroToFour)
+        }
+      })
     }
   })
 
@@ -1150,10 +1211,13 @@ export const generateEventHandlers = () => {
 
   // Tesseract Buildings
   for (let index = 0; index < 5; index++) {
-    DOMCacheGetOrSet(`buyTesseracts${index + 1}`).addEventListener(
-      'pointerdown',
-      () => buyTesseractBuilding((index + 1) as OneToFive)
-    )
+    const buyTesseracts = DOMCacheGetOrSet(`buyTesseracts${index + 1}`)
+    buyTesseracts.addEventListener('pointerdown', () => buyTesseractBuilding((index + 1) as OneToFive))
+    buyTesseracts.addEventListener('click', (event) => {
+      if (event.detail === 0) {
+        buyTesseractBuilding((index + 1) as OneToFive)
+      }
+    })
     DOMCacheGetOrSet(`tesseractAutoToggle${index + 1}`).addEventListener(
       'click',
       () => toggleAutoTesseracts(index + 1)
@@ -1261,8 +1325,18 @@ export const generateEventHandlers = () => {
   // Part 1: Challenges
   // Challenge 1-15 buttons
   for (let index = 0; index < 15; index++) {
-    DOMCacheGetOrSet(`challenge${index + 1}`).addEventListener('click', () => setChallengeFocus(index + 1))
-    DOMCacheGetOrSet(`challenge${index + 1}`).addEventListener(
+    const challenge = DOMCacheGetOrSet(`challenge${index + 1}`)
+    challenge.setAttribute('i18n-aria-label', `challenges.${index + 1}.progressName`)
+    challenge.setAttribute('aria-describedby', `challenge${index + 1}level`)
+    makeKeyboardClickable(challenge)
+    challenge.addEventListener('click', (event) => {
+      setChallengeFocus(index + 1)
+      if (event.detail === 0) {
+        challengeDisplay(index + 1)
+        DOMCacheGetOrSet('startChallenge').focus()
+      }
+    })
+    challenge.addEventListener(
       'dblclick',
       () => {
         setChallengeFocus(index + 1)
@@ -1312,6 +1386,7 @@ export const generateEventHandlers = () => {
     }
 
     if (isMobile) {
+      research.setAttribute('aria-haspopup', 'dialog')
       const updateDescription = researchDescriptions.bind(null, index)
 
       research.addEventListener('click', (event) => {
@@ -1345,14 +1420,7 @@ export const generateEventHandlers = () => {
       }
       researchDescriptions(index)
     })
-    research.addEventListener('focus', () => {
-      if (player.toggles[38] && player.highestSingularityCount > 0) {
-        const auto = false
-        const hover = true
-        buyResearch(index, auto, hover)
-      }
-      researchDescriptions(index)
-    })
+    research.addEventListener('focus', () => researchDescriptions(index))
   }
 
   // Part 2: QoL buttons
@@ -1454,15 +1522,9 @@ export const generateEventHandlers = () => {
 
   // Part 3.5: Leaderboard
   DOMCacheGetOrSet('antLeaderboardToggle').addEventListener('click', () => toggleLeaderboardMode())
-  DOMCacheGetOrSet('antLeaderboardValueAmount').addEventListener('mousemove', (e: MouseEvent) => {
-    Modal(() => antCornerStageHTML(), e.clientX, e.clientY, { borderColor: 'var(--orange-color)' })
-  })
-  DOMCacheGetOrSet('antLeaderboardValueAmount').addEventListener('mouseleave', () => CloseModal())
+  bindLedgerModal('antLeaderboardValueAmount', antCornerStageHTML, 'var(--orange-color)')
 
-  DOMCacheGetOrSet('antLeaderboardQuarkValueAmount').addEventListener('mousemove', (e: MouseEvent) => {
-    Modal(() => antCornerQuarkHTML(), e.clientX, e.clientY, { borderColor: 'var(--cyan-color)' })
-  })
-  DOMCacheGetOrSet('antLeaderboardQuarkValueAmount').addEventListener('mouseleave', () => CloseModal())
+  bindLedgerModal('antLeaderboardQuarkValueAmount', antCornerQuarkHTML, 'var(--cyan-color)')
 
   // Part 4: QoL Buttons
   DOMCacheGetOrSet('toggleBuyAntProducerMax').addEventListener('click', () => toggleMaxBuyAntProducer())
@@ -1513,9 +1575,8 @@ export const generateEventHandlers = () => {
 
   for (let index = 1; index < player.cubeUpgrades.length; index++) {
     const cubeUpgrade = DOMCacheGetOrSet(`cubeUpg${index}`)
-    cubeUpgrade.setAttribute('aria-haspopup', 'dialog')
-
     if (isMobile) {
+      cubeUpgrade.setAttribute('aria-haspopup', 'dialog')
       cubeUpgrade.addEventListener('click', (event) => mobileCubeUpgradeModal(index, cubeUpgrade, event))
       continue
     }
@@ -1532,6 +1593,9 @@ export const generateEventHandlers = () => {
     cubeUpgrade.addEventListener('click', (event) => {
       buyCubeUpgrades(index)
       desktopCubeUpgradeModal(index, cubeUpgrade, event.clientX, event.clientY)
+      if (event.detail === 0) {
+        announce(cubeUpgradeModalHTML(index, player.cubeUpgradesBuyMaxToggle))
+      }
     })
   }
 
@@ -1597,18 +1661,18 @@ export const generateEventHandlers = () => {
 
   DOMCacheGetOrSet('maxPlatToggle').addEventListener('click', () => toggleMaxPlat())
   // Part 3: Platonic Upgrade Section
-  const platonicUpgrades = document.getElementsByClassName(
-    'platonicUpgradeImage'
-  )
-  for (let index = 0; index < platonicUpgrades.length; index++) {
-    const platonicUpgrade = platonicUpgrades[index] as HTMLImageElement
-    const upgradeIndex = index + 1
+  for (let upgradeIndex = 1; upgradeIndex < player.platonicUpgrades.length; upgradeIndex++) {
+    const platonicUpgrade = DOMCacheGetOrSet(`platUpg${upgradeIndex}`)
+    const platonicUpgradeImage = DOMCacheGetOrSet(`platUpg${upgradeIndex}Image`)
+    platonicUpgrade.setAttribute('i18n-aria-label', 'wowCubes.platonicUpgrades.descriptionBox.modalTitle')
+    platonicUpgrade.setAttribute('i18n-aria-label-options', JSON.stringify({ index: upgradeIndex }))
+    platonicUpgrade.addEventListener('focus', () => createPlatonicDescription(upgradeIndex))
 
     if (isMobile) {
       platonicUpgrade.addEventListener('click', () => createPlatonicDescription(upgradeIndex))
       registerPurchasableModal({
         element: platonicUpgrade,
-        html: () => platonicUpgradeModalHTML(upgradeIndex, platonicUpgrade.style.cssText),
+        html: () => platonicUpgradeModalHTML(upgradeIndex, platonicUpgradeImage.style.cssText),
         style: { borderColor: 'var(--orchid-color)' },
         buy: () => {
           buyPlatonicUpgrades(upgradeIndex)
@@ -1632,8 +1696,10 @@ export const generateEventHandlers = () => {
 
   for (const key of hepteractKeys) {
     const moused = DOMCacheGetOrSet(`${key}Hepteract`)
+    moused.setAttribute('role', 'group')
+    moused.setAttribute('aria-labelledby', `${key}HepteractImage`)
     moused.addEventListener('mouseover', () => hepteractDescriptions(key))
-    moused.addEventListener('focus', () => hepteractDescriptions(key))
+    moused.addEventListener('focusin', () => hepteractDescriptions(key))
 
     const craft = DOMCacheGetOrSet(`${key}HepteractCraft`)
     craft.addEventListener('click', () => craftHepteracts(key))
@@ -1649,10 +1715,12 @@ export const generateEventHandlers = () => {
   }
 
   DOMCacheGetOrSet('hepteractToQuark').addEventListener('mouseover', () => hepteractToOverfluxOrbDescription())
+  DOMCacheGetOrSet('hepteractToQuark').addEventListener('focusin', () => hepteractToOverfluxOrbDescription())
   DOMCacheGetOrSet('hepteractToQuarkTrade').addEventListener('click', () => tradeHepteractToOverfluxOrb())
   DOMCacheGetOrSet('hepteractToQuarkTradeMax').addEventListener('click', () => tradeHepteractToOverfluxOrb(true))
   DOMCacheGetOrSet('hepteractToQuarkTradeAuto').addEventListener('click', () => toggleAutoBuyOrbs())
   DOMCacheGetOrSet('overfluxPowder').addEventListener('mouseover', () => overfluxPowderDescription())
+  DOMCacheGetOrSet('overfluxPowder').addEventListener('focusin', () => overfluxPowderDescription())
   DOMCacheGetOrSet('powderDayWarp').addEventListener('click', () => overfluxPowderWarp())
   DOMCacheGetOrSet('warpAuto').addEventListener('click', () => toggleAutoWarp())
 
@@ -1709,13 +1777,16 @@ export const generateEventHandlers = () => {
   DOMCacheGetOrSet('preloadImportSave').addEventListener('click', () => DOMCacheGetOrSet('importfile').click())
   DOMCacheGetOrSet('promocodes').addEventListener('click', () => promocodesPrompt())
   DOMCacheGetOrSet('addCodeBox').addEventListener('mouseover', () => promocodesInfo('add'))
+  DOMCacheGetOrSet('addCodeBox').addEventListener('focusin', () => promocodesInfo('add'))
   DOMCacheGetOrSet('addCode').addEventListener('click', () => promocodes('add'))
   DOMCacheGetOrSet('addCodeAll').addEventListener('click', () => promocodes('add', addCodeAvailableUses()))
   DOMCacheGetOrSet('addCodeOne').addEventListener('click', () => promocodes('add', 1))
   DOMCacheGetOrSet('dailyCode').addEventListener('click', () => promocodes('daily'))
   DOMCacheGetOrSet('dailyCode').addEventListener('mouseover', () => promocodesInfo('daily'))
+  DOMCacheGetOrSet('dailyCode').addEventListener('focusin', () => promocodesInfo('daily'))
   DOMCacheGetOrSet('timeCode').addEventListener('click', () => promocodes('time'))
   DOMCacheGetOrSet('timeCode').addEventListener('mouseover', () => promocodesInfo('time'))
+  DOMCacheGetOrSet('timeCode').addEventListener('focusin', () => promocodesInfo('time'))
   if (isMobile) {
     const promocodeStatus = document.createElement('p')
     promocodeStatus.id = 'promocodeStatus'
@@ -1758,9 +1829,19 @@ export const generateEventHandlers = () => {
   saveStringInput.addEventListener('mousemove', (e) => Modal(() => saveStringHTML(), e.clientX, e.clientY))
   saveStringInput.addEventListener('focus', () => {
     const elmRect = saveStringInput.getBoundingClientRect()
-    Modal(() => saveStringHTML(), elmRect.x, elmRect.y + elmRect.height / 2)
+    Modal(
+      () => saveStringHTML(),
+      elmRect.x,
+      elmRect.y + elmRect.height / 2,
+      {},
+      MEDIUM_MODAL_UPDATE_TICK,
+      saveStringInput
+    )
   })
   saveStringInput.addEventListener('mouseout', CloseModal)
+  if (!isMobile) {
+    saveStringInput.addEventListener('blur', CloseModal)
+  }
 
   document.querySelector('#thirdParty > #discord > button')?.addEventListener(
     'click',
@@ -1776,6 +1857,8 @@ export const generateEventHandlers = () => {
     for (const [id, url] of platformStoreLinks) {
       const tile = DOMCacheGetOrSet(id)
       tile.classList.add('platformLink')
+      makeKeyboardClickable(tile)
+      tile.setAttribute('role', 'link')
       tile.addEventListener('click', () => window.open(url, '_blank', 'noopener'))
     }
   } else if (PLATFORM === 'steam') {
@@ -1939,9 +2022,12 @@ TODO: Fix this entire tab it's utter shit
     perkHTML.id = perk.ID
     perkHTML.classList.add('oldPerk', 'singularityPerkNode')
     if (isMobile) {
-      perkHTML.setAttribute('role', 'button')
+      makeKeyboardClickable(perkHTML)
+      perkHTML.setAttribute('aria-haspopup', 'dialog')
+    } else {
+      perkHTML.setAttribute('role', 'img')
+      perkHTML.tabIndex = 0
     }
-    perkHTML.setAttribute('tabindex', '0')
     perkHTML.setAttribute(
       'aria-label',
       i18next.t('singularity.perks.treePerkLabel', {
@@ -2008,6 +2094,8 @@ TODO: Fix this entire tab it's utter shit
   const singularityChallengeKeys = Object.keys(player.singularityChallenges) as SingularityChallengeDataKeys[]
   for (const key of singularityChallengeKeys) {
     const element = DOMCacheGetOrSet(key)
+    element.setAttribute('i18n-aria-label', `singularityChallenge.data.${key}.name`)
+    makeKeyboardClickable(element)
 
     if (isMobile) {
       element.addEventListener('click', (event) => {
@@ -2040,6 +2128,7 @@ TODO: Fix this entire tab it's utter shit
     }
 
     element.addEventListener('mouseover', () => singularityChallenges[key].updateChallengeHTML())
+    element.addEventListener('focus', () => singularityChallenges[key].updateChallengeHTML())
     element.addEventListener('click', () => {
       void singularityChallenges[key].challengeEntryHandler()
     })
@@ -2051,6 +2140,7 @@ TODO: Fix this entire tab it's utter shit
 
   for (const key of ambrosiaUpgradeNames) {
     const element = DOMCacheGetOrSet(key)
+    element.setAttribute('i18n-aria-label', `ambrosia.data.${key}.name`)
     const enchantment = ambrosiaUpgrades[key].purpleAmbrosiaEnchantment
     if (element.querySelector('.purpleAmbrosiaEnchantmentIcon') === null) {
       const enchantmentIcon = document.createElement('img')
@@ -2118,17 +2208,23 @@ TODO: Fix this entire tab it's utter shit
   for (let i = 0; i < blueberryLoadouts.length; i++) {
     const shiftedKey = i + 1
     const el = blueberryLoadouts[i]
-    el.addEventListener('mouseover', () => {
+    const showLoadout = () => {
       loadoutContainer.classList.add(`hoveredBlueberryLoadout${shiftedKey}`)
       displayOnlyLoadout(player.blueberryLoadouts[shiftedKey])
-    })
-    el.addEventListener('mouseout', () => {
+    }
+    const hideLoadout = () => {
       loadoutContainer.classList.remove(`hoveredBlueberryLoadout${shiftedKey}`)
       resetLoadoutOnlyDisplay()
       if (DOMCacheGetOrSet('showCurrAmbrosiaUpgrades').hasAttribute('show-levels')) {
         displayLevelsBlueberry()
       }
-    })
+    }
+    el.setAttribute('i18n-aria-label', 'corruptions.autoAscend.rules.ui.ambrosiaLoadoutSlot')
+    el.setAttribute('i18n-aria-label-options', JSON.stringify({ slot: shiftedKey }))
+    el.addEventListener('mouseover', showLoadout)
+    el.addEventListener('mouseout', hideLoadout)
+    el.addEventListener('focus', showLoadout)
+    el.addEventListener('blur', hideLoadout)
     el.addEventListener('click', () =>
       loadoutHandler(
         shiftedKey,
@@ -2161,33 +2257,25 @@ TODO: Fix this entire tab it's utter shit
     currAmbrosiaUpgrades.addEventListener('click', function(this: HTMLElement) {
       const toggled = this.toggleAttribute('show-levels')
       if (!toggled) {
-        resetLoadoutOnlyDisplay()
-        resetRedAmbrosiaDisplay()
-        resetPurpleAmbrosiaDisplay()
+        hideAmbrosiaLevels()
       } else {
-        displayLevelsBlueberry()
-        displayRedAmbrosiaLevels()
-        displayPurpleAmbrosiaLevels()
+        showAmbrosiaLevels()
       }
     })
   } else {
-    currAmbrosiaUpgrades.addEventListener('mouseover', () => {
-      displayLevelsBlueberry()
-      displayRedAmbrosiaLevels()
-      displayPurpleAmbrosiaLevels()
-    })
-    currAmbrosiaUpgrades.addEventListener('mouseout', () => {
-      resetLoadoutOnlyDisplay()
-      resetRedAmbrosiaDisplay()
-      resetPurpleAmbrosiaDisplay()
-    })
+    currAmbrosiaUpgrades.addEventListener('mouseover', showAmbrosiaLevels)
+    currAmbrosiaUpgrades.addEventListener('mouseout', hideAmbrosiaLevels)
+    currAmbrosiaUpgrades.addEventListener('focus', showAmbrosiaLevels)
+    currAmbrosiaUpgrades.addEventListener('blur', hideAmbrosiaLevels)
   }
 
   // RED AMBROSIA
   for (const key of redAmbrosiaUpgradeNames) {
     const capitalizedName = key.charAt(0).toUpperCase() + key.slice(1)
+    const element = DOMCacheGetOrSet(`redAmbrosia${capitalizedName}`)
+    element.setAttribute('i18n-aria-label', `redAmbrosia.data.${key}.name`)
     registerPurchasableModal({
-      element: DOMCacheGetOrSet(`redAmbrosia${capitalizedName}`),
+      element,
       html: () => redAmbrosiaUpgradeToString(key),
       style: { borderColor: 'var(--red-color)' },
       buy: (event, action) => buyRedAmbrosiaUpgradeLevel(key, event, action === 'max'),
@@ -2204,6 +2292,7 @@ TODO: Fix this entire tab it's utter shit
       return
     }
 
+    element.setAttribute('i18n-aria-label', `purpleAmbrosia.data.${key}.name`)
     registerPurchasableModal({
       element,
       html: () => purpleAmbrosiaUpgradeToString(key),
@@ -2268,39 +2357,17 @@ TODO: Fix this entire tab it's utter shit
 
     if (mode === 'synthesis') {
       createFitties()
-      requestAnimationFrame(() => DOMCacheGetOrSet('purpleSynthesisClose').focus({ preventScroll: true }))
     }
   })
 
   DOMCacheGetOrSet('purpleSynthesisClose').addEventListener('click', () => {
     setPurpleReactorPopupMode(null)
-    DOMCacheGetOrSet('purpleSynthesisToggle').focus()
   })
 
   DOMCacheGetOrSet('purpleSynthesisContainer').addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       event.preventDefault()
       setPurpleReactorPopupMode(null)
-      DOMCacheGetOrSet('purpleSynthesisToggle').focus()
-      return
-    }
-
-    if (event.key === 'Tab') {
-      const focusableElements = Array.from(
-        DOMCacheGetOrSet('purpleSynthesisContainer').querySelectorAll<HTMLElement>(
-          'button:not(:disabled):not([hidden]), input:not(:disabled)'
-        )
-      )
-      const firstElement = focusableElements[0]
-      const lastElement = focusableElements[focusableElements.length - 1]
-
-      if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault()
-        lastElement?.focus()
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault()
-        firstElement?.focus()
-      }
     }
   })
 
@@ -2364,7 +2431,7 @@ TODO: Fix this entire tab it's utter shit
 
   DOMCacheGetOrSet('patchnotes').addEventListener(
     'click',
-    openIframeOverlay.bind(null, 'https://changelog.synergism.cc/latest')
+    () => openIframeOverlay('https://changelog.synergism.cc/latest', i18next.t('general.patchNotes'))
   )
   registerIframeOverlayLink('tosLink', termsOfServiceUrl)
   registerIframeOverlayLink('supportTermsLink', termsOfServiceUrl)

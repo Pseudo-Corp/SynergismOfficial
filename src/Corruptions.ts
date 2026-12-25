@@ -1,5 +1,6 @@
 import Decimal from 'break_infinity.js'
 import i18next from 'i18next'
+import { makeKeyboardClickable } from './Accessibility'
 import { DOMCacheGetOrSet } from './Cache/DOM'
 import {
   calculateCubeBank,
@@ -631,13 +632,14 @@ const corruptionDetailsModalHTML = (target: CorruptionModalTarget) => {
 
 const openCorruptionDetailsModal = (
   corr: CorruptionModalTarget,
-  event: MouseEvent,
+  x: number,
+  y: number,
   targetElement: HTMLElement
 ) => {
   Modal(
     () => corruptionDetailsModalHTML(corr),
-    event.clientX,
-    event.clientY,
+    x,
+    y,
     { borderColor: 'var(--crimson-text-color)' },
     MEDIUM_MODAL_UPDATE_TICK,
     targetElement
@@ -646,15 +648,25 @@ const openCorruptionDetailsModal = (
 
 export const registerCorruptionDetailsModal = (element: HTMLElement, corr: CorruptionModalTarget) => {
   if (isMobile) {
+    makeKeyboardClickable(element)
     element.addEventListener('click', (event) => {
       event.stopPropagation()
-      openCorruptionDetailsModal(corr, event, element)
+      openCorruptionDetailsModal(corr, event.clientX, event.clientY, element)
     })
     return
   }
 
-  element.addEventListener('mousemove', (event) => openCorruptionDetailsModal(corr, event, element))
+  element.addEventListener(
+    'mousemove',
+    (event) => openCorruptionDetailsModal(corr, event.clientX, event.clientY, element)
+  )
   element.addEventListener('mouseout', CloseModal)
+  element.tabIndex = 0
+  element.addEventListener('focus', () => {
+    const rect = element.getBoundingClientRect()
+    openCorruptionDetailsModal(corr, rect.x, rect.y + rect.height / 2, element)
+  })
+  element.addEventListener('blur', CloseModal)
 }
 
 const createCorruptionIcon = (corr: CorruptionKey) => {
@@ -734,6 +746,8 @@ const createCorruptionCubeRow = (cube: CorruptionCubeType) => {
   icon.src = `Pictures/${IconSets[player.iconSet][0]}${corruptionCubeIcons[cube]}`
   icon.alt = ''
   icon.loading = 'lazy'
+  icon.setAttribute('i18n-aria-label', `corruptions.tiers.cubes.${cube}`)
+  icon.setAttribute('aria-label', i18next.t(`corruptions.tiers.cubes.${cube}`))
   registerCorruptionDetailsModal(icon, cube)
   row.appendChild(icon)
   row.appendChild(createCorruptionRowName(`corruptions.tiers.cubes.${cube}`))
@@ -890,6 +904,8 @@ export const corruptionPanelCreate = () => {
     row.className = 'corruptionStatRow'
 
     const icon = createCorruptionIcon(corr)
+    icon.setAttribute('i18n-aria-label', `corruptions.effectNames.${corr}`)
+    icon.setAttribute('aria-label', i18next.t(`corruptions.effectNames.${corr}`))
     registerCorruptionDetailsModal(icon, corr)
     row.appendChild(icon)
     row.appendChild(createCorruptionRowName(`corruptions.effectNames.${corr}`))

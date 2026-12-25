@@ -1,6 +1,7 @@
 import DOMPurify from 'dompurify'
 import i18next from 'i18next'
 import * as z from 'zod'
+import { makeKeyboardClickable } from './Accessibility'
 import { type AccountActionId, renderAccountActions } from './account/actions'
 import { achievementLevel } from './Achievements'
 import { DOMCacheGetOrSet } from './Cache/DOM'
@@ -643,7 +644,7 @@ export async function handleLogin () {
       if (linkedAccounts.includes('discord')) {
         subtabElement.innerHTML += `
           <div class="event-bonuses-header" id="eventBonusesHeader">
-            <span class="chevron" id="eventBonusesChevron">▼</span>
+            <span class="chevron" id="eventBonusesChevron" aria-hidden="true">▼</span>
             <span>${i18next.t('account.eventBonuses')}:</span>
           </div>
           <div class="event-bonuses-content" id="eventBonusesContent">
@@ -681,9 +682,12 @@ export async function handleLogin () {
         eventBonusesContent.style.display = 'none'
         eventBonusesChevron.style.transform = 'rotate(-90deg)'
 
+        makeKeyboardClickable(eventBonusesHeader)
+        eventBonusesHeader.setAttribute('aria-expanded', 'false')
         eventBonusesHeader.style.cursor = 'pointer'
         eventBonusesHeader.addEventListener('click', () => {
           const isCollapsed = eventBonusesContent.style.display === 'none'
+          eventBonusesHeader.setAttribute('aria-expanded', `${isCollapsed}`)
           eventBonusesContent.style.display = isCollapsed ? 'block' : 'none'
           eventBonusesChevron.style.transform = isCollapsed ? 'rotate(0deg)' : 'rotate(-90deg)'
         })
@@ -1494,8 +1498,13 @@ const initializeCloudSaves = memoize(() => {
             delete: deleteBtn
           }
 
+          makeKeyboardClickable(nameCell)
+          nameCell.setAttribute('aria-expanded', 'false')
           rowDiv.addEventListener('click', () => {
             const isVisible = detailsRow.style.display !== 'none'
+            for (const cell of table.querySelectorAll('.name-cell[aria-expanded]')) {
+              cell.setAttribute('aria-expanded', `${cell === nameCell && !isVisible}`)
+            }
 
             const allDetailsRows = table.querySelectorAll<HTMLElement>('.grid-details-row')
             allDetailsRows.forEach((row) => {
@@ -1892,8 +1901,13 @@ async function handleSteamCloudSave () {
   detailsContent.appendChild(actionsDiv)
   detailsRow.appendChild(detailsContent)
 
+  makeKeyboardClickable(nameCell)
+  nameCell.setAttribute('aria-expanded', 'false')
   rowDiv.addEventListener('click', () => {
     const isVisible = detailsRow.style.display !== 'none'
+    for (const cell of table.querySelectorAll('.name-cell[aria-expanded]')) {
+      cell.setAttribute('aria-expanded', `${cell === nameCell && !isVisible}`)
+    }
 
     // Close all other detail rows
     const allDetailsRows = table.querySelectorAll<HTMLElement>('.grid-details-row')
