@@ -14,6 +14,7 @@
     "recoveryImport": "从文件导入"
   },
   "ambrosia": {
+    "showLevels": "Show upgrade levels",
     "upgradeAP": "红神肴和紫神肴升级获得的成就点数：<<gold|{{current}}/{{max}}>>",
     "ambrosia": "神肴",
     "upgradeUnlockHints": {
@@ -3899,6 +3900,7 @@
       "shopPrestigeCount": "重置次数获取数量"
     },
     "quarkLedger": {
+      "awardedInfo": "How Awarded is calculated",
       "base": "基础值",
       "multiplier": "倍率",
       "awarded": "已获得",
@@ -4832,6 +4834,10 @@
     "closeNotification": "关闭通知",
     "announcement": "公告",
     "closeAnnouncement": "关闭公告",
+    "closeDetails": "Close details",
+    "detailsDialog": "Details",
+    "patchNotes": "Read the latest patch notes",
+    "upgradeGridHelp": "Use the arrow keys to move between upgrades, Home or End to jump to the first or last, and Tab to leave the grid.",
     "autoOnBracket": "自动[开]",
     "autoOffBracket": "自动[关]",
     "softCapped": "(已达软上限)",
@@ -5159,6 +5165,26 @@
     "bought": "已购买！"
   },
   "headerLayout": {
+    "edit": "Edit header",
+    "previous": "Previous module",
+    "next": "Next module",
+    "earlier": "Move earlier",
+    "later": "Move later",
+    "region": "Switch row",
+    "nextSlot": "Next button slot",
+    "editIcons": "Edit loadout icons",
+    "stack": "Stack with previous",
+    "unstack": "Unstack",
+    "show": "Show",
+    "headerGrid": "Header grid",
+    "selected": "{{name}}, {{region}}, position {{position}}, size {{size}}.",
+    "inStack": "Grouped with {{names}}.",
+    "buttonSlot": "Button slot {{position}}.",
+    "hiddenSelection": "{{name}}, hidden.",
+    "chooseModule": "Select a module to edit.",
+    "rainbow": "Cycling Ambrosia display",
+    "defaultIcon": "Use loadout number",
+    "ascensionStats": "Ascension statistics",
     "small": "小",
     "medium": "中",
     "large": "大",
@@ -5195,6 +5221,10 @@
     }
   },
   "tabs": {
+    "edit": "Edit tabs",
+    "position": "Tab position {{position}} of {{total}}.",
+    "moveHelp": "Use arrow keys to move this tab. Press Escape to finish.",
+    "editHelp": "Use arrow keys to move this tab. Press Enter to show or hide it. Pressed means visible. Press Escape to finish.",
     "hideTab": "隐藏选项卡",
     "showTab": "显示选项卡",
     "doneEditing": "完成",
@@ -5322,6 +5352,7 @@
   },
   "campaigns": {
     "tokens": {
+      "allRewards": "All Token rewards",
       "total": "腐化代币：{{earned}}",
       "totalBonus": "腐化代币：{{earned}} ({{base}} +{{percent}}%)",
       "inheritance": "传承代币：{{earned}}",
@@ -6871,6 +6902,7 @@
     "UniqueHeader": "特定完成次数的独特效果"
   },
   "settings": {
+    "saveStringLabel": "Save file name",
     "confirmationTitle": "相应重置时是否弹窗确认",
     "noHotkeyAvailable": "这些对快捷键无效。糟透了！",
     "specialActions": "特殊操作",
@@ -8431,6 +8463,11 @@
         "descriptionDefault": "点击图标以查看信息！",
         "costDivisor": "===升级花费===",
         "modalTitle": "PLATONIC方盒升级{{index}}",
+        "rewardsHeading": "Challenge 15 rewards unlock automatically as your score increases",
+        "purchaseHeading": "Platonic Upgrades for purchase",
+        "purchased": "Platonic Upgrade {{index}} purchased. Level {{level}} of {{max}}.",
+        "alreadyMaxed": "Platonic Upgrade {{index}} is already at maximum level.",
+        "unaffordable": "You cannot afford Platonic Upgrade {{index}}.",
         "buyButton": "购买",
         "modalCanBuy": "可购买",
         "modalCannotBuy": "无法购买",
