@@ -14,6 +14,7 @@
     "recoveryImport": "Загрузить из файла"
   },
   "ambrosia": {
+    "showLevels": "Show upgrade levels",
     "upgradeAP": "ОД за улучшения красной и фиолетовой Амброзии: <<gold|{{current}}/{{max}}>>",
     "ambrosia": "Амброзия",
     "upgradeUnlockHints": {
@@ -3899,6 +3900,7 @@
       "shopPrestigeCount": "Сбросить счётчики"
     },
     "quarkLedger": {
+      "awardedInfo": "How Awarded is calculated",
       "base": "База",
       "multiplier": "Множитель",
       "awarded": "Начислено",
@@ -4832,6 +4834,10 @@
     "closeNotification": "Close notification",
     "announcement": "Announcement",
     "closeAnnouncement": "Close announcement",
+    "closeDetails": "Close details",
+    "detailsDialog": "Details",
+    "patchNotes": "Read the latest patch notes",
+    "upgradeGridHelp": "Use the arrow keys to move between upgrades, Home or End to jump to the first or last, and Tab to leave the grid.",
     "autoOnBracket": "Авто [ВКЛ]",
     "autoOffBracket": "Авто [ВЫКЛ]",
     "softCapped": "(Предельное значение)",
@@ -5159,6 +5165,26 @@
     "bought": "КУПЛЕНО!"
   },
   "headerLayout": {
+    "edit": "Edit header",
+    "previous": "Previous module",
+    "next": "Next module",
+    "earlier": "Move earlier",
+    "later": "Move later",
+    "region": "Switch row",
+    "nextSlot": "Next button slot",
+    "editIcons": "Edit loadout icons",
+    "stack": "Stack with previous",
+    "unstack": "Unstack",
+    "show": "Show",
+    "headerGrid": "Header grid",
+    "selected": "{{name}}, {{region}}, position {{position}}, size {{size}}.",
+    "inStack": "Grouped with {{names}}.",
+    "buttonSlot": "Button slot {{position}}.",
+    "hiddenSelection": "{{name}}, hidden.",
+    "chooseModule": "Select a module to edit.",
+    "rainbow": "Cycling Ambrosia display",
+    "defaultIcon": "Use loadout number",
+    "ascensionStats": "Ascension statistics",
     "small": "S",
     "medium": "M",
     "large": "L",
@@ -5195,6 +5221,10 @@
     }
   },
   "tabs": {
+    "edit": "Edit tabs",
+    "position": "Tab position {{position}} of {{total}}.",
+    "moveHelp": "Use arrow keys to move this tab. Press Escape to finish.",
+    "editHelp": "Use arrow keys to move this tab. Press Enter to show or hide it. Pressed means visible. Press Escape to finish.",
     "hideTab": "Скрыть вкладку",
     "showTab": "Показать вкладку",
     "doneEditing": "Готово",
@@ -5322,6 +5352,7 @@
   },
   "campaigns": {
     "tokens": {
+      "allRewards": "All Token rewards",
       "total": "Corruption Tokens: {{earned}}",
       "totalBonus": "Corruption Tokens: {{earned}} ({{base}} +{{percent}}%)",
       "inheritance": "Inheritance Tokens: {{earned}}",
@@ -6871,6 +6902,7 @@
     "UniqueHeader": "Уникальные Эффекты (За Прохождение #)"
   },
   "settings": {
+    "saveStringLabel": "Save file name",
     "confirmationTitle": "Настройки Подтверждения",
     "noHotkeyAvailable": "Они не работают с горячими клавишами. А жаль!",
     "specialActions": "Спец. Действия",
@@ -8431,6 +8463,11 @@
         "descriptionDefault": "Нажмите на иконку для информации!",
         "costDivisor": "===Стоимость Улучшения===",
         "modalTitle": "Platonic Upgrade {{index}}",
+        "rewardsHeading": "Challenge 15 rewards unlock automatically as your score increases",
+        "purchaseHeading": "Platonic Upgrades for purchase",
+        "purchased": "Platonic Upgrade {{index}} purchased. Level {{level}} of {{max}}.",
+        "alreadyMaxed": "Platonic Upgrade {{index}} is already at maximum level.",
+        "unaffordable": "You cannot afford Platonic Upgrade {{index}}.",
         "buyButton": "Купить",
         "modalCanBuy": "Доступно",
         "modalCannotBuy": "Недоступно",
