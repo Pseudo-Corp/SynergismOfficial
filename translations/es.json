@@ -14,6 +14,7 @@
     "recoveryImport": "Cargar desde un archivo"
   },
   "ambrosia": {
+    "showLevels": "Show upgrade levels",
     "upgradeAP": "Mejora de Ambrosia Roja y Morada: <<gold|{{current}}/{{max}}>>",
     "ambrosia": "Ambrosía",
     "upgradeUnlockHints": {
@@ -3899,6 +3900,7 @@
       "shopPrestigeCount": "Reset Counters"
     },
     "quarkLedger": {
+      "awardedInfo": "How Awarded is calculated",
       "base": "Base",
       "multiplier": "Multiplier",
       "awarded": "Awarded",
@@ -4832,6 +4834,10 @@
     "closeNotification": "Close notification",
     "announcement": "Announcement",
     "closeAnnouncement": "Close announcement",
+    "closeDetails": "Close details",
+    "detailsDialog": "Details",
+    "patchNotes": "Read the latest patch notes",
+    "upgradeGridHelp": "Use the arrow keys to move between upgrades, Home or End to jump to the first or last, and Tab to leave the grid.",
     "autoOnBracket": "Auto [ON]",
     "autoOffBracket": "Auto [OFF]",
     "softCapped": "(Limitado parcialmente)",
@@ -5159,6 +5165,26 @@
     "bought": "BOUGHT!"
   },
   "headerLayout": {
+    "edit": "Edit header",
+    "previous": "Previous module",
+    "next": "Next module",
+    "earlier": "Move earlier",
+    "later": "Move later",
+    "region": "Switch row",
+    "nextSlot": "Next button slot",
+    "editIcons": "Edit loadout icons",
+    "stack": "Stack with previous",
+    "unstack": "Unstack",
+    "show": "Show",
+    "headerGrid": "Header grid",
+    "selected": "{{name}}, {{region}}, position {{position}}, size {{size}}.",
+    "inStack": "Grouped with {{names}}.",
+    "buttonSlot": "Button slot {{position}}.",
+    "hiddenSelection": "{{name}}, hidden.",
+    "chooseModule": "Select a module to edit.",
+    "rainbow": "Cycling Ambrosia display",
+    "defaultIcon": "Use loadout number",
+    "ascensionStats": "Ascension statistics",
     "small": "S",
     "medium": "M",
     "large": "L",
@@ -5195,6 +5221,10 @@
     }
   },
   "tabs": {
+    "edit": "Edit tabs",
+    "position": "Tab position {{position}} of {{total}}.",
+    "moveHelp": "Use arrow keys to move this tab. Press Escape to finish.",
+    "editHelp": "Use arrow keys to move this tab. Press Enter to show or hide it. Pressed means visible. Press Escape to finish.",
     "hideTab": "Hide tab",
     "showTab": "Show tab",
     "doneEditing": "Done",
@@ -5322,6 +5352,7 @@
   },
   "campaigns": {
     "tokens": {
+      "allRewards": "All Token rewards",
       "total": "Corruption Tokens: {{earned}}",
       "totalBonus": "Corruption Tokens: {{earned}} ({{base}} +{{percent}}%)",
       "inheritance": "Inheritance Tokens: {{earned}}",
@@ -6871,6 +6902,7 @@
     "UniqueHeader": "Unique Effects (On Completion #)"
   },
   "settings": {
+    "saveStringLabel": "Save file name",
     "confirmationTitle": "Confirmación",
     "noHotkeyAvailable": "Estas no funcionan con atajos. ¡Qué mal!",
     "specialActions": "Acciones especiales",
@@ -8431,6 +8463,11 @@
         "descriptionDefault": "Click an icon for info!",
         "costDivisor": "===Upgrade Costs===",
         "modalTitle": "Platonic Upgrade {{index}}",
+        "rewardsHeading": "Challenge 15 rewards unlock automatically as your score increases",
+        "purchaseHeading": "Platonic Upgrades for purchase",
+        "purchased": "Platonic Upgrade {{index}} purchased. Level {{level}} of {{max}}.",
+        "alreadyMaxed": "Platonic Upgrade {{index}} is already at maximum level.",
+        "unaffordable": "You cannot afford Platonic Upgrade {{index}}.",
         "buyButton": "Buy",
         "modalCanBuy": "Affordable",
         "modalCannotBuy": "Not affordable",
