@@ -11,7 +11,7 @@ const supported: Record<string, { name: string; flag: string }> = {
   // Define language properties and mappings here.
   en: { name: 'English', flag: '🇺🇸' }, // Or '🇺🇸 / 🇬🇧', no name?
   zh: { name: 'Chinese', flag: '🇨🇳' },
-  fr: { name: 'French', flag: '🏳️' },
+  fr: { name: 'French', flag: '🇫🇷' },
   de: { name: 'German', flag: '🇩🇪' },
   pl: { name: 'Polish', flag: '🇵🇱' },
   es: { name: 'Spanish', flag: '🇪🇸' },
