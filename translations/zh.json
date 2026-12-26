@@ -14,7 +14,7 @@
     "recoveryImport": "从文件导入"
   },
   "ambrosia": {
-    "showLevels": "Show upgrade levels",
+    "showLevels": "显示升级等级",
     "upgradeAP": "红神肴和紫神肴升级获得的成就点数：<<gold|{{current}}/{{max}}>>",
     "ambrosia": "神肴",
     "upgradeUnlockHints": {
@@ -3900,7 +3900,7 @@
       "shopPrestigeCount": "重置次数获取数量"
     },
     "quarkLedger": {
-      "awardedInfo": "How Awarded is calculated",
+      "awardedInfo": "奖励的计算方式",
       "base": "基础值",
       "multiplier": "倍率",
       "awarded": "已获得",
@@ -4834,9 +4834,9 @@
     "closeNotification": "关闭通知",
     "announcement": "公告",
     "closeAnnouncement": "关闭公告",
-    "closeDetails": "Close details",
-    "detailsDialog": "Details",
-    "patchNotes": "Read the latest patch notes",
+    "closeDetails": "关闭详细信息",
+    "detailsDialog": "详细信息",
+    "patchNotes": "阅读最新补丁说明",
     "upgradeGridHelp": "Use the arrow keys to move between upgrades, Home or End to jump to the first or last, and Tab to leave the grid.",
     "autoOnBracket": "自动[开]",
     "autoOffBracket": "自动[关]",
