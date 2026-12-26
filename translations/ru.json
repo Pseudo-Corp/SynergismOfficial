@@ -14,7 +14,7 @@
     "recoveryImport": "Загрузить из файла"
   },
   "ambrosia": {
-    "showLevels": "Show upgrade levels",
+    "showLevels": "Показать уровни улучшений",
     "upgradeAP": "ОД за улучшения красной и фиолетовой Амброзии: <<gold|{{current}}/{{max}}>>",
     "ambrosia": "Амброзия",
     "upgradeUnlockHints": {
@@ -205,7 +205,7 @@
       },
       "ambrosiaHyperflux": {
         "name": "Гиперзаряженное Промышленное Производство Вау! Кубов",
-        "description": "Multiply (3-7D) Cubes by (1 + num:((0.01)) × level)x for every level of Platonic Upgrade 4x4 purchased!",
+        "description": "Умножить (3-7D) Кубы в (1 + num:((0.01)) * уровень)x раз за каждый уровень Платовоного Улучшения 4x4!",
         "effect": "Этот модуль увеличивает получение Кубов на {{amount}}%!"
       },
       "ambrosiaBaseObtainium1": {
@@ -260,7 +260,7 @@
       },
       "ambrosiaSingReduction2": {
         "name": "Экзо-Хроматический Кинетический Пост-Модулированый Модуль Стабилизации Сингулярности",
-        "description": "Retrofitted with... those kinds of Stabilizers, your EXALTED Singularities are a bit smoother. Singularity Penalties are delayed by 1 singularity per level, if you are ACTUALLY! in an EXALT.",
+        "description": "Благодаря... вышеупомянутым Стабилизаторам, ваши ВОЗВЫШЕННЫЕ Сингулярности теперь немного мягче. Штрафы Сингулярности отложены на 1 Сингулярность, ТОЛЬКО! если вы в ВОЗВЫШЕНИИ.",
         "effect": "Штрафы Сингулярности действуют как если бы вы были на {{amount}} Сингулярностей ниже."
       },
       "ambrosiaTalismanBonusRuneLevel": {
@@ -275,7 +275,7 @@
       },
       "ambrosiaBrickOfLead": {
         "name": "Кирпич Лидерства",
-        "description": "I always keep this under my hat. This reduces your Ambrosia Bar Point generation speed by 2% per level, but grants Ambrosia Luck to compensate! It also slows down Global and Ascension speed by 1% per level.",
+        "description": "Я всегда это держал под своей шляпой. Это уменьшит скорость полоски Амброзии на 2% за уровень, но увеличит её удачу в ответ! Также, он замедляет Глобальное время и время Вознесения на 1% за уровень.",
         "effect": "Ambrosia Bar Point Requirement x{{blueberryGen}}, Ambrosia Luck +{{luckMult}}. Global, Ascension Speed x{{speedMult}}"
       },
       "ambrosiaFreeLuckUpgrades": {
@@ -4242,11 +4242,11 @@
       },
       "recyclistsDesktop": {
         "name": "Recyclists Clicking at Your Desktop",
-        "default": "For all sources of <<crimson|Negative Salvage>>, they reduce it by {{i}}% less!"
+        "default": "Все источники <<crimson|Отрицательной Утилизации>> уменьшаются на {{i}}%!"
       },
       "demeterHarvest": {
         "name": "Demeter's Harvest",
-        "default": "For all sources of <<lime|Positive Salvage>>, they increase it by {{i}}% more!"
+        "default": "Все источники <<lime|Положительной Утилизации>> увеличиваются на {{i}}%!"
       },
       "persistentGlobalResets": {
         "name": "Soulbound Global Resets",
@@ -4682,7 +4682,7 @@
       "singBonusTokens1": {
         "name": "Мелочь на Диванной Подушке",
         "description": "Thanks to your perceptive eyes, you find more Corruption Tokens! Every Corruption level's First completion bonus is increased by 1 Token per level.",
-        "effect": "First completion bonus +{{n}} Tokens!"
+        "effect": "Бонус к первому выполнению: +{{n}} Жетонов!"
       },
       "singBonusTokens2": {
         "name": "Мелочь в складках Диванных Подушек",
@@ -4692,11 +4692,11 @@
       "singBonusTokens3": {
         "name": "Мелочь под Диваном",
         "description": "Why do you have Tokens just lying everywhere near your Sofa? Every Corruption level's First completion bonus is increased by 1 Token per level.",
-        "effect": "First completion bonus +{{n}} Tokens!"
+        "effect": "Бонус к первому выполнению: +{{n}} Жетонов!"
       },
       "singBonusTokens4": {
         "name": "Мелочь из Кошелька Муравьиного Бога",
-        "description": "Those Tokens were too big to be called Tokens. Too big, too thick, too heavy, and too rough, they were more like large hunks of gold. +2 Tokens at the start of a Singularity per level.",
+        "description": "Эти Жетоны были слишком большими, чтобы их можно было назвать Жетонами. Массивные, толстые, тяжелые и слишком грубые. Действительно, они были словно груды золота. +2 Жетонов в начале Сингулярности за уровень.",
         "effect": "В начале Сингулярности, Муравьиный Бог раскошеливается на {{n}} Жетонов!"
       },
       "singInfiniteShopUpgrades": {
@@ -5361,26 +5361,26 @@
       "capReached": "Token Cap: <<gold|{{cap}}>> <<lime|✓>>",
       "teaser": "Unlocks at <<gold|{{required}}>> Tokens (<<gold|{{remaining}}>> more needed)",
       "names": {
-        "tutorial": "A Beginners Guide to Corruption Tokens",
-        "cube": "Dimensional Tokens",
-        "antELO": "Stonkfish Tokens",
-        "quark": "Strange Tokens",
-        "tax": "Phony Coin Tokens",
-        "c15": "Nostalgic Tokens",
-        "rune6": "Tokens in the Shape of Steps",
-        "goldenQuark": "Strange Golden Tokens",
-        "ambrosiaLuck": "Particularly Lucky Tokens",
+        "tutorial": "Жетоны Руководства для начинающих к порче",
+        "cube": "Жетоны Измерений",
+        "antELO": "Жетоны Stonkfish",
+        "quark": "Странные Жетоны",
+        "tax": "Фальшивка из Жетонов",
+        "c15": "Жетоны Ностальгии",
+        "rune6": "Жетоны в Форме Ступенек",
+        "goldenQuark": "Странные Золотые Жетоны",
+        "ambrosiaLuck": "Особенно Счастливые Жетоны",
         "blueberrySpeed": "Pomologist's Tokens"
       },
       "flavors": {
         "tutorial": "Every Challenge 10 completion and every Corruption Level beaten grants Corruption Tokens! The more you have, the stronger you become. It's some <i> mystical </i> magic, don't question it.",
-        "cube": "Two sides of the same coin, really.",
-        "antELO": "Now you can checkmate Derpsmith in 143 moves!",
-        "quark": "Both face Up AND face Down.",
-        "tax": "If you just pay the Taxman these Tokens, he'll never know.",
+        "cube": "На самом деле две стороны одной монеты.",
+        "antELO": "Теперь вы сможете поставить мат Кукузнецу всего за 143 хода!",
+        "quark": "Обе лица вверх И лицом вниз.",
+        "tax": "Если вы заплатите налоговику эти Жетоны, думаю он ничего не узнает.",
         "c15": "Channels the endgamers from Synergism past.",
-        "rune6": "Makes all the other Steps move up by one, to slot itself in.",
-        "goldenQuark": "Exceedingly Charming, from the Bottom to the Top.",
+        "rune6": "Сдвигает все ступеньки на один шаг, чтобы вставить себя туда.",
+        "goldenQuark": "Предельно Очаровательный, от Низу до Верху.",
         "ambrosiaLuck": "Rub a coin, get lucky. Rub many, many Tokens? The luck is limitless, my friend.",
         "blueberrySpeed": "Probably a pomology Ph.D student's stipend."
       },
@@ -5397,7 +5397,7 @@
       },
       "rewardTexts": {
         "tutorial": "For earning your first Corruption Token, gain <<pink | {{obtainium}}>> more Obtainium and <<orange | {{offering}}>> more Offerings!",
-        "cube": "Increase Cube gain by <<white | {{ reward }}>>",
+        "cube": "Увеличить получение Кубов на <<white | {{ reward }}>>",
         "antELO": "Increase <<orchid|Ant ELO>> by <<orchid | +{{ reward }}>>",
         "timeThreshold": "Для наград за сброс, у которых есть штраф, если сброс произошёл до определённого момента, уменьшает этот момент на <<gray | {{ reward }}>> секунд. (Начальное: 10 сек.).",
         "quark": "Увеличить получение кварков на <<cyan | {{ reward }}>>",
@@ -6183,12 +6183,12 @@
       "octeractBonusTokens3": {
         "name": "Жетоны Кукузнеца III",
         "description": "Even grazing the doorstep, Derpsmith acknowledges your bravery. Every Corruption level's First completion bonus is increased by 1 Token per level.",
-        "effect": "First completion bonus +{{n}} Tokens"
+        "effect": "Бонус к первому выполнению: +{{n}} Жетонов"
       },
       "octeractBonusTokens4": {
         "name": "Жетоны Кукузнеца IV",
-        "description": "Derpsmith is impressed by your dedication. +1 Token at the start of your Singularity per level.",
-        "effect": "Token gain +{{n}} at the start of your Singularity."
+        "description": "Кукузнец впечатлён вашей преданностью. +1 Жетон в начале вашей Сингулярности за уровень.",
+        "effect": "+{{n}} Жетонов в начале Сингулярности."
       },
       "octeractSingUpgradeCap": {
         "name": "Перезаписывающие Указатели",
